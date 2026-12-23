@@ -1,0 +1,498 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: AF_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - factores
+    - componentes
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: El factorial modela la varianza común con factores latentes y separa la única; el ACP resume la varianza total
+      correcta: true
+    - id: b
+      texto: El factorial se usa solo con variables cualitativas y el ACP solo con cuantitativas, aunque ambos resumen la varianza total
+      por_que_falla: Ambos parten de correlaciones o covarianzas, y ambos resumen variables numéricas. El factorial no explica la varianza total.
+    - id: c
+      texto: El factorial no necesita correlaciones entre variables; el ACP sí
+      por_que_falla: Sin correlaciones no hay nada que los factores puedan explicar.
+    - id: d
+      texto: Son el mismo método con distinto nombre
+      por_que_falla: Dan resultados parecidos cuando las comunalidades son altas, pero parten de supuestos distintos.
+  enunciado: ¿Cuál es la diferencia de fondo entre el análisis factorial y el ACP?
+  camino:
+    - "Escribe los dos. ACP: $Y=a^\\top X$, el componente sale de las variables."
+    - "Factorial: $X-\\mu=\\Lambda F+\\varepsilon$, las variables salen del factor."
+    - "La flecha va al revés, y el factorial tiene $\\varepsilon$: por eso separa lo común de lo único."
+  idea_clave: El ACP es una transformación de los datos. El factorial es un modelo estadístico con un término de error por variable.
+- id: AF_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - cargas
+    - rotacion
+  tipo: unir
+  pares:
+    - id: u1
+      izquierda: Carga factorial
+      derecha: Relación de una variable con un factor
+    - id: u2
+      izquierda: Comunalidad
+      derecha: Varianza explicada por los factores comunes
+    - id: u3
+      izquierda: Unicidad
+      derecha: Varianza que los factores no explican
+    - id: u4
+      izquierda: Rotación
+      derecha: Reorienta los ejes para facilitar la lectura
+  enunciado: Une cada término con su significado.
+  camino:
+    - "La carga es el coeficiente $\\lambda_{ij}$: une una variable con un factor."
+    - "Con factores ortogonales, eleva las cargas de una fila al cuadrado y súmalas: comunalidad."
+    - "Lo que falta para completar la varianza: unicidad."
+    - La rotación no cambia la comunalidad. Solo mueve los ejes para leer mejor.
+  idea_clave: En variables estandarizadas, comunalidad más unicidad suman 1.
+- id: AF_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - factores
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: $F$ y $\varepsilon$
+      correcta: true
+    - id: b
+      texto: $X$ y $F$
+      por_que_falla: "$X$ sí se observa: son tus datos."
+    - id: c
+      texto: Solo $X$
+      por_que_falla: $X$ es justamente lo único que se observa.
+    - id: d
+      texto: $X$ y $\varepsilon$
+      por_que_falla: $X$ sí se observa. $F$ no, y falta en tu respuesta.
+  enunciado: En $X-\mu=\Lambda F+\varepsilon$, ¿qué elementos aleatorios no se observan?
+  camino:
+    - "$X$: las respuestas de la encuesta. Se observan."
+    - "$F$: ansiedad, habilidad. Nadie las mide directo. No se observan."
+    - "$\\varepsilon$: lo propio de cada ítem. Tampoco se observa."
+  idea_clave: Solo se observa $X$. $\Lambda$ y $\mu$ son parámetros fijos por estimar, no variables aleatorias.
+- id: AF_C4
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - rotacion
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Oblicua, como oblimin o promax
+      correcta: true
+    - id: b
+      texto: Ortogonal, como varimax
+      por_que_falla: Varimax obliga a que los factores tengan correlación 0, y tú esperas que estén relacionados.
+    - id: c
+      texto: Ninguna, porque rotar altera el ajuste
+      por_que_falla: Rotar no altera el ajuste. Solo redistribuye las cargas.
+    - id: d
+      texto: Cualquiera, porque el resultado es idéntico
+      por_que_falla: Una rotación oblicua añade la matriz de correlaciones entre factores. No son iguales.
+  enunciado: Esperas que ansiedad y depresión estén correlacionadas. ¿Qué rotación tiene más sentido?
+  camino:
+    - Decide primero si los factores pueden correlacionarse en teoría.
+    - "Ansiedad y depresión suelen aparecer juntas: sí."
+    - "Entonces los ejes no tienen que ser perpendiculares: rotación oblicua."
+  idea_clave: Una rotación oblicua permite que los factores se correlacionen. Varimax los fuerza a ser no correlacionados.
+- id: AF_C5
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - confirmatorio
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Cuando pones a prueba una estructura definida antes de mirar los datos
+      correcta: true
+    - id: b
+      texto: Cuando no tienes idea de cuántos factores hay
+      por_que_falla: Sin hipótesis previa corresponde el exploratorio.
+    - id: c
+      texto: Cuando la muestra es demasiado pequeña para el exploratorio
+      por_que_falla: El confirmatorio también exige muestras grandes. No es un plan B.
+    - id: d
+      texto: Cuando quieres predecir una variable dependiente binaria a partir de varios ítems
+      por_que_falla: Eso es regresión logística.
+  enunciado: ¿Cuándo corresponde un análisis factorial confirmatorio?
+  camino:
+    - Confirmar supone que ya hay algo por confirmar.
+    - La estructura viene de la teoría o de un exploratorio con otra muestra.
+    - El programa mide qué tan bien esa estructura reproduce las covarianzas observadas.
+  idea_clave: El confirmatorio fija de antemano qué ítem carga en qué factor. El exploratorio deja que los datos lo sugieran.
+- id: AF_C6
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - factores
+    - covarianza
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: La de correlaciones policóricas
+      correcta: true
+    - id: b
+      texto: La de correlaciones de Pearson, siempre
+      por_que_falla: Pearson supone escalas continuas. Con 4 categorías suele subestimar las asociaciones.
+    - id: c
+      texto: La de distancias euclidianas
+      por_que_falla: Una matriz de distancias sirve para conglomerados, no para factorizar ítems.
+    - id: d
+      texto: La de covarianzas sin estandarizar
+      por_que_falla: Trataría los códigos 0 a 3 como medidas exactas, con el mismo problema que Pearson.
+  enunciado: Los ítems del PHQ-9 se responden de 0 a 3. ¿Qué matriz es más adecuada para factorizarlos?
+  camino:
+    - Los códigos 0, 1, 2 y 3 indican orden, no cantidades iguales.
+    - Detrás de cada respuesta se supone una variable continua, cortada en umbrales.
+    - La correlación policórica estima la asociación entre esas variables continuas.
+  idea_clave: Con ítems ordinales de pocas categorías, Pearson suele atenuar las correlaciones. La policórica estima la de las variables continuas subyacentes.
+- id: AF_I1
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - cargas
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: X5
+      correcta: true
+    - id: b
+      texto: X3
+      por_que_falla: "X3 carga 0.72 en F1 y 0.18 en F2: pertenece claramente a F1."
+    - id: c
+      texto: X4
+      por_que_falla: "X4 carga 0.12 y 0.79: pertenece claramente a F2."
+    - id: d
+      texto: X1
+      por_que_falla: "X1 carga 0.81 y 0.10: es de los ítems más limpios."
+  tabla:
+    encabezado:
+      - Ítem
+      - F1
+      - F2
+    filas:
+      - - X1
+        - 0.81
+        - 0.1
+      - - X2
+        - 0.76
+        - 0.05
+      - - X3
+        - 0.72
+        - 0.18
+      - - X4
+        - 0.12
+        - 0.79
+      - - X5
+        - 0.52
+        - 0.49
+      - - X6
+        - 0.08
+        - 0.74
+  enunciado: ¿Qué ítem tiene carga cruzada y conviene revisar?
+  camino:
+    - Lee por filas y compara las dos cargas.
+    - Busca una fila donde ambas sean altas y parecidas.
+    - "X5: 0.52 y 0.49. La diferencia es 0.03."
+  idea_clave: X5 carga de forma parecida en ambos factores (0.52 y 0.49), así que no identifica con claridad a ninguno.
+- id: AF_I2
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - cargas
+  tipo: numerico
+  respuesta: 0.65
+  tolerancia: 0.005
+  errores_frecuentes:
+    - valor: 0.9
+      por_que_falla: Sumaste las cargas. Hay que elevarlas al cuadrado antes de sumar.
+    - valor: 0.64
+      por_que_falla: Solo contaste F1. Falta el aporte de F2.
+    - valor: 0.35
+      por_que_falla: "Esa es la unicidad: lo que falta para llegar a 1."
+  enunciado: Factores ortogonales. Un ítem estandarizado carga 0.80 en F1 y 0.10 en F2. ¿Cuál es su comunalidad?
+  camino:
+    - La comunalidad es la suma de cargas al cuadrado de la fila.
+    - $0.80^2=0.64$ y $0.10^2=0.01$.
+    - $0.64+0.01=0.65$. Si sumaste 0.90, te faltó elevar al cuadrado.
+  idea_clave: $0.80^2+0.10^2=0.64+0.01=0.65$. Con factores correlacionados habría que añadir un término cruzado.
+- id: AF_I3
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - cargas
+  tipo: numerico
+  respuesta: 0.28
+  tolerancia: 0.005
+  errores_frecuentes:
+    - valor: 0.72
+      por_que_falla: Esa es la comunalidad. La unicidad es lo que falta para llegar a 1.
+    - valor: 0.52
+      por_que_falla: Elevaste al cuadrado. La comunalidad ya es una proporción de varianza.
+  enunciado: Un ítem estandarizado tiene comunalidad 0.72. ¿Cuál es su unicidad?
+  camino:
+    - "El ítem está estandarizado: su varianza es 1."
+    - Esa varianza se reparte entre comunalidad y unicidad.
+    - $1-0.72=0.28$.
+  idea_clave: "$\\psi=1-0.72=0.28$: el 28 % de su varianza es propia del ítem o error."
+- id: AF_I4
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - rotacion
+    - cargas
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Las comunalidades de cada ítem
+      correcta: true
+    - id: b
+      texto: Las cargas individuales
+      por_que_falla: "Las cargas sí cambian: para eso se rota."
+    - id: c
+      texto: La varianza explicada por cada factor
+      por_que_falla: La varianza de cada factor se redistribuye. Solo se conserva el total.
+    - id: d
+      texto: La interpretación de los factores
+      por_que_falla: Se rota precisamente para obtener una lectura más clara.
+  enunciado: Aplicas varimax. ¿Qué se mantiene igual?
+  camino:
+    - Rotar es usar $\Lambda T$ con $T$ ortogonal.
+    - "$\\Lambda T(\\Lambda T)^\\top=\\Lambda TT^\\top\\Lambda^\\top=\\Lambda\\Lambda^\\top$: esa matriz no cambia."
+    - Su diagonal son las comunalidades, así que tampoco cambian.
+  idea_clave: La rotación ortogonal reparte la misma varianza común entre los factores. Cambian las cargas, no su suma de cuadrados por fila.
+- id: AF_I5
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - confirmatorio
+    - ajuste
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Buen ajuste según los puntos de corte habituales, sin que eso pruebe que sea el único modelo válido
+      correcta: true
+    - id: b
+      texto: El modelo es verdadero con 96 % de confianza
+      por_que_falla: Ningún índice de ajuste da la probabilidad de que un modelo sea cierto.
+    - id: c
+      texto: Mal ajuste, porque el RMSEA debería acercarse a 1 y el CFI debería quedar por debajo del SRMR
+      por_que_falla: "El RMSEA mide error: mientras más cerca de 0, mejor."
+    - id: d
+      texto: El 96 % de la varianza queda explicada
+      por_que_falla: El CFI compara tu modelo con uno sin relaciones. No es varianza explicada.
+  enunciado: Un modelo confirmatorio da CFI = 0.96, RMSEA = 0.05 y SRMR = 0.04. ¿Qué informas?
+  camino:
+    - "CFI = 0.96: pasa la guía de 0.95."
+    - "RMSEA = 0.05: por debajo de 0.06. SRMR = 0.04: por debajo de 0.08."
+    - Los tres apuntan a buen ajuste.
+    - "Límite: otros modelos podrían ajustar igual de bien. No se demuestra que sea el verdadero."
+  idea_clave: Hu y Bentler (1999) sugieren CFI cercano a 0.95 o más, RMSEA cercano a 0.06 o menos y SRMR hasta 0.08. Son guías, no pruebas.
+- id: AF_I6
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - cargas
+    - confirmatorio
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "Es un caso Heywood: una varianza negativa es imposible y la solución es impropia"
+      correcta: true
+    - id: b
+      texto: El ítem es excelente, porque no tiene error
+      por_que_falla: Sin error la unicidad sería 0, no negativa.
+    - id: c
+      texto: El ítem está invertido y basta recodificarlo
+      por_que_falla: Un ítem invertido cambia el signo de la carga, no el de una varianza.
+    - id: d
+      texto: "Es normal en rotaciones oblicuas: la unicidad puede ser negativa si los factores se correlacionan"
+      por_que_falla: La unicidad es una varianza. No puede ser negativa con ninguna rotación.
+  enunciado: El programa estima una unicidad de −0.05. ¿Qué ocurre?
+  camino:
+    - La unicidad es la varianza del error.
+    - Una varianza nunca es negativa.
+    - "Con $\\psi=-0.05$, la comunalidad sería 1.05: más del 100 %. La solución es impropia."
+  idea_clave: Puede deberse a muestra pequeña, demasiados factores o pocos ítems por factor. Hay que revisar el modelo antes de interpretarlo.
+- id: AF_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - factores
+    - covarianza
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $X-\mu=\Lambda F+\varepsilon$
+      porque: Se parte del modelo.
+    - id: p2
+      formula: $\Sigma=E\big[(\Lambda F+\varepsilon)(\Lambda F+\varepsilon)^\top\big]$
+      porque: Definición de covarianza de X, reemplazando X − μ.
+    - id: p3
+      formula: $=\Lambda E[FF^\top]\Lambda^\top+E[\varepsilon\varepsilon^\top]$
+      porque: Se expande el producto. Los cruces desaparecen porque Cov(F, ε) = 0.
+    - id: p4
+      formula: $=\Lambda I\Lambda^\top+\Psi$
+      porque: "Factores estandarizados y no correlacionados: E[FFᵀ] = I. Y Ψ es la covarianza de ε."
+    - id: p5
+      formula: $=\Lambda\Lambda^\top+\Psi$
+      porque: Multiplicar por I no cambia nada.
+  enunciado: Ordena la deducción de $\Sigma$ en el modelo ortogonal.
+  idea_clave: Al expandir aparecen términos cruzados en $F\varepsilon^\top$, que se anulan por supuesto.
+- id: AF_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - factores
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: $\mathrm{Cov}(F,\varepsilon)=0$
+      correcta: true
+    - id: b
+      texto: $\mathrm{Var}(F)=I$
+      por_que_falla: Ese supuesto convierte $\Lambda E[FF^\top]\Lambda^\top$ en $\Lambda\Lambda^\top$. No toca los cruces.
+    - id: c
+      texto: $\Psi$ es diagonal
+      por_que_falla: Ese supuesto dice que los errores no se correlacionan entre sí.
+    - id: d
+      texto: $X$ es normal multivariante
+      por_que_falla: La normalidad se usa para estimar por máxima verosimilitud, no aquí.
+  enunciado: ¿Qué supuesto elimina los términos cruzados en esa deducción?
+  camino:
+    - "Expande: aparecen $\\Lambda E[F\\varepsilon^\\top]$ y su transpuesta."
+    - Como $F$ y $\varepsilon$ tienen media 0, $E[F\varepsilon^\top]=\mathrm{Cov}(F,\varepsilon)$.
+    - Suponer que esa covarianza es 0 elimina ambos términos.
+  idea_clave: $\mathrm{Var}(F)=I$ simplifica el primer término y $\Psi$ diagonal el segundo. La normalidad no se usa aquí.
+- id: AF_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - rotacion
+  tipo: hallar_error
+  lineas:
+    - id: l1
+      formula: $\Lambda^*=\Lambda T$
+      porque: Es la definición de cargas rotadas.
+    - id: l2
+      formula: $\Lambda^*\Lambda^{*\top}=\Lambda T(\Lambda T)^\top$
+      porque: Se reemplaza la definición en ambos factores.
+    - id: l3
+      formula: $=\Lambda\,T\,T\,\Lambda^\top$
+      porque: Al transponer un producto, cada matriz se transpone y el orden se invierte.
+    - id: l4
+      formula: $=\Lambda\,I\,\Lambda^\top$
+      porque: Es correcta porque $TT^\top=I$.
+    - id: l5
+      formula: $=\Lambda\Lambda^\top$
+      porque: Multiplicar por la identidad no cambia nada.
+  linea_error: l3
+  correccion: $=\Lambda\,T\,T^\top\Lambda^\top$
+  enunciado: Sea $T$ ortogonal. Toca la primera línea que no se deduce de lo anterior, en la prueba de que rotar no cambia el ajuste.
+  camino:
+    - "Las líneas 1 y 2 están bien: es la definición de cargas rotadas y su producto."
+    - "En la línea 3 hay que transponer un producto: $(\\Lambda T)^\\top=T^\\top\\Lambda^\\top$. El orden se invierte y ambas se transponen."
+    - "Corregida: $\\Lambda\\,T\\,T^\\top\\Lambda^\\top$."
+    - $T$ es ortogonal, $TT^\top=I$, y se llega a $\Lambda\Lambda^\top$.
+  idea_clave: $(\Lambda T)^\top=T^\top\Lambda^\top$, así que en el centro queda $TT^\top=I$. En general $TT\neq I$.
+- id: AF_D4
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - cargas
+  tipo: completar
+  lineas:
+    - $1=\mathrm{Var}(X_i)=$ ▢ $+\,\psi_i$
+    - $h_i^2=1-$ ▢
+  fichas:
+    - id: f1
+      texto: $\sum_j\lambda_{ij}^2$
+    - id: f2
+      texto: $\psi_i$
+    - id: f3
+      texto: $\sum_j\lambda_{ij}$
+      por_que_falla: La varianza usa las cargas al cuadrado. Sin elevar, los signos podrían cancelarse.
+    - id: f4
+      texto: $\lambda_i$
+      por_que_falla: Esa es una sola carga. La comunalidad se calcula con la unicidad.
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa la descomposición de la varianza de un ítem estandarizado, con factores ortogonales.
+  camino:
+    - $X_i=\sum_j\lambda_{ij}F_j+\varepsilon_i$, con factores de varianza 1 y no correlacionados.
+    - "La varianza de una suma no correlacionada es la suma de varianzas: $\\sum_j\\lambda_{ij}^2+\\psi_i$."
+    - El primer término es la comunalidad $h_i^2$. Como el total es 1, $h_i^2=1-\psi_i$.
+  idea_clave: La comunalidad es la suma de cargas al cuadrado, no la suma de cargas.
+- id: AF_D5
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - confirmatorio
+    - covarianza
+  tipo: numerico
+  respuesta: 21
+  tolerancia: 0.001
+  errores_frecuentes:
+    - valor: 36
+      por_que_falla: 36 son todas las celdas. Por simetría, muchas se repiten.
+    - valor: 15
+      por_que_falla: Faltan las 6 varianzas de la diagonal.
+    - valor: 6
+      por_que_falla: Contaste solo las varianzas.
+  enunciado: Para contar los grados de libertad de un AFC necesitas los elementos distintos de $\Sigma$. ¿Cuántos hay con 6 ítems?
+  camino:
+    - Una matriz de $6\times6$ tiene 36 elementos.
+    - "Es simétrica: los de arriba repiten a los de abajo."
+    - "Cuenta 6 de la diagonal y $(36-6)/2=15$ fuera de ella: 21."
+  idea_clave: "$p(p+1)/2=6\\cdot7/2=21$: 6 varianzas y 15 covarianzas."
+- id: AF_D6
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - cargas
+    - factores
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\mathrm{Cov}(X,F)=E\big[(X-\mu)F^\top\big]$
+      porque: Definición de covarianza. F tiene media 0.
+    - id: p2
+      formula: $=E\big[(\Lambda F+\varepsilon)F^\top\big]$
+      porque: Se reemplaza X − μ por el modelo.
+    - id: p3
+      formula: $=\Lambda E[FF^\top]+E[\varepsilon F^\top]$
+      porque: Se distribuye el producto. Λ es constante y sale de la esperanza.
+    - id: p4
+      formula: $=\Lambda I+0$
+      porque: E[FFᵀ] = I, y E[εFᵀ] = 0 por supuesto.
+    - id: p5
+      formula: $=\Lambda$
+      porque: Queda la matriz de cargas.
+  enunciado: Ordena la prueba de que $\mathrm{Cov}(X,F)=\Lambda$ en el modelo ortogonal.
+  idea_clave: Por eso, con variables estandarizadas y factores ortogonales, la carga es la correlación entre el ítem y el factor.

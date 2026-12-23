@@ -1,0 +1,83 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: supuestos
+escenas:
+  - id: SUP_E1
+    titulo: ¿Quién es el raro?
+    texto: Cada punto es una persona inventada, con su talla y su peso estandarizados. El punto dorado siempre está a la misma distancia del centro. Aun así, no siempre llama la atención.
+    tarea: Muévelo por el círculo hasta que se vuelva lo más raro posible.
+    hallazgo: "Ser alto y pesar mucho es común. Ser alto y pesar muy poco, no. La regla común no nota la diferencia: hace falta otra distancia."
+    motor: supuestos.raro
+    solucion:
+      - 135
+  - id: SUP_E2
+    titulo: Una regla que se estira
+    texto: Con una sola variable, la distancia se mide en desviaciones estándar. Este valor está a 3 unidades de la media.
+    formula: $z^2=\dfrac{(\dato{x}-\mu)^2}{\mano{\sigma}^2}=(\dato{x}-\mu)\,\clave{(\sigma^2)^{-1}}(\dato{x}-\mu)$
+    tarea: Cambia la desviación estándar hasta que esas 3 unidades sean una distancia de 1.
+    hallazgo: La misma diferencia es enorme si todos se parecen, y normal si varían mucho. Dividir entre la varianza ajusta la regla.
+    motor: supuestos.regla
+    solucion:
+      - 3
+  - id: SUP_E3
+    titulo: Enderezar la nube
+    texto: "Con varias variables se hace lo mismo, pero con toda la matriz: $\\Sigma^{-1/2}$ encoge la nube donde es larga y la estira donde es angosta."
+    formula: $z=\mano{\Sigma^{-1/2}}(\dato{x}-\mu)\;\Rightarrow\;d^2=z^\top z=(\dato{x}-\mu)^\top\clave{\Sigma^{-1}}(\dato{x}-\mu)$
+    tarea: Transforma la nube por completo y compara los puntos A y B.
+    hallazgo: "La elipse se volvió un círculo. Ahora la regla común sirve: B está el triple de lejos que A. Esa es la distancia de Mahalanobis."
+    motor: supuestos.enderezar
+    solucion:
+      - 1
+  - id: SUP_E4
+    titulo: ¿Desde dónde es raro?
+    texto: "Si la nube es normal, $z$ tiene componentes normales e independientes. La suma de sus cuadrados sigue una distribución conocida: la $\\chi^2$."
+    formula: $d^2=z_1^2+\dots+z_p^2\sim\clave{\chi^2_p}$
+    tarea: Mueve el corte hasta que la elipse deba encerrar al 95 % de las personas.
+    hallazgo: Con dos variables, el corte es 5.99. Quien queda fuera es un posible caso atípico multivariante.
+    motor: supuestos.corte
+    solucion:
+      - 6
+  - id: SUP_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $d^2=(x-\mu)^\top\Sigma^{-1}(x-\mu)\sim\chi^2_p$
+    tarea: Toca las tres piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $x-\mu$
+        texto: Cuánto se aparta el caso del centro, en todas las variables a la vez.
+      - formula: $\Sigma^{-1}$
+        texto: "La regla ajustada: descuenta lo que cada variable varía y lo que varían juntas."
+      - formula: $\chi^2_p$
+        texto: Qué valores de $d^2$ son esperables si hay normalidad. $p$ es el número de variables.
+niveles:
+  - id: concepto
+    titulo: Revisar antes de modelar
+    entrada:
+      titulo: Antes del modelo, los supuestos
+      texto: Muchos métodos suponen normalidad multivariada, covarianzas iguales entre grupos y ausencia de multicolinealidad. Se comprueban antes, no después.
+      formula: $d^2=(x-\mu)^\top\Sigma^{-1}(x-\mu)$
+  - id: demostracion
+    titulo: De la nube a la χ²
+    entrada:
+      titulo: Convertir una elipse en un círculo
+      texto: Si se transforma la nube para que sus variables sean independientes y de varianza 1, la distancia se vuelve una suma de cuadrados.
+      formula: $z=\Sigma^{-1/2}(x-\mu)$
+cuaderno:
+  - id: SUP_P1
+    titulo: La distancia de Mahalanobis sigue una χ²
+    reto: SUP_D1
+    conclusion: Bajo normalidad, $d^2$ solo depende de cuántas variables hay.
+  - id: SUP_P2
+    titulo: La transformación quita las correlaciones
+    reto: SUP_D2
+    conclusion: Las nuevas variables tienen varianza 1 y no se correlacionan.
+    pasos:
+      - formula: $\mathrm{Cov}(Az)=A\,\mathrm{Cov}(z)\,A^\top$
+        porque: Regla general para una matriz fija $A$.
+      - formula: $\mathrm{Cov}\big(\Sigma^{-1/2}(x-\mu)\big)=\Sigma^{-1/2}\,\Sigma\,\Sigma^{-1/2}$
+        porque: Aquí $A=\Sigma^{-1/2}$, que es simétrica.
+      - formula: $=\Sigma^{-1/2}\,\Sigma^{1/2}\,\Sigma^{1/2}\,\Sigma^{-1/2}$
+        porque: Se parte $\Sigma=\Sigma^{1/2}\Sigma^{1/2}$.
+      - formula: $=I$
+        porque: Cada matriz se cancela con su inversa.

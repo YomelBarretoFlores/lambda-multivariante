@@ -39,18 +39,23 @@ export function Varilla({ grados }: { grados: number }) {
 
 export const Etiqueta = ({ en, children }: { en: Punto; children: string }) => { const [x, y] = px(en); return <text x={x} y={y} className="etiqueta">{children}</text>; };
 
-/** Plano cartesiano. Con `girar`, arrastrar cambia el ángulo (0 a 180). */
-export function Plano({ titulo, girar, ejes = ['Álgebra', 'Estadística'], children }: { titulo: string; girar?: ((g: number) => void) | undefined; ejes?: [string, string] | null; children: ReactNode }) {
+/** Plano cartesiano. Con `girar`, arrastrar cambia el ángulo (0 a 180); con `llevar`, la posición. */
+export function Plano({ titulo, girar, llevar, ejes = ['Álgebra', 'Estadística'], children }: { titulo: string; llevar?: (p: Punto) => void; girar?: ((g: number) => void) | undefined; ejes?: [string, string] | null; children: ReactNode }) {
   const activo = useRef(false);
   const mover = (e: PointerEvent<SVGSVGElement>) => {
-    if (!girar || !activo.current) return;
+    if (!activo.current) return;
     const b = e.currentTarget.getBoundingClientRect();
+    if (llevar) {
+      const s = Math.min(b.width / 360, b.height / 280) * K;
+      return llevar([(e.clientX - b.left - b.width / 2) / s, -(e.clientY - b.top - b.height / 2) / s]);
+    }
+    if (!girar) return;
     const g = (Math.atan2(-(e.clientY - b.top - b.height / 2), e.clientX - b.left - b.width / 2) * 180) / Math.PI;
     girar(Math.round((g + 360) % 180));
   };
   return (
     <svg
-      className={`plano${girar ? ' gira' : ''}`} viewBox="-180 -140 360 280" role="img" aria-label={titulo}
+      className={`plano${girar || llevar ? ' gira' : ''}`} viewBox="-180 -140 360 280" role="img" aria-label={titulo}
       onPointerDown={(e) => { activo.current = true; e.currentTarget.setPointerCapture(e.pointerId); mover(e); }}
       onPointerMove={mover} onPointerUp={() => { activo.current = false; }} onPointerCancel={() => { activo.current = false; }}
     >

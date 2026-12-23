@@ -1,0 +1,109 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: afe
+escenas:
+  - id: AF_E1
+    titulo: Imagina un titiritero
+    texto: "Tres notas suben y bajan juntas: Álgebra, Cálculo y Estadística. No se jalan entre ellas. Alguien que no ves mueve los hilos."
+    tarea: Mueve el factor oculto hasta lo más alto.
+    hallazgo: "Un solo factor movió las tres notas. Cada una responde con distinta fuerza: esa fuerza es su carga."
+    motor: afe.titiritero
+    solucion:
+      - 2
+  - id: AF_E2
+    titulo: De la carga a la correlación
+    texto: Dos variables que obedecen al mismo factor terminan pareciéndose, aunque no tengan relación directa. Están estandarizadas y son simuladas.
+    formula: $X_i=\mano{\lambda_i}F+\varepsilon_i\;\Rightarrow\;\mathrm{Corr}(X_1,X_2)=\clave{\mano{\lambda_1}\mano{\lambda_2}}$
+    tarea: Sube las dos cargas hasta que la correlación teórica pase de 0.70.
+    hallazgo: "Hacen falta las dos cargas altas. Si una es débil, el producto cae: la correlación viaja por el factor."
+    motor: afe.correlacion
+    solucion:
+      - 0.9
+      - 0.9
+  - id: AF_E3
+    titulo: La matriz se parte en dos
+    texto: "Repite ese producto para cada par y obtienes $\\Lambda\\Lambda^\\top$. A la diagonal le falta algo para llegar a 1: lo propio de cada variable, $\\Psi$."
+    formula: $\Sigma=\clave{\Lambda\Lambda^\top}+\Psi$
+    tarea: Baja la primera carga a 0.20 o menos y mira qué cambia.
+    hallazgo: "La primera fila de $\\Lambda\\Lambda^\\top$ se apaga y su $\\Psi$ crece. La variable se queda casi sola: poca comunalidad, mucha unicidad."
+    motor: afe.matriz
+    solucion:
+      - 0.2
+      - 0.8
+      - 0.6
+  - id: AF_E4
+    titulo: Girar los ejes para entender
+    texto: Seis ítems según sus cargas en dos factores. Los puntos están fijos; tú giras los ejes. Rotar no cambia el ajuste, solo la lectura.
+    formula: $\Lambda^*=\Lambda\,\mano{T},\qquad\Lambda^*\Lambda^{*\top}=\clave{\Lambda\Lambda^\top}$
+    tarea: Gira hasta que cada grupo de ítems quede pegado a un eje.
+    hallazgo: Ahora cada ítem carga alto en un factor y casi nada en el otro. Eso busca varimax. La comunalidad de cada ítem no cambió.
+    motor: afe.rotacion
+    solucion:
+      - 32
+  - id: AF_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\Sigma=\Lambda\Lambda^\top+\Psi$
+    tarea: Toca las tres piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\Sigma$
+        texto: Cómo se relacionan las variables que sí observas.
+      - formula: $\Lambda\Lambda^\top$
+        texto: Lo que comparten por obedecer a los mismos factores ocultos.
+      - formula: $\Psi$
+        texto: Lo propio de cada variable y el error. Solo en la diagonal.
+niveles:
+  - id: concepto
+    titulo: Lo que no se ve
+    entrada:
+      titulo: Causas ocultas, respuestas visibles
+      texto: El análisis factorial supone que las variables se parecen porque comparten factores que no observamos. Lo que cada variable tiene de propio va aparte.
+      formula: $X-\mu=\Lambda F+\varepsilon$
+  - id: interpretacion
+    titulo: Leer la matriz de cargas
+    entrada:
+      titulo: Cada fila cuenta una historia
+      texto: "Lee la matriz por filas para ver a qué factor pertenece cada ítem, y por columnas para ponerle nombre al factor. Con factores ortogonales:"
+      formula: $h_i^2=\sum_j\lambda_{ij}^2,\qquad \psi_i=1-h_i^2$
+  - id: demostracion
+    titulo: La estructura de Σ
+    entrada:
+      titulo: Una matriz partida en dos
+      texto: "Todo el modelo factorial se resume en una igualdad: las covarianzas nacen de los factores, y la diagonal añade lo propio de cada variable."
+      formula: $\Sigma=\Lambda\Lambda^\top+\Psi$
+cuaderno:
+  - id: AF_P1
+    titulo: La covarianza en el modelo factorial
+    reto: AF_D1
+    conclusion: "$\\Sigma=\\Lambda\\Lambda^\\top+\\Psi$: lo común más lo propio."
+  - id: AF_P2
+    titulo: Rotar no cambia el ajuste
+    reto: AF_D3
+    conclusion: Hay infinitas matrices de cargas con el mismo ajuste. Por eso se elige la más fácil de leer.
+    pasos:
+      - formula: $\Lambda^*=\Lambda T,\quad TT^\top=I$
+        porque: Se rotan las cargas con una matriz ortogonal.
+      - formula: $\Lambda^*\Lambda^{*\top}=\Lambda T(\Lambda T)^\top$
+        porque: Se arma la parte común con las cargas nuevas.
+      - formula: $=\Lambda\,T\,T^\top\Lambda^\top$
+        porque: La transpuesta de un producto invierte el orden.
+      - formula: $=\Lambda\Lambda^\top$
+        porque: $TT^\top=I$ desaparece.
+  - id: AF_P3
+    titulo: Comunalidad y unicidad
+    reto: AF_D4
+    conclusion: La varianza de cada ítem se reparte entre lo que comparte y lo que es solo suyo.
+    pasos:
+      - formula: $X_i=\sum_j\lambda_{ij}F_j+\varepsilon_i$
+        porque: El modelo para un ítem estandarizado, con factores ortogonales.
+      - formula: $\mathrm{Var}(X_i)=\sum_j\lambda_{ij}^2\,\mathrm{Var}(F_j)+\mathrm{Var}(\varepsilon_i)$
+        porque: "Los factores y el error no se correlacionan: las varianzas se suman."
+      - formula: $1=\sum_j\lambda_{ij}^2+\psi_i$
+        porque: El ítem y los factores tienen varianza 1.
+      - formula: $h_i^2=\sum_j\lambda_{ij}^2=1-\psi_i$
+        porque: La parte común se llama comunalidad.
+  - id: AF_P4
+    titulo: La carga es una covarianza
+    reto: AF_D6
+    conclusion: Con variables estandarizadas y factores ortogonales, la carga es la correlación entre el ítem y el factor.

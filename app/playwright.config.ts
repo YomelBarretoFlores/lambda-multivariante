@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'pruebas/e2e',
   fullyParallel: true,
-  timeout: 25_000,
+  timeout: 30_000,
   expect: { timeout: 4_000 },
   use: { baseURL: 'http://localhost:4173', actionTimeout: 4_000 },
   webServer: { command: 'pnpm exec vite build && pnpm exec vite preview --port 4173 --strictPort', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI },

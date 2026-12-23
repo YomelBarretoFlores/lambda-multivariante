@@ -1,5 +1,5 @@
 import katex from 'katex';
-import { memo } from 'react';
+import { memo, useLayoutEffect, useRef } from 'react';
 
 /* Marcas de color compartidas por fórmulas y gráficos. */
 const macros = {
@@ -20,4 +20,22 @@ export const Texto = memo(function Texto({ children, grande = false }: { childre
   });
 });
 
-export const Formula = ({ children }: { children: string }) => <div className="formula"><Texto grande>{children}</Texto></div>;
+/** Fórmula destacada. Si no cabe, reduce la letra hasta un mínimo legible; después, se desliza. */
+export function Formula({ children }: { children: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const e = ref.current!;
+    const ajustar = () => {
+      e.style.fontSize = '';
+      const libre = e.clientWidth - 40;
+      const ancho = e.scrollWidth - 40;
+      if (ancho > libre) e.style.fontSize = `${Math.max(11.5, Math.floor(parseFloat(getComputedStyle(e).fontSize) * (libre / ancho) * 9.7) / 10)}px`;
+    };
+    ajustar();
+    void document.fonts?.ready.then(ajustar);
+    const o = new ResizeObserver(ajustar);
+    o.observe(e.parentElement!);
+    return () => o.disconnect();
+  }, [children]);
+  return <div className="formula" ref={ref}><Texto grande>{children}</Texto></div>;
+}

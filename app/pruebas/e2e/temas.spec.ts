@@ -4,7 +4,6 @@ import { cargarContenido } from '../../herramientas/cargar.ts';
 import type { Reto } from '../../src/dominio/esquema.ts';
 
 const { temas, curso } = cargarContenido(join(import.meta.dirname, '../../../contenido'));
-const acp = temas.acp!;
 const RUTAS = ['/', '/cuaderno', ...curso.temas.map((t) => `/tema/${t.id}`)];
 
 const sinDesborde = async (p: Page, donde: string) =>
@@ -24,17 +23,27 @@ test('todas las páginas abren sin errores ni desborde', async ({ page }) => {
   expect(errores).toEqual([]);
 });
 
-test('las seis escenas se completan con «Muéstrame cómo» y quedan guardadas', async ({ page }) => {
-  await page.goto('/#/tema/acp/escenas');
-  for (const [i, e] of acp.escenas.entries()) {
-    await expect(page.getByRole('heading', { name: e.titulo })).toBeVisible();
-    await sinDesborde(page, e.id);
-    await page.getByRole('button', { name: 'Muéstrame cómo' }).click();
-    await page.getByRole('button', { name: i === acp.escenas.length - 1 ? 'Terminar' : 'Siguiente escena' }).click({ timeout: 12_000 });
-  }
-  await page.reload();
-  await expect(page.getByText('6 de 6').first()).toBeVisible();
-});
+for (const f of curso.temas.filter((t) => temas[t.id])) {
+  const tema = temas[f.id]!;
+  test(`${f.id}: las escenas se completan y quedan guardadas`, async ({ page }) => {
+    const errores: string[] = [];
+    page.on('pageerror', (e) => errores.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/tema/${f.id}/escenas`);
+    for (const [i, e] of tema.escenas.entries()) {
+      await expect(page.getByRole('heading', { name: e.titulo })).toBeVisible();
+      await expect(page.locator('.katex-error')).toHaveCount(0);
+      await sinDesborde(page, e.id);
+      if (e.motor === 'piezas') for (const b of await page.locator('.piezas button').all()) await b.click();
+      else await page.getByRole('button', { name: 'Muéstrame cómo' }).click();
+      await page.getByRole('button', { name: i === tema.escenas.length - 1 ? 'Terminar' : 'Siguiente escena' }).click();
+    }
+    await page.reload();
+    await expect(page.getByText(`${tema.escenas.length} de ${tema.escenas.length}`).first()).toBeVisible();
+    expect(errores).toEqual([]);
+  });
+}
 
 test('una escena se logra arrastrando la varilla', async ({ page }) => {
   await page.goto('/#/tema/acp/escenas');
@@ -77,10 +86,10 @@ async function responder(page: Page, r: Reto, bien: boolean) {
   }
 }
 
-for (const n of acp.niveles) {
-  test(`nivel ${n.id}: fallar muestra la solución y el reto vuelve`, async ({ page }) => {
-    const retos = acp.retos.filter((r) => r.nivel === n.id);
-    await page.goto(`/#/tema/acp/retos/${n.id}`);
+for (const [id, tema] of Object.entries(temas)) for (const n of tema.niveles) {
+  test(`${id}, nivel ${n.id}: fallar muestra la solución y el reto vuelve`, async ({ page }) => {
+    const retos = tema.retos.filter((r) => r.nivel === n.id);
+    await page.goto(`/#/tema/${id}/retos/${n.id}`);
     await page.getByRole('button', { name: 'Empezar' }).click();
     for (const bien of [false, true]) {
       for (const r of retos) {
@@ -105,7 +114,7 @@ for (const n of acp.niveles) {
 
 test('el cuaderno se abre en modo docente y avanza con el teclado', async ({ page }) => {
   await page.goto('/#/cuaderno');
-  const p = acp.cuaderno[1]!;
+  const p = temas.acp!.cuaderno[1]!;
   await expect(page.getByRole('link', { name: p.titulo })).toHaveCount(0);
   await page.getByLabel(/Modo docente/).check();
   await page.getByRole('link', { name: p.titulo }).click();

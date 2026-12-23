@@ -1,0 +1,84 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: correspondencias
+escenas:
+  - id: COR_E1
+    titulo: ¿Todos responden igual?
+    texto: "Cien personas inventadas de tres regiones dicen cómo se informan. Cada barra es el perfil de una región: qué parte elige cada medio."
+    tarea: Baja la asociación hasta que las tres regiones respondan igual.
+    hallazgo: Con perfiles iguales, saber la región no dice nada sobre el medio. No hay nada que dibujar. Lo interesante es cuánto se apartan de eso.
+    motor: correspondencias.perfiles
+    solucion:
+      - 0
+  - id: COR_E2
+    titulo: Lo que se esperaba
+    texto: "Si región y medio no tuvieran relación, cada celda valdría $\\clave{e_{ij}}$. Compara eso con lo observado: ahí está la asociación."
+    formula: $e_{ij}=\dfrac{\text{fila}_i\cdot\text{columna}_j}{n},\qquad\chi^2=\displaystyle\sum_{i,j}\dfrac{(\dato{n_{ij}}-\clave{e_{ij}})^2}{\clave{e_{ij}}}$
+    tarea: Encuentra la celda que más aporta a la χ².
+    hallazgo: "Sierra y radio: se esperaban 12 y hubo 20. Las celdas que más se apartan de lo esperado son las que darán forma al mapa."
+    motor: correspondencias.celda
+    solucion:
+      - 2
+      - 1
+  - id: COR_E3
+    titulo: Quitar el efecto del tamaño
+    texto: La misma asociación, con más personas encuestadas. La $\chi^2$ crece aunque los perfiles no cambien.
+    formula: $\clave{\text{Inercia}=\dfrac{\chi^2}{\mano{n}}}$
+    tarea: Sube la muestra hasta 1000 y mira cuál de las dos medidas se queda quieta.
+    hallazgo: La inercia no depende de cuántas personas encuestaste, solo de cuánto difieren los perfiles. Eso es lo que reparte el mapa.
+    motor: correspondencias.inercia
+    solucion:
+      - 1000
+  - id: COR_E4
+    titulo: Dibujar la tabla
+    texto: "El mapa coloca juntas las regiones con perfiles parecidos. La inercia es el equivalente de la varianza: cada eje recoge una parte."
+    formula: $\text{Inercia}=\lambda_1+\lambda_2$
+    tarea: Sube la asociación al máximo y observa qué se separa del centro.
+    hallazgo: "El centro es el perfil promedio. Sierra y radio se alejan hacia el mismo lado, y Costa e internet hacia el opuesto: esas son las asociaciones de la tabla."
+    motor: correspondencias.mapa
+    solucion:
+      - 1
+  - id: COR_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\text{Inercia}=\dfrac{\chi^2}{n}$
+    tarea: Toca las tres piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\chi^2$
+        texto: Cuánto se aparta la tabla de lo que se esperaría sin asociación.
+      - formula: $n$
+        texto: El total de casos. Dividir entre él permite comparar tablas de distinto tamaño.
+      - formula: $\text{Inercia}$
+        texto: La asociación total, que el mapa reparte entre sus ejes.
+niveles:
+  - id: concepto
+    titulo: Leer un mapa de categorías
+    entrada:
+      titulo: Un ACP para tablas
+      texto: El análisis de correspondencias dibuja una tabla de contingencia. El múltiple aplica la misma idea a tres o más variables cualitativas.
+      formula: $e_{ij}=\dfrac{\text{fila}_i\cdot\text{columna}_j}{n}$
+  - id: demostracion
+    titulo: De la χ² al mapa
+    entrada:
+      titulo: Una suma de cuadrados disfrazada
+      texto: La χ² dividida entre n es una suma de cuadrados. Por eso se puede repartir en ejes, igual que la varianza en el ACP.
+      formula: $\dfrac{\chi^2}{n}=\sum_k\lambda_k$
+cuaderno:
+  - id: COR_P1
+    titulo: La inercia es la χ² entre n
+    reto: COR_D1
+    conclusion: El mapa reparte la asociación de la tabla igual que el ACP reparte la varianza.
+  - id: COR_P2
+    titulo: Por qué se espera fila por columna entre n
+    reto: COR_C2
+    conclusion: Los valores esperados salen de suponer independencia.
+    pasos:
+      - formula: $P(\text{fila}\ i\ \text{y columna}\ j)=P(\text{fila}\ i)\cdot P(\text{columna}\ j)$
+        porque: Es la definición de independencia.
+      - formula: $\approx\dfrac{\text{fila}_i}{n}\cdot\dfrac{\text{columna}_j}{n}$
+        porque: Las probabilidades se estiman con los totales de la tabla.
+      - formula: $e_{ij}=n\cdot\dfrac{\text{fila}_i}{n}\cdot\dfrac{\text{columna}_j}{n}$
+        porque: "Casos esperados: total por probabilidad."
+      - formula: $=\dfrac{\text{fila}_i\cdot\text{columna}_j}{n}$
+        porque: Se simplifica una n.

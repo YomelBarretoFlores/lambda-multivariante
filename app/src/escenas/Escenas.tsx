@@ -34,21 +34,26 @@ function Movil({ escena, demo, lograr }: PropsFigura) {
     const paso = (ahora: number) => {
       const k = Math.min(1, (ahora - inicio) / ms);
       const s = k * k * (3 - 2 * k);
-      setValores(desde.map((v, i) => (k === 1 ? escena.solucion[i]! : v + (escena.solucion[i]! - v) * s)));
+      setValores(desde.map((v, i) => { // respeta el paso de cada control: nada de fracciones de fila o de grupo
+        const { paso, min } = m!.controles[i]!;
+        return k === 1 ? escena.solucion[i]! : Number((min + Math.round((v + (escena.solucion[i]! - v) * s - min) / paso) * paso).toFixed(4));
+      }));
       if (k < 1) r = requestAnimationFrame(paso);
     };
     r = requestAnimationFrame(paso);
     return () => cancelAnimationFrame(r);
-  }, [demo, escena]);
+  }, [demo, escena, m]);
 
   if (!m || !V) return <p role="alert">Falta el motor «{escena.motor}».</p>;
   const cambiar = (i: number, v: number) => { tocado.current = true; setValores((xs) => xs.with(i, v)); };
   return (
     <div className="figura">
       <V valores={valores} cambiar={cambiar} />
-      {m.controles.map((c, i) => (
+      {m.controles.map((c, i) => c.opciones ? (
+        <div key={c.nombre} className="control opciones" role="group" aria-label={c.nombre}><span>{c.nombre}</span>{c.opciones.map((o, k) => <button key={o} type="button" className="ficha" aria-pressed={Math.round(valores[i]!) === k + 1} onClick={() => cambiar(i, k + 1)}>{o}</button>)}</div>
+      ) : (
         <label key={c.nombre} className="control">
-          <span>{c.nombre}</span><output>{valores[i]!.toFixed(c.paso < 1 ? 1 : 0)}{c.unidad}</output>
+          <span>{c.nombre}</span><output>{valores[i]!.toFixed(c.paso >= 1 ? 0 : c.paso >= 0.1 ? 1 : 2)}{c.unidad}</output>
           <input type="range" min={c.min} max={c.max} step={c.paso} value={valores[i]} style={{ '--p': `${(100 * (valores[i]! - c.min)) / (c.max - c.min)}%` } as CSSProperties} onChange={(e) => cambiar(i, Number(e.target.value))} />
         </label>
       ))}

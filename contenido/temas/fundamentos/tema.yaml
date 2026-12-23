@@ -1,0 +1,87 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: fundamentos
+escenas:
+  - id: FUN_E1
+    titulo: Una fila, un punto
+    texto: "Una base de datos es una tabla. Cada fila es un estudiante (aquí, cinco inventados) y cada columna, una variable. Pero también es un dibujo: cada fila es un punto."
+    tarea: Recorre las filas y encuentra al estudiante que está justo en el centro del grupo.
+    hallazgo: "Ese estudiante estudia 5 horas y saca 12: exactamente el promedio. La tabla y la nube cuentan lo mismo."
+    motor: fundamentos.filas
+    solucion:
+      - 3
+  - id: FUN_E2
+    titulo: El punto de equilibrio
+    texto: "Busca un centro $\\mano{c}$ para la nube. Desde ahí, cada estudiante se desvía un poco: unos hacia un lado, otros hacia el otro."
+    formula: $\displaystyle\sum_i(\dato{x_i}-\mano{c})=0\;\Rightarrow\;\mano{c}=\clave{\bar x}$
+    tarea: Mueve el centro hasta que las desviaciones se cancelen en las dos variables.
+    hallazgo: Solo la media equilibra la nube. Restarla a cada fila da la matriz centrada $X_c$.
+    motor: fundamentos.centro
+    solucion:
+      - 5
+      - 12
+  - id: FUN_E3
+    titulo: Rectángulos con signo
+    texto: "Cada punto forma un rectángulo con el centro: su ancho es la desviación en horas, y su alto, la desviación en nota. Turquesa si ambas van en el mismo sentido, rosa si se contradicen."
+    formula: $s_{12}=\dfrac{1}{n-1}\displaystyle\sum_i\dato{(x_{i1}-\bar x_1)}\,\dato{(x_{i2}-\bar x_2)}$
+    tarea: Sube la nota del primer estudiante hasta que la covarianza se vuelva negativa.
+    hallazgo: Un solo caso cambió el signo. La covarianza suma áreas, así que un punto lejano pesa muchísimo.
+    motor: fundamentos.areas
+    solucion:
+      - 18
+  - id: FUN_E4
+    titulo: Todas las cuentas en una
+    texto: Para multiplicar $X_c^\top X_c$ se toma una columna de desviaciones, se multiplica por otra y se suma. Cada par de columnas da una celda de $S$.
+    formula: $\clave{S=\dfrac{1}{n-1}X_c^\top X_c}$
+    tarea: Elige las dos columnas que fabrican la covarianza.
+    hallazgo: Una columna consigo misma da una varianza y va en la diagonal. Dos columnas distintas dan una covarianza, y aparece dos veces.
+    motor: fundamentos.producto
+    solucion:
+      - 1
+      - 2
+  - id: FUN_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $S=\dfrac{1}{n-1}X_c^\top X_c$
+    tarea: Toca las cuatro piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $X_c$
+        texto: "Los datos con la media restada: cada fila es un punto visto desde el centro."
+      - formula: $X_c^\top X_c$
+        texto: Todas las sumas de productos entre pares de variables, en una sola operación.
+      - formula: $\frac{1}{n-1}$
+        texto: Convierte la suma en promedio. Se divide entre n − 1 porque la media ya se estimó con los mismos datos.
+      - formula: $S$
+        texto: "El resumen de la nube: varianzas en la diagonal y covarianzas fuera de ella."
+niveles:
+  - id: concepto
+    titulo: De la tabla a la matriz
+    entrada:
+      titulo: Una tabla es una nube
+      texto: Cada fila de la base es un punto y cada columna, un eje. La matriz de covarianzas resume qué forma tiene esa nube.
+      formula: $X_c=X-\mathbf 1\bar x^\top$
+  - id: demostracion
+    titulo: Por qué funciona
+    entrada:
+      titulo: Una multiplicación que hace todo
+      texto: Multiplicar la matriz centrada por su transpuesta calcula todas las varianzas y covarianzas a la vez.
+      formula: $S=\dfrac{1}{n-1}X_c^\top X_c$
+cuaderno:
+  - id: FUN_P1
+    titulo: La matriz de covarianzas sale de los datos centrados
+    reto: FUN_D1
+    conclusion: $S$ guarda en la celda $(j,k)$ la covarianza entre las variables $j$ y $k$.
+  - id: FUN_P2
+    titulo: Una varianza nunca es negativa
+    reto: FUN_D3
+    conclusion: "$S$ es semidefinida positiva: ninguna combinación de variables tiene varianza negativa."
+    pasos:
+      - formula: $a^\top Sa=\dfrac{1}{n-1}\,a^\top X_c^\top X_c\,a$
+        porque: Se reemplaza $S$ por su definición.
+      - formula: $=\dfrac{1}{n-1}\,(X_ca)^\top(X_ca)$
+        porque: "La transpuesta de un producto invierte el orden: $(X_ca)^\\top=a^\\top X_c^\\top$."
+      - formula: $=\dfrac{1}{n-1}\lVert X_ca\rVert^2$
+        porque: Un vector por sí mismo es la suma de sus cuadrados.
+      - formula: $\ge 0$
+        porque: Una suma de cuadrados no puede ser negativa.

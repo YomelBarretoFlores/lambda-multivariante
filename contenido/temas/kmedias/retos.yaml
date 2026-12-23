@@ -1,0 +1,155 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: KME_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - particion
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: La suma de cuadrados dentro de los grupos
+      correcta: true
+    - id: b
+      texto: La distancia entre los centros de los grupos
+      por_que_falla: "No la minimiza. Al contrario: grupos compactos suelen quedar con centros alejados."
+    - id: c
+      texto: El número de grupos
+      por_que_falla: K lo eliges tú antes de empezar. El algoritmo no lo cambia.
+    - id: d
+      texto: El número de variables
+      por_que_falla: Las variables no se tocan. Reducirlas es tarea del ACP.
+  enunciado: ¿Qué busca minimizar K-medias?
+  camino:
+    - "Cada punto tiene un costo: su distancia al cuadrado hasta el centro de su grupo."
+    - Se suman todos los costos de todos los grupos.
+    - Repartir y mover centros solo puede bajar esa suma.
+  idea_clave: Cada caso debe quedar cerca del centro de su grupo. Eso es la suma de cuadrados interna.
+- id: KME_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - particion
+  tipo: numerico
+  respuesta: 5
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 4
+      por_que_falla: 4 es la mediana. K-medias usa la media.
+    - valor: 15
+      por_que_falla: 15 es la suma. Falta dividir entre 3.
+    - valor: 5.5
+      por_que_falla: 5.5 es el punto medio entre el menor y el mayor. La media usa todos los valores.
+  enunciado: Un grupo tiene los valores 2, 4 y 9. ¿A dónde se mueve su centro en el siguiente paso?
+  camino:
+    - "Suma: $2+4+9=15$."
+    - "Divide entre los 3 casos: $15/3=5$."
+  idea_clave: El centro siempre se muda a la media de los casos que tiene asignados en ese momento.
+- id: KME_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - particion
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: El resultado depende de los centros iniciales; conviene repetir con varios inicios y elegir el menor desorden
+      correcta: true
+    - id: b
+      texto: El programa tiene un error, porque K-medias da siempre lo mismo
+      por_que_falla: K-medias llega a un mínimo local. Con otro inicio puede llegar a otro.
+    - id: c
+      texto: Los datos no se pueden agrupar
+      por_que_falla: Dos resultados distintos no lo demuestran. Primero prueba más inicios.
+    - id: d
+      texto: Hay que promediar las etiquetas de ambos resultados
+      por_que_falla: Las etiquetas son nombres arbitrarios. Promediarlas no significa nada.
+  enunciado: Ejecutas K-medias dos veces con los mismos datos y obtienes grupos distintos. ¿Qué ocurre?
+  camino:
+    - Cada ejecución parte de centros elegidos al azar.
+    - Desde ahí solo baja hasta el valle más cercano.
+    - "Solución habitual: muchos inicios, y quedarse con la menor suma de cuadrados interna."
+  idea_clave: K-medias garantiza un mínimo local, no el mejor reparto posible.
+- id: KME_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - particion
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\sum_i\lVert x_i-c\rVert^2=\sum_i\lVert(x_i-\bar x)+(\bar x-c)\rVert^2$
+      porque: "Se suma y se resta la media: no cambia nada."
+    - id: p2
+      formula: $=\sum_i\lVert x_i-\bar x\rVert^2+2(\bar x-c)^\top\sum_i(x_i-\bar x)+n\lVert\bar x-c\rVert^2$
+      porque: Se desarrolla el cuadrado. La parte que no depende de i sale de la suma.
+    - id: p3
+      formula: $=\sum_i\lVert x_i-\bar x\rVert^2+n\lVert\bar x-c\rVert^2$
+      porque: "Las desviaciones respecto a la media suman 0: el término del medio desaparece."
+    - id: p4
+      formula: $\ge\sum_i\lVert x_i-\bar x\rVert^2$
+      porque: Lo que sobra es un cuadrado. Vale 0 solo si $c=\bar x$.
+  enunciado: Ordena la prueba de que la media es el mejor centro.
+  idea_clave: Sumar y restar la media es el truco central. Se usa también en el análisis de varianza.
+- id: KME_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - particion
+  tipo: completar
+  lineas:
+    - $f(c)=\sum_i\lVert x_i-c\rVert^2$
+    - $\dfrac{\partial f}{\partial c}=$ ▢ $=0$
+    - $c=$ ▢
+  fichas:
+    - id: f1
+      texto: $-2\sum_i(x_i-c)$
+    - id: f2
+      texto: $\frac1n\sum_ix_i$
+    - id: f3
+      texto: $2\sum_ix_i$
+      por_que_falla: "Al derivar, $c$ no desaparece: es la variable. Queda dentro de la suma."
+    - id: f4
+      texto: $\sum_ix_i$
+      por_que_falla: $\sum_ic=nc$, así que falta dividir entre $n$.
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa la misma demostración con derivadas.
+  camino:
+    - "Deriva cada cuadrado: $-2(x_i-c)$, y suma."
+    - "Iguala a cero: $\\sum_ix_i-nc=0$."
+    - "Despeja: $c=\\frac1n\\sum_ix_i$."
+  idea_clave: Dos caminos distintos, el algebraico y el de derivadas, llegan a la misma media.
+- id: KME_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - particion
+  tipo: hallar_error
+  lineas:
+    - id: l1
+      formula: "Al repartir, cada punto va al centro más cercano: el desorden no aumenta."
+      porque: "Es correcta: cambiar a un centro más cercano solo puede bajar el costo."
+    - id: l2
+      formula: Al mover cada centro a su media, el desorden no aumenta.
+      porque: "Es correcta: la media es el mejor centro para cada grupo."
+    - id: l3
+      formula: Hay un número finito de repartos posibles, así que el proceso se detiene.
+      porque: "Es correcta: no puede bajar para siempre entre un número finito de opciones."
+    - id: l4
+      formula: Por lo tanto, el algoritmo encuentra siempre el mejor reparto de todos.
+      porque: Detenerse no es lo mismo que haber llegado al mejor reparto.
+  linea_error: l4
+  correccion: El algoritmo termina en un mínimo local.
+  enunciado: Un compañero explica por qué K-medias termina. Toca la primera afirmación que no se deduce de las anteriores.
+  camino:
+    - Las dos primeras afirmaciones dicen que el desorden nunca sube.
+    - La tercera dice que el proceso termina.
+    - "Pero puede terminar en un valle que no es el más profundo: un mínimo local."
+  idea_clave: Que un proceso baje y se detenga no asegura que haya llegado al punto más bajo de todos.

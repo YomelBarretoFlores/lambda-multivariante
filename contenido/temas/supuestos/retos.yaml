@@ -1,0 +1,154 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: SUP_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - distancia
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Tiene en cuenta las varianzas y las correlaciones entre variables
+      correcta: true
+    - id: b
+      texto: Es más rápida de calcular
+      por_que_falla: "Al contrario: hay que invertir una matriz."
+    - id: c
+      texto: Solo se puede usar con variables independientes
+      por_que_falla: Con variables independientes y de varianza 1 coincide con la euclidiana. Su ventaja aparece cuando hay correlación.
+    - id: d
+      texto: Ignora los valores extremos
+      por_que_falla: "No los ignora: se usa precisamente para detectarlos."
+  enunciado: ¿Qué ventaja tiene la distancia de Mahalanobis sobre la euclidiana?
+  camino:
+    - La euclidiana trata todas las direcciones por igual.
+    - Si la nube es alargada, alejarse a lo largo es común, y alejarse a lo ancho es raro.
+    - $\Sigma^{-1}$ incorpora esa forma en la distancia.
+  idea_clave: Mahalanobis mide qué tan raro es un caso para la forma de la nube, no solo qué tan lejos está.
+- id: SUP_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - colinealidad
+  tipo: numerico
+  respuesta: 10
+  tolerancia: 0.05
+  errores_frecuentes:
+    - valor: 0.1
+      por_que_falla: 0.1 es la tolerancia, 1 − R². El VIF es su inverso.
+    - valor: 1.11
+      por_que_falla: Dividiste entre R². El VIF es 1/(1 − R²).
+    - valor: 0.9
+      por_que_falla: 0.9 es el R². Falta aplicar la fórmula.
+  enunciado: Una variable se explica con $R^2=0.90$ a partir de las demás. ¿Cuánto vale su factor de inflación de la varianza (VIF)?
+  camino:
+    - "Fórmula: $\\mathrm{VIF}=\\dfrac{1}{1-R^2}$."
+    - "$1-0.90=0.10$: solo el 10 % de la variable es información propia."
+    - $1/0.10=10$.
+  idea_clave: $\mathrm{VIF}=1/(1-R^2)$. Un valor de 10 suele tomarse como señal de multicolinealidad seria; es una guía, no una ley.
+- id: SUP_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - normalidad
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Hay evidencia de que los datos no siguen una distribución normal multivariada
+      correcta: true
+    - id: b
+      texto: Los datos son normales multivariados con 97 % de confianza
+      por_que_falla: "El valor p no es la probabilidad de que la hipótesis sea cierta, y aquí es pequeño: va en contra."
+    - id: c
+      texto: Las variables no están correlacionadas
+      por_que_falla: La prueba de Mardia mira asimetría y curtosis, no correlaciones.
+    - id: d
+      texto: Cada variable por separado tiene que ser no normal
+      por_que_falla: Puede fallar la normalidad conjunta aunque cada variable parezca normal.
+  enunciado: La prueba de Mardia da $p=0.03$ en asimetría. Con un nivel de 5 %, ¿qué concluyes?
+  camino:
+    - "Hipótesis nula: los datos siguen una normal multivariada."
+    - "$0.03<0.05$: se rechaza."
+    - "Qué hacer: buscar casos atípicos, transformar variables o usar un método más robusto."
+  idea_clave: La hipótesis nula es la normalidad multivariada. Un valor p pequeño la pone en duda.
+- id: SUP_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - normalidad
+    - distancia
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $x\sim N_p(\mu,\Sigma)$
+      porque: El supuesto de partida.
+    - id: p2
+      formula: $z=\Sigma^{-1/2}(x-\mu)\sim N_p(0,I)$
+      porque: Una transformación lineal de una normal es normal. Aquí queda centrada y sin correlaciones.
+    - id: p3
+      formula: $z^\top z=(x-\mu)^\top\Sigma^{-1/2}\Sigma^{-1/2}(x-\mu)$
+      porque: Se reemplaza $z$. $\Sigma^{-1/2}$ es simétrica.
+    - id: p4
+      formula: $=(x-\mu)^\top\Sigma^{-1}(x-\mu)=d^2$
+      porque: "Se juntan las dos raíces: aparece la distancia de Mahalanobis."
+    - id: p5
+      formula: $d^2=\sum_{j=1}^pz_j^2\sim\chi^2_p$
+      porque: "Suma de p normales estándar independientes al cuadrado: es la definición de la χ²."
+  enunciado: Ordena la prueba de que $d^2$ sigue una $\chi^2$ con $p$ grados de libertad.
+  idea_clave: Al usar $\bar x$ y $S$ en lugar de $\mu$ y $\Sigma$, el resultado es aproximado y mejora con muestras grandes.
+- id: SUP_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - matrices
+    - normalidad
+  tipo: completar
+  lineas:
+    - $\mathrm{Cov}(z)=\Sigma^{-1/2}\,\cdot$ ▢ $\cdot\,\Sigma^{-1/2}$
+    - $=$ ▢
+  fichas:
+    - id: f1
+      texto: $\Sigma$
+    - id: f2
+      texto: $I$
+    - id: f3
+      texto: $\Sigma^{-1}$
+      por_que_falla: En el centro va la covarianza de $x$, que es $\Sigma$.
+    - id: f4
+      texto: $0$
+      por_que_falla: Las covarianzas quedan en 0, pero las varianzas quedan en 1. Esa matriz es la identidad.
+  solucion:
+    - f1
+    - f2
+  enunciado: Sea $z=\Sigma^{-1/2}(x-\mu)$. Completa su matriz de covarianzas.
+  camino:
+    - "Para una matriz fija $A$: $\\mathrm{Cov}(Ax)=A\\,\\Sigma\\,A^\\top$."
+    - Con $A=\Sigma^{-1/2}$ queda $\Sigma^{-1/2}\Sigma\Sigma^{-1/2}$.
+    - "Como $\\Sigma=\\Sigma^{1/2}\\Sigma^{1/2}$, todo se cancela: $I$."
+  idea_clave: "$\\Sigma^{-1/2}$ se diseñó para esto: dejar varianzas 1 y covarianzas 0."
+- id: SUP_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - distancia
+  tipo: numerico
+  respuesta: 2
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 13
+      por_que_falla: "Sumaste los cuadrados sin dividir entre las varianzas: eso es la distancia euclidiana al cuadrado."
+    - valor: 1.41
+      por_que_falla: Esa es la distancia. Se pide la distancia al cuadrado.
+    - valor: 0.83
+      por_que_falla: Dividiste entre la varianza sin elevar la diferencia al cuadrado.
+  enunciado: $\Sigma$ es diagonal, con varianzas 4 y 9. Un caso se aparta del centro $(2,\,3)$. ¿Cuánto vale $d^2$?
+  camino:
+    - "La inversa de una matriz diagonal invierte cada elemento: $1/4$ y $1/9$."
+    - $d^2=\dfrac{2^2}{4}+\dfrac{3^2}{9}$.
+    - "$=1+1=2$: está a una desviación estándar en cada variable."
+  idea_clave: Sin correlaciones, Mahalanobis es la suma de los valores z al cuadrado.

@@ -1,0 +1,82 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: jerarquico
+escenas:
+  - id: JER_E1
+    titulo: ¿Quién se junta con quién?
+    texto: Ocho distritos inventados. Primero se unen los dos más parecidos, luego los siguientes, hasta que todos forman un solo grupo. El árbol guarda esa historia.
+    tarea: Mueve la línea de corte hasta que queden exactamente tres grupos.
+    hallazgo: Cada rama que cruza la línea es un grupo. Cortar más arriba da menos grupos, y más distintos entre sí.
+    motor: jerarquico.corte
+    solucion:
+      - 1.8
+  - id: JER_E2
+    titulo: ¿Desde dónde se mide?
+    texto: "Entre dos puntos la distancia es clara. Entre dos grupos hay que decidir: ¿los más cercanos, el promedio de todos los pares o los más lejanos?"
+    formula: $d(A,B)=\min,\ \text{promedio o}\ \max\ \text{de}\ \lVert\dato{a}-\dato{b}\rVert$
+    tarea: Prueba los tres enlaces y quédate con el que da la distancia mayor.
+    hallazgo: El enlace simple une por el punto más cercano y puede formar cadenas. El completo exige que todos estén cerca. Cada criterio arma un árbol distinto.
+    motor: jerarquico.enlace
+    solucion:
+      - 3
+  - id: JER_E3
+    titulo: El precio de unir
+    texto: "Ward piensa distinto: ¿cuánto desorden agrego si junto estos dos grupos? El desorden es la suma de cuadrados alrededor del centro."
+    formula: $\clave{\Delta}=SC_{A\cup B}-SC_A-SC_B=\dfrac{n_An_B}{n_A+n_B}\lVert\dato{\bar x_A}-\dato{\bar x_B}\rVert^2$
+    tarea: Acerca los grupos hasta que unirlos cueste menos de 1.
+    hallazgo: "Las dos cuentas coinciden siempre. Basta con los centros y los tamaños: no hace falta recalcular punto por punto."
+    motor: jerarquico.ward
+    solucion:
+      - 0.6
+  - id: JER_E4
+    titulo: El tamaño también pesa
+    texto: La distancia entre los centros está fija. Ahora cambia cuántos casos tiene cada grupo.
+    formula: $\Delta=\clave{\dfrac{\mano{n_A}\mano{n_B}}{\mano{n_A}+\mano{n_B}}}\lVert\bar x_A-\bar x_B\rVert^2$
+    tarea: Lleva los dos grupos a 10 casos y mira el costo.
+    hallazgo: Unir dos grupos grandes cuesta mucho más que sumar un caso suelto. Por eso Ward tiende a formar grupos de tamaño parecido.
+    motor: jerarquico.tamano
+    solucion:
+      - 10
+      - 10
+  - id: JER_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\Delta=\dfrac{n_An_B}{n_A+n_B}\,\lVert\bar x_A-\bar x_B\rVert^2$
+    tarea: Toca las tres piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\Delta$
+        texto: El aumento de desorden interno si se unen los dos grupos. Ward une el par con menor costo.
+      - formula: $\frac{n_An_B}{n_A+n_B}$
+        texto: El peso de los tamaños. Es pequeño si uno de los grupos es pequeño.
+      - formula: $\lVert\bar x_A-\bar x_B\rVert^2$
+        texto: Qué tan lejos están los centros, al cuadrado.
+niveles:
+  - id: concepto
+    titulo: Leer un árbol de grupos
+    entrada:
+      titulo: De los casos al árbol
+      texto: El método jerárquico no pide el número de grupos por adelantado. Une de dos en dos y dibuja la historia en un dendrograma.
+      formula: $\text{altura de la unión}=\text{distancia entre los grupos}$
+  - id: demostracion
+    titulo: El costo de Ward
+    entrada:
+      titulo: Desorden antes y después
+      texto: Unir dos grupos siempre aumenta la suma de cuadrados interna. La demostración calcula exactamente cuánto.
+      formula: $\Delta=SC_{A\cup B}-SC_A-SC_B$
+cuaderno:
+  - id: JER_P1
+    titulo: El costo de unir dos grupos
+    reto: JER_D1
+    conclusion: Para saber cuánto cuesta unir, bastan los tamaños y los centros.
+  - id: JER_P2
+    titulo: Dónde queda el centro del grupo unido
+    reto: JER_D2
+    conclusion: El nuevo centro se acerca más al grupo grande.
+    pasos:
+      - formula: $\bar x=\dfrac{n_A\bar x_A+n_B\bar x_B}{n_A+n_B}$
+        porque: La media de todos es el promedio de las medias, ponderado por tamaño.
+      - formula: $\bar x_A-\bar x=\dfrac{(n_A+n_B)\bar x_A-n_A\bar x_A-n_B\bar x_B}{n_A+n_B}$
+        porque: Se resta con denominador común.
+      - formula: $=\dfrac{n_B}{n_A+n_B}(\bar x_A-\bar x_B)$
+        porque: $n_A\bar x_A$ se cancela y $n_B$ sale como factor.

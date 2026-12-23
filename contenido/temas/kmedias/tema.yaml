@@ -1,0 +1,84 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: kmedias
+escenas:
+  - id: KME_E1
+    titulo: ¿Dónde pondrías la posta?
+    texto: "Ocho casas de una comunidad inventada necesitan una posta médica. El esfuerzo es la suma de las distancias al cuadrado: ir muy lejos cuesta mucho más."
+    tarea: Arrastra la bandera hasta que el esfuerzo sea el menor posible.
+    hallazgo: "Encontraste el promedio de las posiciones. No está en ninguna casa: es el centro de equilibrio de todas."
+    motor: kmedias.bandera
+    solucion:
+      - -0.2
+      - 0.2
+  - id: KME_E2
+    titulo: Lo inevitable y lo evitable
+    texto: "El esfuerzo se parte en dos: lo que cuesta estar en la media, que nadie puede evitar, y un castigo por poner el centro $\\mano{c}$ en otro lado."
+    formula: $\displaystyle\sum_i\lVert\dato{x_i}-\mano{c}\rVert^2=\sum_i\lVert\dato{x_i}-\bar x\rVert^2+\clave{n\lVert\bar x-\mano{c}\rVert^2}$
+    tarea: Mueve el centro hasta eliminar el castigo.
+    hallazgo: El castigo es una parábola con su fondo en la media. Por eso la media es el mejor centro, sin tener que probar otros.
+    motor: kmedias.parabola
+    solucion:
+      - 5
+  - id: KME_E3
+    titulo: Repartir y mover
+    texto: "Con tres centros se repiten dos pasos: cada punto se une al centro más cercano, y cada centro se muda a la media de su grupo."
+    formula: $\text{grupo}(\dato{x_i})=\arg\min_k\lVert\dato{x_i}-\mano{c_k}\rVert^2,\qquad\mano{c_k}=\bar x_k$
+    tarea: Avanza paso a paso hasta que nada cambie.
+    hallazgo: El desorden interno bajó en cada paso y ya no puede bajar más. Con otro inicio podría terminar en otro reparto.
+    motor: kmedias.pasos
+    solucion:
+      - 6
+  - id: KME_E4
+    titulo: ¿Cuántos grupos?
+    texto: "Más grupos siempre dan menos desorden: con un grupo por punto sería cero. La pregunta es cuándo deja de valer la pena."
+    formula: $W(\mano{K})=\displaystyle\sum_{k=1}^{\mano{K}}\sum_{i\in k}\lVert\dato{x_i}-\bar x_k\rVert^2$
+    tarea: "Encuentra el codo: el último número de grupos con una mejora grande."
+    hallazgo: "Hasta tres grupos la curva cae con fuerza. Después casi no baja: solo se están partiendo grupos que ya eran compactos."
+    motor: kmedias.codo
+    solucion:
+      - 3
+  - id: KME_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\displaystyle\sum_i\lVert x_i-c\rVert^2=\sum_i\lVert x_i-\bar x\rVert^2+n\lVert\bar x-c\rVert^2$
+    tarea: Toca las tres piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\sum\lVert x_i-c\rVert^2$
+        texto: El desorden del grupo visto desde cualquier centro c.
+      - formula: $\sum\lVert x_i-\bar x\rVert^2$
+        texto: "El desorden mínimo: el que queda cuando el centro es la media."
+      - formula: $n\lVert\bar x-c\rVert^2$
+        texto: El castigo por no usar la media. Vale 0 solo si c es la media.
+niveles:
+  - id: concepto
+    titulo: Cómo trabaja K-medias
+    entrada:
+      titulo: K centros en busca de su grupo
+      texto: Tú eliges cuántos grupos quieres. El algoritmo busca los centros que dejan a cada caso lo más cerca posible del suyo.
+      formula: $\min\displaystyle\sum_{k=1}^K\sum_{i\in k}\lVert x_i-\bar x_k\rVert^2$
+  - id: demostracion
+    titulo: Por qué la media
+    entrada:
+      titulo: El mejor centro posible
+      texto: "Toda la eficacia del algoritmo descansa en un hecho: ningún punto resume mejor a un grupo que su media."
+      formula: $\displaystyle\sum_i\lVert x_i-c\rVert^2\ge\sum_i\lVert x_i-\bar x\rVert^2$
+cuaderno:
+  - id: KME_P1
+    titulo: La media es el mejor centro
+    reto: KME_D1
+    conclusion: Cualquier otro centro suma un castigo positivo.
+  - id: KME_P2
+    titulo: La misma prueba, con derivadas
+    reto: KME_D2
+    conclusion: El único punto donde la pendiente es cero es la media.
+    pasos:
+      - formula: $f(c)=\sum_i\lVert x_i-c\rVert^2$
+        porque: La función que se quiere minimizar.
+      - formula: $\dfrac{\partial f}{\partial c}=-2\sum_i(x_i-c)=0$
+        porque: En el mínimo la derivada se anula. El signo menos viene de derivar −c.
+      - formula: $\sum_ix_i=n\,c$
+        porque: Se cancela el −2 y se separa la suma.
+      - formula: $c=\dfrac1n\sum_ix_i=\bar x$
+        porque: "Se despeja: es la media. Como f es una parábola hacia arriba, es un mínimo."

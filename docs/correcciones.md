@@ -2,6 +2,18 @@
 
 Ninguna reemplaza la validación de un docente.
 
+## Análisis factorial
+| Dónde | Antes | Ahora |
+|---|---|---|
+| Guía de interpretación, AF_C2 y AF_D4 | h² = Σλ² sin condiciones | Se aclara que exige factores ortogonales |
+| AF_C2 | "La rotación no cambia esas sumas" | "La rotación no cambia la comunalidad" |
+| AF_D3 | "Toca la línea con el error" | Pide la primera línea que no se deduce de lo anterior |
+| Escena nueva | No había demostración de la rotación | Seis ítems con ejes que giran y comunalidad constante |
+
+## Contenido nuevo (sin validar)
+Fundamentos, supuestos, jerárquico, K-medias y correspondencias no existían en el MVP.
+Sus cálculos se comprueban en `app/pruebas/dominio.test.ts`, pero la redacción y el enfoque necesitan la revisión de un docente.
+
 ## ACP
 | Dónde | Antes | Ahora |
 |---|---|---|

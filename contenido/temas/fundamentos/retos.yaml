@@ -1,0 +1,161 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: FUN_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - matrices
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Cero
+      correcta: true
+    - id: b
+      texto: La varianza de la variable
+      por_que_falla: La varianza usa las desviaciones al cuadrado. Sin elevar, se cancelan.
+    - id: c
+      texto: La media de la variable
+      por_que_falla: La media ya se restó. Lo que queda son desviaciones a su alrededor.
+    - id: d
+      texto: Uno
+      por_que_falla: Eso ocurriría con las proporciones de una distribución, no con desviaciones.
+  enunciado: Centras una variable restándole su media. ¿Cuánto suman los valores centrados?
+  camino:
+    - "Escribe la suma: $\\sum_i(x_i-\\bar x)=\\sum_ix_i-n\\bar x$."
+    - Como $\bar x=\frac1n\sum_ix_i$, entonces $n\bar x=\sum_ix_i$.
+    - "Se restan dos cantidades iguales: 0."
+  idea_clave: "La media es el punto de equilibrio: lo que sobra por un lado falta por el otro."
+- id: FUN_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - matrices
+    - covarianza
+  tipo: numerico
+  respuesta: 6
+  tolerancia: 0.001
+  errores_frecuentes:
+    - valor: 16
+      por_que_falla: 16 son todas las celdas. Las covarianzas distintas están solo a un lado de la diagonal.
+    - valor: 12
+      por_que_falla: "Contaste cada covarianza dos veces: la de (1,2) es la misma que la de (2,1)."
+    - valor: 10
+      por_que_falla: 10 incluye también las 4 varianzas de la diagonal.
+    - valor: 4
+      por_que_falla: 4 son las varianzas, en la diagonal.
+  enunciado: Una matriz de covarianzas resume 4 variables. ¿Cuántas covarianzas distintas contiene, sin contar las varianzas?
+  camino:
+    - "La matriz es de $4\\times4$: 16 celdas."
+    - "Quita las 4 varianzas de la diagonal: quedan 12."
+    - Cada covarianza aparece dos veces, así que son 12/2 = 6.
+  idea_clave: Con $p$ variables hay $p(p-1)/2$ covarianzas distintas, porque la matriz es simétrica.
+- id: FUN_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - covarianza
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: No hay relación lineal, aunque podría haber una relación curva
+      correcta: true
+    - id: b
+      texto: Las variables son independientes
+      por_que_falla: La independencia implica covarianza 0, pero no al revés. Una parábola simétrica también da 0.
+    - id: c
+      texto: Las dos variables tienen varianza cero
+      por_que_falla: Cada una puede variar mucho. La covarianza mide si varían juntas.
+    - id: d
+      texto: Hubo un error, porque la covarianza siempre es positiva
+      por_que_falla: La covarianza puede ser negativa, cero o positiva.
+  enunciado: La covarianza entre dos variables es 0. ¿Qué puedes afirmar?
+  camino:
+    - Piensa en $y=x^2$ con $x$ repartida por igual a ambos lados de 0.
+    - "Los rectángulos positivos y negativos se cancelan: covarianza 0."
+    - Pero $y$ depende por completo de $x$. Covarianza 0 no es independencia.
+  idea_clave: La covarianza solo detecta tendencias en línea recta. Por eso conviene mirar siempre el gráfico.
+- id: FUN_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - matrices
+    - covarianza
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $(X_c^\top X_c)_{jk}=\sum_i(X_c^\top)_{ji}\,(X_c)_{ik}$
+      porque: "Regla del producto de matrices: fila por columna."
+    - id: p2
+      formula: $=\sum_i(X_c)_{ij}\,(X_c)_{ik}$
+      porque: Transponer intercambia filas y columnas.
+    - id: p3
+      formula: $=\sum_i(x_{ij}-\bar x_j)(x_{ik}-\bar x_k)$
+      porque: Cada celda de la matriz centrada es una desviación respecto a la media.
+    - id: p4
+      formula: $=(n-1)\,s_{jk}$
+      porque: Es la definición de covarianza muestral, sin dividir todavía.
+  enunciado: Ordena la prueba de que la celda $(j,k)$ de $X_c^\top X_c$ es una covarianza por $n-1$.
+  idea_clave: Dividiendo entre $n-1$ se obtiene $S=\frac{1}{n-1}X_c^\top X_c$, con todas las celdas a la vez.
+- id: FUN_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - matrices
+  tipo: completar
+  lineas:
+    - $X_c=X-\mathbf 1\bar x^\top$
+    - $\bar x^\top=$ ▢
+    - $X_c=($ ▢ $)\,X$
+  fichas:
+    - id: f1
+      texto: $\frac1n\mathbf 1^\top X$
+    - id: f2
+      texto: $I-\frac1n\mathbf 1\mathbf 1^\top$
+    - id: f3
+      texto: $\mathbf 1^\top X$
+      por_que_falla: Eso da las sumas de cada columna. Falta dividir entre n para tener medias.
+    - id: f4
+      texto: $I-\frac1n\mathbf 1^\top\mathbf 1$
+      por_que_falla: "$\\mathbf 1^\\top\\mathbf 1=n$ es un número. Hace falta una matriz $n\\times n$: $\\mathbf 1\\mathbf 1^\\top$."
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa cómo centrar toda la tabla con una sola multiplicación ($\mathbf 1$ es una columna de unos).
+  camino:
+    - "$\\mathbf 1^\\top X$ suma cada columna. Entre $n$, da las medias: $\\bar x^\\top$."
+    - "Reemplaza: $X_c=X-\\frac1n\\mathbf 1\\mathbf 1^\\top X$."
+    - Saca $X$ como factor común por la derecha.
+  idea_clave: "$I-\\frac1n\\mathbf 1\\mathbf 1^\\top$ se llama matriz de centrado: al multiplicarla, resta la media a cada columna."
+- id: FUN_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - matrices
+    - covarianza
+  tipo: hallar_error
+  lineas:
+    - id: l1
+      formula: $a^\top Sa=\dfrac{1}{n-1}\,a^\top X_c^\top X_c\,a$
+      porque: Es la definición de $S$ dentro del producto.
+    - id: l2
+      formula: $=\dfrac{1}{n-1}(X_ca)(X_ca)^\top$
+      porque: Ese orden da una matriz $n\times n$, no un número.
+    - id: l3
+      formula: $=\dfrac{1}{n-1}\lVert X_ca\rVert^2$
+      porque: Es correcta cuando la línea anterior tiene el orden adecuado.
+    - id: l4
+      formula: $\ge0$
+      porque: Una suma de cuadrados nunca es negativa.
+  linea_error: l2
+  correccion: $=\dfrac{1}{n-1}(X_ca)^\top(X_ca)$
+  enunciado: Se quiere probar que $a^\top Sa\ge0$. Toca la primera línea que no se deduce de lo anterior.
+  camino:
+    - "$(X_ca)^\\top=a^\\top X_c^\\top$: la transpuesta invierte el orden."
+    - Entonces $a^\top X_c^\top X_ca=(X_ca)^\top(X_ca)$.
+    - "Eso es un número: la suma de cuadrados del vector."
+  idea_clave: $v^\top v$ es un número (suma de cuadrados); $vv^\top$ es una matriz. El orden importa.

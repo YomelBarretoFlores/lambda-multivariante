@@ -1,0 +1,154 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: COR_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - tablas
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: La asociación entre categorías de variables cualitativas
+      correcta: true
+    - id: b
+      texto: La correlación entre variables numéricas
+      por_que_falla: Para eso están el ACP o la correlación. Aquí los datos son conteos.
+    - id: c
+      texto: La diferencia de medias entre grupos
+      por_que_falla: Eso lo estudia el análisis de varianza.
+    - id: d
+      texto: La predicción de una variable a partir de otras
+      por_que_falla: El método describe asociaciones. No hay una variable respuesta.
+  enunciado: ¿Qué estudia el análisis de correspondencias?
+  camino:
+    - "Mira qué datos usa: una tabla de conteos."
+    - Las filas y columnas son categorías, como región y medio.
+    - El mapa muestra cuáles se asocian.
+  idea_clave: Parte de una tabla de contingencia y muestra qué categorías aparecen juntas más de lo esperado.
+- id: COR_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - tablas
+  tipo: numerico
+  respuesta: 12
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 70
+      por_que_falla: Sumaste los totales. Hay que multiplicarlos y dividir entre n.
+    - valor: 1200
+      por_que_falla: Falta dividir entre el total de casos.
+    - valor: 0.12
+      por_que_falla: Esa es la probabilidad esperada. Multiplica por 100 casos.
+  enunciado: En una tabla de 100 casos, una fila suma 40 y una columna suma 30. ¿Cuántos casos se esperan en su cruce si no hay asociación?
+  camino:
+    - El 40 % de las personas está en esa fila.
+    - Sin asociación, también lo estaría el 40 % de las 30 de esa columna.
+    - $0.40\cdot30=12$, que es $40\cdot30/100$.
+  idea_clave: "$e_{ij}=\\text{fila}\\cdot\\text{columna}/n$: lo que tocaría por puro reparto proporcional."
+- id: COR_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - tablas
+    - inercia
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Que su perfil se parece al perfil promedio
+      correcta: true
+    - id: b
+      texto: Que tiene pocos casos
+      por_que_falla: El número de casos es su masa, no su posición.
+    - id: c
+      texto: Que no pertenece a la tabla
+      por_que_falla: Todas las categorías de la tabla aparecen en el mapa.
+    - id: d
+      texto: Que es la categoría más importante
+      por_que_falla: Las que más definen los ejes son las alejadas del centro con masa suficiente.
+  enunciado: En el mapa, una categoría bien representada cae casi en el origen. ¿Qué indica?
+  camino:
+    - El centro del mapa representa la ausencia de asociación.
+    - Una categoría cerca de ahí se reparte como el promedio.
+    - Las que están lejos son las que tienen un patrón propio.
+  idea_clave: El origen es el perfil promedio. Lo que se distingue de los demás se aleja de él.
+- id: COR_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - inercia
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\chi^2=\sum_{i,j}\dfrac{(n_{ij}-e_{ij})^2}{e_{ij}}$
+      porque: Definición de la χ².
+    - id: p2
+      formula: $=\sum_{i,j}\dfrac{(np_{ij}-nr_ic_j)^2}{nr_ic_j}$
+      porque: "Se pasa a proporciones: $n_{ij}=np_{ij}$ y $e_{ij}=nr_ic_j$."
+    - id: p3
+      formula: $=n\sum_{i,j}\dfrac{(p_{ij}-r_ic_j)^2}{r_ic_j}$
+      porque: "Arriba sale $n^2$ y abajo $n$: queda una $n$ fuera."
+    - id: p4
+      formula: $\dfrac{\chi^2}{n}=\sum_{i,j}s_{ij}^2$
+      porque: Cada término es el cuadrado de un residuo estandarizado $s_{ij}$.
+    - id: p5
+      formula: $=\mathrm{tr}(S^\top S)=\sum_k\lambda_k$
+      porque: La suma de cuadrados de una matriz es la traza, y la traza es la suma de autovalores.
+  enunciado: Ordena la prueba de que $\chi^2/n$ se reparte en autovalores. Aquí $r_i$ y $c_j$ son las proporciones de cada fila y columna.
+  idea_clave: "Es el mismo cierre que en el ACP: una traza que se reparte en autovalores. Allí era varianza; aquí, inercia."
+- id: COR_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - inercia
+  tipo: completar
+  lineas:
+    - $s_{ij}^2=\dfrac{(p_{ij}-r_ic_j)^2}{r_ic_j}$
+    - $s_{ij}=(p_{ij}-$ ▢ $)\,/$ ▢
+  fichas:
+    - id: f1
+      texto: $r_ic_j$
+    - id: f2
+      texto: $\sqrt{r_ic_j}$
+    - id: f3
+      texto: $n_{ij}$
+      por_que_falla: Aquí todo está en proporciones, no en conteos.
+    - id: f4
+      texto: $(r_ic_j)^2$
+      por_que_falla: "Se saca raíz, no se eleva: la raíz del denominador."
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa el residuo estandarizado de una celda.
+  camino:
+    - Saca raíz cuadrada a ambos lados.
+    - "Arriba queda la diferencia: $p_{ij}-r_ic_j$."
+    - Abajo queda $\sqrt{r_ic_j}$.
+  idea_clave: "Es la forma de siempre: lo observado menos lo esperado, dividido entre una medida de su variación."
+- id: COR_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - inercia
+  tipo: numerico
+  respuesta: 70
+  tolerancia: 0.6
+  unidad: "%"
+  errores_frecuentes:
+    - valor: 30
+      por_que_falla: Ese es el porcentaje que queda para el segundo eje.
+    - valor: 14
+      por_que_falla: Falta dividir entre la inercia total.
+    - valor: 0.14
+      por_que_falla: 0.14 es la inercia del eje. Falta compararla con el total.
+  enunciado: Una tabla de 200 casos tiene χ² = 40. El primer eje del mapa recoge una inercia de 0.14. ¿Qué porcentaje de la inercia total representa?
+  camino:
+    - "Inercia total: $\\chi^2/n=40/200=0.20$."
+    - "Proporción del primer eje: $0.14/0.20=0.70$."
+    - Es decir, 70 %.
+  idea_clave: Primero la inercia total, luego la proporción de cada eje. Se lee igual que la varianza explicada en el ACP.

@@ -1,0 +1,159 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: JER_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - enlace
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: La distancia a la que se unieron los dos grupos
+      correcta: true
+    - id: b
+      texto: El número de casos de cada grupo
+      por_que_falla: Los casos se cuentan en la base del árbol, no en la altura.
+    - id: c
+      texto: El porcentaje de varianza explicada
+      por_que_falla: El dendrograma muestra distancias. La varianza explicada se calcula aparte.
+    - id: d
+      texto: El orden en que se registraron los casos en la base
+      por_que_falla: El orden de la base no influye en la altura.
+  enunciado: En un dendrograma, ¿qué indica la altura de una unión?
+  camino:
+    - Sigue una rama desde la base hasta donde se une con otra.
+    - "Mira ese punto en el eje vertical: es la distancia entre los dos grupos."
+    - Un buen lugar para cortar es antes de un salto grande.
+  idea_clave: Uniones bajas juntan casos parecidos. Un salto grande de altura avisa que se están uniendo grupos distintos.
+- id: JER_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - distancia
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Estandarizarlas, para que ninguna domine la distancia por su escala
+      correcta: true
+    - id: b
+      texto: Dejarlas como están, porque la distancia euclidiana ya corrige las unidades
+      por_que_falla: La euclidiana suma diferencias tal como vienen. No corrige unidades.
+    - id: c
+      texto: Eliminar el ingreso, porque tiene valores muy grandes
+      por_que_falla: Perderías información. El problema es la escala, no la variable.
+    - id: d
+      texto: Convertir ambas en variables cualitativas
+      por_que_falla: Perderías detalle sin necesidad.
+  enunciado: Vas a agrupar hogares por ingreso (en soles) y número de hijos, con distancia euclidiana. ¿Qué conviene hacer antes?
+  camino:
+    - "Compara dos hogares: 500 soles de diferencia y 3 hijos de diferencia."
+    - "Al cuadrado: $250\\,000$ frente a $9$. Los hijos no cuentan."
+    - Al estandarizar, ambas se miden en desviaciones estándar.
+  idea_clave: La distancia suma diferencias. Si una variable va en miles y otra en unidades, la primera decide sola.
+- id: JER_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - enlace
+  tipo: numerico
+  respuesta: 6
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 5
+      por_que_falla: Ese es el cuadrado de la distancia. Falta multiplicar por el peso de los tamaños.
+    - valor: 30
+      por_que_falla: Falta dividir entre la suma de los tamaños.
+    - valor: 25
+      por_que_falla: Sumaste los tamaños en lugar de usar el producto entre la suma.
+    - valor: 1.2
+      por_que_falla: Ese es el peso de los tamaños. Falta multiplicarlo por la distancia al cuadrado.
+  enunciado: Dos grupos tienen 2 y 3 casos, y $\lVert\bar x_A-\bar x_B\rVert^2=5$. ¿Cuánto cuesta unirlos según Ward?
+  camino:
+    - "Peso de los tamaños: $\\dfrac{2\\cdot3}{2+3}=\\dfrac65=1.2$."
+    - "Multiplica por la distancia al cuadrado: $1.2\\cdot5=6$."
+  idea_clave: El costo combina qué tan lejos están los centros y cuántos casos tiene cada grupo.
+- id: JER_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - enlace
+    - particion
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\Delta=SC_{A\cup B}-SC_A-SC_B$
+      porque: "Definición: desorden después de unir, menos el que ya había."
+    - id: p2
+      formula: $=\big[SC_A+n_A\lVert\bar x_A-\bar x\rVert^2+SC_B+n_B\lVert\bar x_B-\bar x\rVert^2\big]-SC_A-SC_B$
+      porque: La suma de cuadrados respecto a otro punto es la propia más n veces la distancia al cuadrado.
+    - id: p3
+      formula: $=n_A\lVert\bar x_A-\bar x\rVert^2+n_B\lVert\bar x_B-\bar x\rVert^2$
+      porque: Se cancelan los desórdenes internos.
+    - id: p4
+      formula: $=\dfrac{n_An_B^2+n_Bn_A^2}{(n_A+n_B)^2}\lVert\bar x_A-\bar x_B\rVert^2$
+      porque: Se usa $\bar x_A-\bar x=\frac{n_B}{n_A+n_B}(\bar x_A-\bar x_B)$, y lo análogo para $B$.
+    - id: p5
+      formula: $=\dfrac{n_An_B}{n_A+n_B}\lVert\bar x_A-\bar x_B\rVert^2$
+      porque: $n_An_B(n_A+n_B)$ arriba se simplifica con el denominador.
+  enunciado: Ordena la deducción del costo de Ward.
+  idea_clave: "El costo nunca es negativo: unir grupos solo puede mantener o aumentar el desorden interno."
+- id: JER_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - particion
+  tipo: completar
+  lineas:
+    - $\bar x=\dfrac{n_A\bar x_A+n_B\bar x_B}{n_A+n_B}$
+    - $\bar x_A-\bar x=$ ▢ $(\bar x_A-\bar x_B)$
+    - $\bar x_B-\bar x=$ ▢ $(\bar x_A-\bar x_B)$
+  fichas:
+    - id: f1
+      texto: $\frac{n_B}{n_A+n_B}$
+    - id: f2
+      texto: $-\frac{n_A}{n_A+n_B}$
+    - id: f3
+      texto: $\frac12$
+      por_que_falla: Eso solo ocurre si los dos grupos tienen el mismo tamaño.
+    - id: f4
+      texto: $\frac{n_A}{n_A+n_B}$
+      por_que_falla: "Revisa a quién pertenece el tamaño y el signo: el centro del grupo más grande se mueve menos."
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa cuánto se aparta cada centro del centro del grupo unido.
+  camino:
+    - "Resta: $\\bar x_A-\\dfrac{n_A\\bar x_A+n_B\\bar x_B}{n_A+n_B}$."
+    - "Con denominador común se cancela $n_A\\bar x_A$: queda $\\dfrac{n_B(\\bar x_A-\\bar x_B)}{n_A+n_B}$."
+    - "Para $B$ es igual, con los papeles cambiados: $\\dfrac{n_A(\\bar x_B-\\bar x_A)}{n_A+n_B}$. De ahí el signo menos."
+  idea_clave: "El centro común queda más cerca del grupo grande: por eso el tamaño del otro grupo aparece en el numerador."
+- id: JER_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - enlace
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: El simple, porque basta un par de puntos cercanos para unir dos grupos
+      correcta: true
+    - id: b
+      texto: El completo, porque usa los puntos más lejanos
+      por_que_falla: "El completo hace lo contrario: exige que todos los pares estén cerca y forma grupos compactos."
+    - id: c
+      texto: Ward, porque minimiza el desorden interno
+      por_que_falla: "Ward castiga los grupos alargados: aumentan mucho la suma de cuadrados."
+    - id: d
+      texto: Ninguno, porque todos producen el mismo árbol
+      por_que_falla: Con los mismos datos, cada enlace puede dar un árbol distinto.
+  enunciado: Los casos forman una fila larga de puntos muy juntos. ¿Qué enlace tiende a encadenarlos en un solo grupo?
+  camino:
+    - "Enlace simple: $d(A,B)=\\min\\lVert a-b\\rVert$."
+    - "En una fila, cada punto tiene un vecino pegado: ese mínimo siempre es pequeño."
+    - El grupo crece eslabón por eslabón, aunque sus extremos estén muy lejos.
+  idea_clave: El enlace simple puede unir extremos muy distintos a través de una cadena de intermedios.
