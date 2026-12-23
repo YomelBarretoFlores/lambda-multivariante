@@ -1,25 +1,9 @@
-import { useId, useRef, useState, useEffect, type ReactNode } from 'react';
+import { useRef, useState, useEffect, type ReactNode } from 'react';
 
 export type Pose = 'idle' | 'feliz' | 'triste' | 'piensa';
 export const Llama = ({ pose = 'idle', className = '' }: { pose?: Pose; className?: string }) => (
   <img className={`llama ${className}`} src={`./img/llama-${pose}.webp`} alt="" />
 );
-
-/** Franja de tejido: rombos escalonados. */
-export function Tejido() {
-  const id = useId();
-  return (
-    <svg className="tejido" height="14" width="100%" aria-hidden="true">
-      <pattern id={id} width="42" height="14" patternUnits="userSpaceOnUse">
-        <rect width="42" height="14" className="t-fondo" />
-        <path className="t-claro" d="M19 1h4v2h4v2h4v4h-4v2h-4v2h-4v-2h-4v-2h-4V5h4V3h4z" />
-        <path className="t-fondo" d="M19 5h4v4h-4z" />
-        <path className="t-medio" d="M0 5h2v4H0zM40 5h2v4h-2zM4 1h4v2H4zM34 1h4v2h-4zM4 11h4v2H4zM34 11h4v2h-4z" />
-      </pattern>
-      <rect width="100%" height="14" fill={`url(#${id})`} />
-    </svg>
-  );
-}
 
 /** Pantalla completa de lección: barra, contenido y pie fijo. */
 export function Marco({ avance, salir, pie, tono, children }: { avance: number; salir: () => void; pie: ReactNode; tono?: 'bien' | 'mal' | undefined; children: ReactNode }) {

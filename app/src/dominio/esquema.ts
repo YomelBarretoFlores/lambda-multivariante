@@ -146,7 +146,7 @@ export const esquemaTema = z.strictObject({
 
 export const esquemaCurso = z.strictObject({
   titulo: texto,
-  unidades: z.array(z.strictObject({ id, titulo: texto })).min(1),
+  unidades: z.array(z.strictObject({ id, titulo: texto, color: z.enum(['laguna', 'quinua', 'flor', 'nevado']) })).min(1),
   temas: z.array(z.strictObject({
     id,
     semana: z.int().positive(),
@@ -156,6 +156,8 @@ export const esquemaCurso = z.strictObject({
     pregunta: texto,
     formula: texto,
     demostracion: texto,
+    /* Trazo SVG en un lienzo de 32 × 32. */
+    icono: z.string().regex(/^M[\d\sA-Za-z.,-]+$/),
   })).min(1),
   hitos: z.array(z.strictObject({ semana: z.int().positive(), titulo: texto })),
   conceptos: z.record(id, texto),

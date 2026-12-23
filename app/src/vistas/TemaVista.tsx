@@ -4,6 +4,7 @@ import { useEstado } from '../dominio/almacen.ts';
 import { avanceNivel, escenasVistas } from '../dominio/progreso.ts';
 import { Llama } from '../ui/piezas.tsx';
 import { Formula } from '../ui/Texto.tsx';
+import { IconoTema } from './Ruta.tsx';
 
 function Paso({ n, titulo, detalle, hecho, total, href }: { n: number; titulo: string; detalle: string; hecho: number; total: number; href: string }) {
   const listo = hecho === total;
@@ -24,8 +25,7 @@ export function TemaVista({ ficha, tema }: { ficha: FichaTema; tema: Tema | unde
   return (
     <main className="pagina tema">
       <div>
-        <p className="paso">Semana {ficha.semana}</p>
-        <h1>{ficha.titulo}</h1>
+        <header className="cartel"><IconoTema d={ficha.icono} /><div><b>Semana {ficha.semana}</b><h1>{ficha.titulo}</h1></div></header>
         <p className="pregunta">{ficha.pregunta}</p>
         <Formula>{ficha.formula}</Formula>
         <p className="pie-formula">{ficha.demostracion}.</p>

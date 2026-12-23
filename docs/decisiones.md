@@ -13,7 +13,9 @@ Fecha: 2026-12-23. Estado: aprobadas.
 | SVG propio y KaTeX | Cada gráfico es una demostración a medida | Librerías de gráficos, Three.js |
 | 14 temas, uno por semana de contenido del sílabo 2026-2 | Las semanas 8 y 16 son evaluaciones | Solo los tres temas del MVP |
 | Todos los temas abiertos | El docente debe poder ver cualquiera | Bloqueo secuencial del MVP |
-| Paleta azul noche, cobalto y maíz | La del MVP no gustó | Magenta, turquesa y morado |
+| Paleta tomada del render de la llama (lana, turquesa, dorado, rosa, azul nevado) y botones en relieve | Identidad de juego, clara y cálida, como Duolingo | Azul noche y cobalto: se veía oscuro y saturado |
+| Tema claro por defecto | La primera impresión debe ser luminosa | Seguir el modo oscuro del sistema |
+| Ruta vertical que sube y se abre en la parada actual | Es el patrón conocido de Duolingo | Perfil horizontal de montaña |
 
 ## Si algún día se usa con estudiantes
 - Hacen falta cuentas, consentimiento informado y revisar la Ley 29733 con su reglamento (DS 016-2024-JUS).

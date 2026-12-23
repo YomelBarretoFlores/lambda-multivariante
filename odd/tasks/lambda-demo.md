@@ -5,7 +5,7 @@ Entrega: `ask-on-risk`, solo si se pide publicar. Pruebas: `pnpm test` y `pnpm e
 ## Specs
 - S1 "solo es para mostrar al profesor como idea, de lo que se puede lograr". "tampoco irá el login". Con conexión: "no nos compliquemos haciéndolo offline".
 - S2 "Lo ideal es cubrir todos los temas, de la mejor manera": 14 temas del sílabo, cada uno con demostración viva, 6 retos y cuaderno. ACP, AFE y logística conservan tres niveles.
-- S3 "puedes corregir, mejorar, diseño, colores, etc." "no me gustar para nada la paleta de colores". Azul noche, cobalto y maíz.
+- S3 "puedes corregir, mejorar, diseño, colores, etc." "no me gustar para nada la paleta de colores". "se ve oscuro y muy saturado el color. No se parece a duolingo". "podría ser una paleta de los colores de la llama".
 - S4 Método: "Intuición con un ejercicio mental, antes de cualquier fórmula"; piezas; conjunto; preguntas; "Aplicación con datos propios".
 - S5 "Al fallar, el estudiante siempre ve la respuesta correcta, por qué falló la suya y el camino paso a paso."
 - S6 "agregar un tema no debe exigir tocar componentes"; "validación del contenido en cada build: respuesta correcta presente, huecos completos, solución existente e identificadores únicos y estables".
@@ -25,3 +25,4 @@ Entrega: `ask-on-risk`, solo si se pide publicar. Pruebas: `pnpm test` y `pnpm e
 - L2 (2026-12-23) Cambio de alcance: "solo es para mostrar al profesor como idea, de lo que se puede lograr". "tipo un MVP pero más elaborado". "Lo ideal es cubrir todos los temas, de la mejor manera." "Y sobre la referencia, no es que esté todo correcto, puedes corregir, mejorar, diseño, colores, etc. Porque no me gustar para nada la paleta de colores, etc."
 - L3 (2026-12-23) Aprobación: "Bien, me gusta, entonces también ni irá el login, etc. Dicho esto, comienza con el plan."
 - L4 (2026-12-23) T1 lista y pendiente de la revisión visual del usuario antes de T2. Falta el tipo de reto «curva logística» (entra con T3) y la nube 3D giratoria del MVP (T4).
+- L5 (2026-12-23) "No me gusta para nada, se ve oscuro y muy saturado el color. No se parece a duolingo, por ejemplo duolingo tiene buena identidad. Por ejemplo podría ser una paleta de los colores de la llama." Rediseño hecho; T2 sigue pendiente de su visto bueno.

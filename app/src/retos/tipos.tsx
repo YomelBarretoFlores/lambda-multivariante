@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react';
+import { useState, type CSSProperties, type FC } from 'react';
 import type { Reto, RetoDe } from '../dominio/esquema.ts';
 import { leerNumero, type Respuesta } from '../dominio/calificar.ts';
 import { AUTO_RETO, direccion, NUBE_RETO, punto, varianzaEn } from '../dominio/acp.ts';
@@ -178,7 +178,7 @@ const Girar: FC<Props<'girar_eje'>> = ({ r, fin, responder }) => {
         {NUBE_RETO.map((p, i) => { const s = punto(a, p); return <circle key={i} cx={a[0] * s * K} cy={-a[1] * s * K} r="4" className="sombra" />; })}
       </Plano>
       <Medida nombre="Varianza sobre el eje" valor={varianzaEn(NUBE_RETO, t)} max={4} />
-      <label className="control"><span>Ángulo del eje</span><output>{t.toFixed(0)}°</output><input type="range" min={0} max={180} disabled={fin} value={t} onChange={(e) => poner(Number(e.target.value))} /></label>
+      <label className="control"><span>Ángulo del eje</span><output>{t.toFixed(0)}°</output><input type="range" min={0} max={180} disabled={fin} value={t} style={{ '--p': `${t / 1.8}%` } as CSSProperties} onChange={(e) => poner(Number(e.target.value))} /></label>
     </div>
   );
 };

@@ -12,8 +12,8 @@ export type Intento = {
   hora: string;
 };
 
-export type Estado = { intentos: Intento[]; escenas: string[]; docente: boolean; tono: 'auto' | 'claro' | 'oscuro' };
-export const ESTADO_INICIAL: Estado = { intentos: [], escenas: [], docente: false, tono: 'auto' };
+export type Estado = { intentos: Intento[]; escenas: string[]; docente: boolean; tono: 'claro' | 'oscuro' };
+export const ESTADO_INICIAL: Estado = { intentos: [], escenas: [], docente: false, tono: 'claro' };
 
 /** El primer intento se deduce del historial: ningún repaso puede alterarlo. */
 export const primerIntento = (e: Estado, reto: string): Intento | undefined => e.intentos.find((i) => i.reto === reto);

@@ -3,12 +3,16 @@ titulo: Análisis Multivariante
 unidades:
   - id: u1
     titulo: Fundamentos y reducción de dimensiones
+    color: laguna
   - id: u2
     titulo: Agrupación y asociación
+    color: quinua
   - id: u3
     titulo: Regresión y discriminación
+    color: flor
   - id: u4
     titulo: Ecuaciones estructurales
+    color: nevado
 temas:
   - id: fundamentos
     semana: 1
@@ -18,6 +22,7 @@ temas:
     pregunta: ¿Cómo cabe toda una base de datos en una sola matriz?
     formula: $S=\dfrac{1}{n-1}X_c^\top X_c$
     demostracion: La matriz de covarianzas sale de los datos centrados
+    icono: M9 5H5v22h4M23 5h4v22h-4M12 12h.01M20 12h.01M12 20h.01M20 20h.01
   - id: supuestos
     semana: 2
     unidad: u1
@@ -26,6 +31,7 @@ temas:
     pregunta: ¿Cuándo un caso está de verdad lejos de los demás?
     formula: $d^2=(x-\mu)^\top\Sigma^{-1}(x-\mu)\sim\chi^2_p$
     demostracion: La distancia de Mahalanobis sigue una χ² bajo normalidad
+    icono: M3 25c8 0 8-18 13-18s5 18 13 18
   - id: acp
     semana: 3
     unidad: u1
@@ -34,6 +40,7 @@ temas:
     pregunta: ¿Desde qué ángulo se ve mejor una nube de datos?
     formula: $\Sigma a=\lambda a$
     demostracion: La varianza máxima es un autovalor
+    icono: M6 26 26 6M17 6h9v9M7 14h.01M20 24h.01
   - id: afe
     semana: 4
     unidad: u1
@@ -42,6 +49,7 @@ temas:
     pregunta: ¿Qué causa oculta hace que varias respuestas se parezcan?
     formula: $\Sigma=\Lambda\Lambda^\top+\Psi$
     demostracion: La covarianza se parte en lo común y lo propio
+    icono: M16 4a4 4 0 1 0 .01 0M14 12 7 24M16 13v11M18 12l7 12
   - id: jerarquico
     semana: 5
     unidad: u2
@@ -50,6 +58,7 @@ temas:
     pregunta: ¿A quién conviene juntar primero?
     formula: $\Delta=\dfrac{n_An_B}{n_A+n_B}\,\lVert\bar x_A-\bar x_B\rVert^2$
     demostracion: El costo de unir dos grupos con el método de Ward
+    icono: M6 27V18h9v9M10.500 18V10H25v17M18 10V5
   - id: kmedias
     semana: 6
     unidad: u2
@@ -58,6 +67,7 @@ temas:
     pregunta: ¿Dónde se planta la bandera de un grupo?
     formula: $\sum_i\lVert x_i-c\rVert^2=\sum_i\lVert x_i-\bar x\rVert^2+n\lVert\bar x-c\rVert^2$
     demostracion: La media es el mejor centro posible
+    icono: M7 9h.01M13 7h.01M10 13h.01M21 11h.01M26 14h.01M14 23h.01M19 25h.01M20 20h.01
   - id: correspondencias
     semana: 7
     unidad: u2
@@ -66,6 +76,7 @@ temas:
     pregunta: ¿Cómo se dibuja una tabla de categorías?
     formula: $\text{Inercia}=\dfrac{\chi^2}{n}$
     demostracion: La inercia del mapa es la χ² repartida
+    icono: M16 4v24M4 16h24M9 9h.01M23 10h.01M22 23h.01
   - id: logistica
     semana: 9
     unidad: u3
@@ -74,6 +85,7 @@ temas:
     pregunta: ¿Cómo se predice un sí o un no?
     formula: $\mathrm{OR}=e^{\beta_1}$
     demostracion: El odds ratio es la exponencial del coeficiente
+    icono: M4 25c12 0 12-18 24-18
   - id: multinomial
     semana: 10
     unidad: u3
@@ -82,6 +94,7 @@ temas:
     pregunta: ¿Y si hay más de dos respuestas posibles?
     formula: $\ln\dfrac{P(Y\le j)}{P(Y>j)}=\alpha_j-\beta x$
     demostracion: En el modelo ordinal, el odds ratio no depende del corte
+    icono: M4 16h8c6 0 5-9 15-9M12 16h15M12 16c6 0 5 9 15 9
   - id: discriminante
     semana: 11
     unidad: u3
@@ -90,6 +103,7 @@ temas:
     pregunta: ¿Dónde se traza la frontera entre dos grupos?
     formula: $x^\top\Sigma^{-1}(\mu_1-\mu_2)=c$
     demostracion: Con covarianzas iguales, la frontera es una recta
+    icono: M9 28 23 4M7 9h.01M10 16h.01M22 17h.01M26 23h.01
   - id: canonica
     semana: 12
     unidad: u3
@@ -98,6 +112,7 @@ temas:
     pregunta: ¿Cuánto se parecen dos baterías completas de variables?
     formula: $\Sigma_{xx}^{-1}\Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}\,a=\rho^2a$
     demostracion: La máxima correlación es otro problema de autovalores
+    icono: M12 8a8 8 0 1 0 .01 0M20 8a8 8 0 1 0 .01 0
   - id: sem
     semana: 13
     unidad: u4
@@ -106,6 +121,7 @@ temas:
     pregunta: ¿Cómo se pone a prueba una teoría con variables que no se ven?
     formula: $\Sigma(\theta)=\Lambda\Phi\Lambda^\top+\Psi$
     demostracion: La matriz que el modelo predice
+    icono: M9 11a5 5 0 1 0 .01 0M14 14l7-5M14 18l7 5M22 5h6v7h-6zM22 20h6v7h-6z
   - id: ajuste
     semana: 14
     unidad: u4
@@ -114,6 +130,7 @@ temas:
     pregunta: ¿Cuánto error es demasiado error?
     formula: $\mathrm{RMSEA}=\sqrt{\dfrac{\max(\chi^2-gl,\,0)}{gl\,(n-1)}}$
     demostracion: De la χ² al error por grado de libertad
+    icono: M5 24a11.500 11.500 0 1 1 22 0M16 23l6-9
   - id: sendero
     semana: 15
     unidad: u4
@@ -122,6 +139,7 @@ temas:
     pregunta: ¿Por qué caminos llega una causa a su efecto?
     formula: $c=c'+ab$
     demostracion: El efecto total es el directo más el indirecto
+    icono: M7 24h16M8 21l6-11M18 10l6 11M16 6h.01M5 24h.01M27 24h.01
 hitos:
   - semana: 8
     titulo: Parcial

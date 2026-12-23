@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Escena, Tema } from '../dominio/esquema.ts';
 import { almacen } from '../dominio/almacen.ts';
 import { Llama, Marco } from '../ui/piezas.tsx';
@@ -48,7 +48,7 @@ function Movil({ escena, demo, lograr }: PropsFigura) {
       {m.controles.map((c, i) => (
         <label key={c.nombre} className="control">
           <span>{c.nombre}</span><output>{valores[i]!.toFixed(c.paso < 1 ? 1 : 0)}{c.unidad}</output>
-          <input type="range" min={c.min} max={c.max} step={c.paso} value={valores[i]} onChange={(e) => cambiar(i, Number(e.target.value))} />
+          <input type="range" min={c.min} max={c.max} step={c.paso} value={valores[i]} style={{ '--p': `${(100 * (valores[i]! - c.min)) / (c.max - c.min)}%` } as CSSProperties} onChange={(e) => cambiar(i, Number(e.target.value))} />
         </label>
       ))}
     </div>

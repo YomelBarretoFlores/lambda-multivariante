@@ -39,7 +39,7 @@ const Proyeccion: Vista = ({ valores: [t = 0], cambiar }) => {
       <Plano titulo="Un punto y su sombra sobre la varilla" girar={(g) => cambiar(0, g)}>
         <Varilla grados={t} />
         <Linea a={PUNTO_X} b={por(a, s)} clase="caida fuerte" />
-        <Linea a={[0, 0]} b={por(a, s)} clase="tramo" />
+        <Linea a={[0, 0]} b={por(a, s)} clase="proyectado" />
         <Flecha v={por(a, 1.4)} clase="mano" />
         <circle cx={PUNTO_X[0] * K} cy={-PUNTO_X[1] * K} r="9" className="punto" />
         <Etiqueta en={[PUNTO_X[0] + 0.25, PUNTO_X[1] + 0.12]}>x</Etiqueta>
