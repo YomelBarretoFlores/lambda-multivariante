@@ -81,21 +81,25 @@ function Pregunta({ r, repetida, avance, salir, seguir }: { r: Reto; repetida: b
   );
 }
 
-export function Leccion({ tema, nivel, salir }: { tema: Tema; nivel: NivelId; salir: () => void }) {
-  const n = tema.niveles.find((x) => x.id === nivel)!;
-  const retos = tema.retos.filter((r) => r.nivel === nivel);
-  const [entrada, setEntrada] = useState(true);
+/** Recorre una lista de retos. Lo fallado vuelve al final. */
+export function Practica({ titulo, retos, salir, volver = 'Volver' }: { titulo: string; retos: Reto[]; salir: () => void; volver?: string }) {
   const [s, setS] = useState(() => nuevaSesion(retos));
   const r = retos.find((x) => x.id === s.cola[0]);
-  if (entrada) return (
+  if (!r) return (
+    <Marco avance={1} salir={salir} pie={<div className="acciones"><button className="b" autoFocus onClick={salir}>{volver}</button></div>}>
+      <article className="entrada"><Confeti /><Llama pose="feliz" className="salta" /><h1>¡Completado!</h1><p>{titulo}</p><p className="marcador"><b>{s.alPrimero}</b> de {s.total} al primer intento</p></article>
+    </Marco>
+  );
+  return <Pregunta key={`${r.id}-${s.vistos.length}-${s.cola.length}`} r={r} repetida={s.vistos.includes(r.id)} avance={1 - s.cola.length / s.total} salir={salir} seguir={(ok) => { const sig = avanzar(s, ok); setS(sig); if (!sig.cola.length) sonar('nivel'); }} />;
+}
+
+export function Leccion({ tema, nivel, salir }: { tema: Tema; nivel: NivelId; salir: () => void }) {
+  const n = tema.niveles.find((x) => x.id === nivel)!;
+  const [entrada, setEntrada] = useState(true);
+  if (!entrada) return <Practica titulo={n.titulo} retos={tema.retos.filter((r) => r.nivel === nivel)} salir={salir} volver="Volver al tema" />;
+  return (
     <Marco avance={0} salir={salir} pie={<div className="acciones"><button className="b" autoFocus onClick={() => setEntrada(false)}>Empezar</button></div>}>
       <article className="entrada"><Llama pose="piensa" /><h1>{n.entrada.titulo}</h1><p><Texto>{n.entrada.texto}</Texto></p><Formula>{n.entrada.formula}</Formula></article>
     </Marco>
   );
-  if (!r) return (
-    <Marco avance={1} salir={salir} pie={<div className="acciones"><button className="b" autoFocus onClick={salir}>Volver al tema</button></div>}>
-      <article className="entrada"><Confeti /><Llama pose="feliz" className="salta" /><h1>Nivel completado</h1><p>{n.titulo}</p><p className="marcador"><b>{s.alPrimero}</b> de {s.total} al primer intento</p></article>
-    </Marco>
-  );
-  return <Pregunta key={`${r.id}-${s.vistos.length}-${s.cola.length}`} r={r} repetida={s.vistos.includes(r.id)} avance={1 - s.cola.length / s.total} salir={salir} seguir={(ok) => { const sig = avanzar(s, ok); setS(sig); if (!sig.cola.length) sonar('nivel'); }} />;
 }

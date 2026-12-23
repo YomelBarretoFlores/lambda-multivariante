@@ -74,11 +74,10 @@ export function Ruta() {
             return (
               <li key={s} ref={actual ? aqui : undefined} className={`c-${unidad.color} ${estado}${actual ? ' actual' : ''}`} style={lugar(p)}>
                 <a href={`#/tema/${t.id}`} aria-label={`Semana ${s}: ${t.titulo}${tema ? '' : ', en preparación'}`}>
-                  {actual && <span className="globo">{avance > 0 ? 'Continuar' : 'Empezar'}</span>}
                   <Objeto disco={tema ? unidad.color : 'gris'} icono={t.id} />
-                  <b>{estado === 'hecho' && '✓ '}{t.corto}</b>
+                  <b>{estado === 'hecho' && '✓ '}{actual && <i>{avance > 0 ? 'Continuar' : 'Empezar'}</i>}{t.corto}</b>
                 </a>
-                {actual && <Llama className={parada(s + 1)[0] < p[0] ? 'al-este' : 'al-oeste'} />}
+                {actual && <Llama className={s % 4 === 1 ? 'al-este baja' : parada(s + 1)[0] < p[0] ? 'al-este' : 'al-oeste'} />}
               </li>
             );
           })}

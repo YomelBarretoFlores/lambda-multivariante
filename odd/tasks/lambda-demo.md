@@ -18,7 +18,7 @@ Entrega: `ask-on-risk`, solo si se pide publicar. Pruebas: `pnpm test` y `pnpm e
 - [x] T1 Muestra: base, contenido validado, diseño, ruta de 14 paradas y ACP completo. S1-S8. Directo. Commits f541c74, 59e7de7. 62 pruebas unitarias y 14 e2e en verde.
 - [x] T2 Unidades 1 y 2: fundamentos, supuestos, AFE, jerárquico, K-medias, correspondencias. S2-S8.
 - [x] T3 Unidades 3 y 4: logística, multinomial y ordinal, discriminante, canónica, SEM/AFC, ajuste, sendero. S2-S8.
-- [ ] T4 Laboratorio con CSV, panel simulado, mapa de conceptos y repaso final. S4, S9.
+- [x] T4 Laboratorio con CSV, panel simulado, repaso por conceptos y revisión final. S4, S9.
 
 - [x] T1b Sonido, vibración y celebración, con silencio. S3, S5. Directo.
 - [x] T1c Ruta con mapa 3D renderizado (16 paradas) y objeto por tema. S3. Directo.
@@ -31,3 +31,4 @@ Entrega: `ask-on-risk`, solo si se pide publicar. Pruebas: `pnpm test` y `pnpm e
 - L5 (2026-12-23) "No me gusta para nada, se ve oscuro y muy saturado el color. No se parece a duolingo, por ejemplo duolingo tiene buena identidad. Por ejemplo podría ser una paleta de los colores de la llama." Rediseño hecho; T2 sigue pendiente de su visto bueno.
 - L6 (2026-12-23) "bien, mejoró mucho. pero además se agregará sonido?" y pregunta si es para celular o también desktop: ambos.
 - L7 (2026-12-23) "Bien, continúa pero date cuenta que incluso en el artefacto inicial el fondo, las texturas eran mucho más elboradas." Mapa rehecho con bpy en `blender/`; autoriza T2.
+- L8 (2026-12-23) T2, T3 y T4 completas: 14 temas, 120 retos, 71 escenas. 355 pruebas unitarias y 104 e2e. El grafo de conceptos del MVP se reemplazó por barras agrupadas por unidad. No se portó la nube 3D giratoria.
