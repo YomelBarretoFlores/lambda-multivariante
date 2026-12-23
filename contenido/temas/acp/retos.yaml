@@ -1,0 +1,488 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: ACP_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - componentes
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: La combinación lineal de las variables, con pesos de norma 1, que tiene la mayor varianza
+      correcta: true
+    - id: b
+      texto: La variable original que presenta la mayor varianza en la muestra
+      por_que_falla: Esa es una variable suelta. El componente combina todas, y su varianza nunca es menor que la de la mayor de ellas.
+    - id: c
+      texto: La recta de regresión que predice una variable a partir de las otras
+      por_que_falla: "Eso es regresión: hay una variable respuesta. En el ACP ninguna variable es la respuesta."
+    - id: d
+      texto: La combinación lineal de las variables que mejor separa a los casos en grupos definidos de antemano
+      por_que_falla: Eso es análisis discriminante. El ACP no sabe a qué grupo pertenece cada caso.
+  enunciado: ¿Qué es el primer componente principal?
+  idea_clave: "El ACP no predice ni separa grupos: busca la dirección de máxima varianza entre todas las combinaciones lineales de norma 1."
+  camino:
+    - "Pregúntate qué optimiza el método: el ACP maximiza varianza."
+    - ¿Varianza de qué? De una combinación $a^\top X$, no de una variable sola.
+    - ¿Con qué límite? $a^\top a=1$, para que no gane el vector más largo.
+- id: ACP_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - componentes
+    - autovalores
+  tipo: girar_eje
+  fraccion_minima: 0.985
+  enunciado: Gira el eje hasta que las proyecciones queden lo más dispersas posible.
+  idea_clave: Esa dirección es el primer autovector de la matriz de covarianzas, y la varianza que lograste es su autovalor.
+  camino:
+    - "Mira hacia dónde se estira la nube: de abajo a la izquierda hacia arriba a la derecha."
+    - Lleva el eje a esa dirección. Las proyecciones se separan y la varianza sube.
+    - "Pasa un poco de largo. Si la varianza baja, ya cruzaste el máximo: regresa."
+- id: ACP_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - autovalores
+    - componentes
+  tipo: unir
+  pares:
+    - id: u1
+      izquierda: Autovalor
+      derecha: Varianza de un componente
+    - id: u2
+      izquierda: Autovector
+      derecha: Dirección de un componente
+    - id: u3
+      izquierda: Puntuación
+      derecha: Coordenada de un caso en el nuevo eje
+    - id: u4
+      izquierda: Traza de $\Sigma$
+      derecha: Varianza total
+  enunciado: Une cada término con su significado.
+  idea_clave: En $\Sigma a=\lambda a$, el vector $a$ da la dirección y $\lambda$ la varianza a lo largo de ella.
+  camino:
+    - "Parte de $\\Sigma a=\\lambda a$. El vector $a$ es una dirección: autovector."
+    - "$\\lambda=a^\\top\\Sigma a$ es una varianza: autovalor."
+    - "Para un caso centrado $x$, $a^\\top x$ es su posición en el eje: puntuación."
+    - La diagonal de $\Sigma$ contiene las varianzas. Su suma, la traza, es la varianza total.
+- id: ACP_C4
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - covarianza
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: El ingreso dominará el primer componente por su escala
+      correcta: true
+    - id: b
+      texto: Los años de estudio dominarán el primer componente por ser menos dispersos
+      por_que_falla: "Es al revés: menos dispersión significa menos varianza, y el primer componente persigue la varianza."
+    - id: c
+      texto: Ambas variables pesarán lo mismo por construcción
+      por_que_falla: Pesarían lo mismo si las estandarizaras primero. Sin eso, manda la escala.
+    - id: d
+      texto: El ACP no se podrá calcular con unidades distintas
+      por_que_falla: Sí se puede calcular. El problema es que el resultado depende de las unidades.
+  enunciado: Aplicas ACP a la matriz de covarianzas de ingreso (en soles) y años de estudio, sin estandarizar. ¿Qué pasará?
+  idea_clave: La varianza depende de las unidades. Con escalas distintas conviene estandarizar, que equivale a usar la matriz de correlaciones.
+  camino:
+    - El ingreso en soles puede tener una desviación de cientos o miles. Los años de estudio, de unos pocos.
+    - La varianza es el cuadrado de esa desviación, así que la diferencia se agranda.
+    - "El primer componente sigue la mayor varianza: apunta casi por completo al ingreso."
+    - "Remedio: estandarizar, o usar la matriz de correlaciones."
+- id: ACP_C5
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - componentes
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Cero
+      correcta: true
+    - id: b
+      texto: Uno
+      por_que_falla: Con correlación 1, el segundo componente repetiría la información del primero.
+    - id: c
+      texto: El cociente $\lambda_1/\lambda_2$
+      por_que_falla: Ese cociente compara varianzas. No es una correlación.
+    - id: d
+      texto: Depende del tamaño de muestra
+      por_que_falla: "No depende de n: resulta de la construcción, con cualquier muestra."
+  enunciado: ¿Cuánto vale la correlación muestral entre las puntuaciones del primer y el segundo componente?
+  idea_clave: Los componentes son no correlacionados por construcción. Eso no implica que sean independientes, salvo bajo normalidad multivariante.
+  camino:
+    - La covarianza entre componentes es $a_1^\top S a_2$.
+    - Como $Sa_2=\lambda_2a_2$, queda $\lambda_2\,a_1^\top a_2$.
+    - Los autovectores son ortogonales, $a_1^\top a_2=0$. La covarianza es 0 y la correlación también.
+- id: ACP_C6
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - autovalores
+    - covarianza
+  tipo: numerico
+  respuesta: 6
+  tolerancia: 0.001
+  errores_frecuentes:
+    - valor: 1
+      por_que_falla: 1 es lo que aporta cada variable. Hay seis.
+    - valor: 36
+      por_que_falla: 36 es el número de elementos de la matriz. La traza suma solo la diagonal.
+    - valor: 100
+      por_que_falla: Los autovalores suman la varianza total, no un porcentaje.
+  enunciado: Haces ACP sobre la matriz de correlaciones de 6 variables. ¿Cuánto suman todos los autovalores?
+  idea_clave: La suma de autovalores es la traza de $R$. Su diagonal tiene seis unos, así que suma 6.
+  camino:
+    - La suma de los autovalores de una matriz es su traza.
+    - "La diagonal de $R$ es la correlación de cada variable consigo misma: 1."
+    - "Seis variables, seis unos: 6."
+- id: ACP_I1
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - retener
+  tipo: numerico
+  respuesta: 60
+  tolerancia: 0.5
+  unidad: "%"
+  errores_frecuentes:
+    - valor: 2.4
+      por_que_falla: Ese es el autovalor. Falta dividirlo entre la suma de todos.
+    - valor: 24
+      por_que_falla: "Dividiste entre 10. El total es la suma de los autovalores: 4."
+    - valor: 40
+      por_que_falla: 40 % es lo que queda sin explicar.
+    - valor: 85
+      por_que_falla: 85 % es lo que explican los dos primeros juntos.
+  enunciado: Los autovalores son 2.4, 1.0, 0.4 y 0.2. ¿Qué porcentaje de la varianza total explica el primer componente?
+  idea_clave: $2.4/(2.4+1.0+0.4+0.2)=2.4/4=0.60$, es decir, 60 %.
+  camino:
+    - "Suma los autovalores: $2.4+1.0+0.4+0.2=4.0$."
+    - "Divide el primero entre el total: $2.4/4.0=0.60$."
+    - "Pásalo a porcentaje: 60 %."
+- id: ACP_I2
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - retener
+  tipo: codo
+  autovalores:
+    - 3.1
+    - 1.6
+    - 0.5
+    - 0.4
+    - 0.25
+    - 0.15
+  conservar: 2
+  si_pocos: "Te quedaste corto: el segundo componente aún está antes de una caída fuerte, de 1.6 a 0.5."
+  si_muchos: Incluiste parte de la zona plana. Desde el tercero, cada componente aporta casi lo mismo que el siguiente.
+  enunciado: Toca el último componente que conservarías según el codo del gráfico de sedimentación.
+  idea_clave: Tras el segundo componente la caída se aplana. Aquí el criterio de Kaiser (autovalor mayor que 1) coincide, aunque no siempre ocurre.
+  camino:
+    - "Mide las caídas: de 3.1 a 1.6 baja 1.5; de 1.6 a 0.5 baja 1.1; de 0.5 a 0.4 baja solo 0.1."
+    - "El codo está donde la caída deja de ser fuerte: a partir del tercero."
+    - "Conservas los que están antes: dos componentes."
+- id: ACP_I3
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - componentes
+    - cargas
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Resume el nivel económico del hogar
+      correcta: true
+    - id: b
+      texto: Resume el tamaño del hogar
+      por_que_falla: "La carga de miembros del hogar es 0.08: casi no participa."
+    - id: c
+      texto: Indica que el ingreso causa el gasto
+      por_que_falla: Una carga mide asociación entre variable y componente. No dice qué causa qué.
+    - id: d
+      texto: Mide las cuatro variables por igual
+      por_que_falla: Tres cargas rondan 0.80 y una es 0.08. No pesan igual.
+  tabla:
+    encabezado:
+      - Variable
+      - Carga
+    filas:
+      - - Ingreso del hogar
+        - 0.85
+      - - Gasto en alimentos
+        - 0.82
+      - - Gasto en educación
+        - 0.79
+      - - Miembros del hogar
+        - 0.08
+  enunciado: "Estas son las cargas del primer componente en una encuesta de hogares: la correlación de cada variable con el componente. ¿Cuál es la mejor lectura?"
+  idea_clave: Las tres cargas altas son económicas y la de tamaño del hogar es casi nula. Las cargas describen asociación, no causa.
+  camino:
+    - "Separa las cargas altas de las cercanas a cero: ingreso, alimentos y educación frente a miembros."
+    - "Busca qué tienen en común las altas: dinero."
+    - Ponle ese nombre, y comprueba que la variable casi nula no lo contradice.
+- id: ACP_I4
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - adecuacion
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "Las correlaciones parciales son altas frente a las simples: los datos no se prestan bien a la reducción"
+      correcta: true
+    - id: b
+      texto: Los datos son adecuados, porque el valor es cercano a 0.5
+      por_que_falla: 0.50 es el mínimo tolerable y 0.48 no llega. Cercano no basta.
+    - id: c
+      texto: El 48 % de la varianza queda explicada por los componentes
+      por_que_falla: El KMO no mide varianza explicada. Eso lo dan los autovalores.
+    - id: d
+      texto: Se rechaza la normalidad multivariante, por lo que hay que transformar las variables
+      por_que_falla: El KMO no es una prueba de hipótesis ni habla de normalidad.
+  enunciado: Obtienes un KMO global de 0.48. ¿Qué concluyes?
+  idea_clave: En la escala de Kaiser, menos de 0.50 es inaceptable. El KMO compara correlaciones simples y parciales; no es un porcentaje de varianza.
+  camino:
+    - El KMO compara correlaciones simples con parciales, y va de 0 a 1.
+    - "Si las parciales son grandes, las variables no comparten información entre todas: el KMO baja."
+    - "Ubícalo en la escala de Kaiser: menos de 0.50 es inaceptable."
+    - "Qué hacer: revisar el KMO de cada variable y retirar las más bajas."
+- id: ACP_I5
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - adecuacion
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Se rechaza que la matriz de correlaciones sea la identidad, pero con esa muestra casi cualquier correlación basta
+      correcta: true
+    - id: b
+      texto: Queda demostrado que los primeros componentes explicarán la mayor parte de la varianza de las variables
+      por_que_falla: Bartlett solo dice que hay alguna correlación. Puede ser débil y el ACP resumir poco.
+    - id: c
+      texto: Las variables siguen una distribución normal multivariante
+      por_que_falla: "Al contrario: Bartlett supone normalidad, no la prueba."
+    - id: d
+      texto: No hay correlación entre las variables
+      por_que_falla: Es lo opuesto. Rechazar indica que sí hay correlación.
+  enunciado: Con $n=30\,000$ hogares, Bartlett da $p<0.001$. ¿Cuál es la lectura más rigurosa?
+  idea_clave: Con muestras enormes, Bartlett rechaza casi siempre. Por eso se acompaña con el KMO y con el tamaño de las correlaciones.
+  camino:
+    - "Hipótesis nula: la matriz de correlaciones poblacional es la identidad."
+    - Con $p<0.001$ se rechaza.
+    - Pero el estadístico crece con $n$. Con 30 000 casos, hasta correlaciones minúsculas lo disparan.
+    - Por eso la conclusión útil necesita también el KMO y el tamaño de las correlaciones.
+- id: ACP_I6
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - componentes
+    - covarianza
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Que su correlación es cercana a cero
+      correcta: true
+    - id: b
+      texto: Que su correlación es cercana a −1
+      por_que_falla: Para −1 las flechas apuntarían en sentidos opuestos, a 180°.
+    - id: c
+      texto: Que tienen la misma varianza
+      por_que_falla: La varianza se relaciona con el largo de la flecha, no con el ángulo.
+    - id: d
+      texto: Que una es combinación lineal de la otra
+      por_que_falla: En ese caso las flechas caerían sobre la misma recta.
+  enunciado: En un biplot, dos variables bien representadas tienen flechas que forman unos 90°. ¿Qué sugiere?
+  idea_clave: El coseno del ángulo aproxima la correlación, y el coseno de 90° es 0. Solo vale si ambas están bien representadas en el plano.
+  camino:
+    - En el biplot, el coseno del ángulo entre flechas aproxima la correlación.
+    - $\cos 90^\circ=0$.
+    - Entonces la correlación es cercana a 0.
+- id: ACP_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - autovalores
+    - componentes
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\max\; a^\top\Sigma a$ con $a^\top a=1$
+      porque: "El objetivo: la mayor varianza posible, con largo fijo."
+    - id: p2
+      formula: $L=a^\top\Sigma a-\lambda(a^\top a-1)$
+      porque: Lagrange mete la condición dentro de la función, multiplicada por λ.
+    - id: p3
+      formula: $\dfrac{\partial L}{\partial a}=2\Sigma a-2\lambda a=0$
+      porque: En el máximo la derivada se anula. Se usa que Σ es simétrica.
+    - id: p4
+      formula: $\Sigma a=\lambda a$
+      porque: "Se cancela el 2 y se despeja: es la ecuación de autovalores."
+    - id: p5
+      formula: $a^\top\Sigma a=\lambda\,a^\top a=\lambda$
+      porque: Se multiplica por $a^\top$ a la izquierda. Como $a^\top a=1$, la varianza es λ.
+  enunciado: Ordena la demostración de que la varianza máxima es un autovalor.
+  idea_clave: La varianza lograda es $\lambda$. Para que sea máxima se elige el mayor autovalor.
+- id: ACP_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - covarianza
+  tipo: completar
+  lineas:
+    - $\mathrm{Var}(a^\top X)=E\big[(a^\top(X-\mu))^2\big]$
+    - $=a^\top E\big[$ ▢ $\big]\,a$
+    - $=a^\top$ ▢ $a$
+  fichas:
+    - id: f1
+      texto: $(X-\mu)(X-\mu)^\top$
+    - id: f2
+      texto: $\Sigma$
+    - id: f3
+      texto: $(X-\mu)^\top(X-\mu)$
+      por_que_falla: En ese orden el producto es un solo número. Hace falta una matriz $p\times p$ entre $a^\top$ y $a$.
+    - id: f4
+      texto: $\Sigma^{-1}$
+      por_que_falla: La inversa no aparece. La esperanza de $(X-\mu)(X-\mu)^\top$ es $\Sigma$ por definición.
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa la varianza de una combinación lineal.
+  idea_clave: $(X-\mu)(X-\mu)^\top$ es una matriz $p\times p$ y su esperanza es $\Sigma$. El producto en el otro orden es un escalar.
+  camino:
+    - "$a^\\top(X-\\mu)$ es un número, así que es igual a su transpuesta: $(X-\\mu)^\\top a$."
+    - Su cuadrado se escribe $a^\top(X-\mu)\,(X-\mu)^\top a$. Aparece el primer hueco.
+    - $a$ es constante y sale de la esperanza. Lo que queda dentro es la definición de $\Sigma$.
+- id: ACP_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - autovalores
+  tipo: hallar_error
+  lineas:
+    - id: l1
+      formula: $v^\top\Sigma u=\lambda\,v^\top u$
+      porque: Es $\Sigma u=\lambda u$ multiplicada por $v^\top$.
+    - id: l2
+      formula: $v^\top\Sigma u=(\Sigma v)^\top u$
+      porque: Vale porque $\Sigma$ es simétrica.
+    - id: l3
+      formula: $(\Sigma v)^\top u=\lambda\,v^\top u$
+      porque: El autovalor de $v$ es $\mu$, no $\lambda$.
+    - id: l4
+      formula: $(\lambda-\mu)\,v^\top u=0$
+      porque: Esta resta es correcta cuando la línea 3 está bien escrita.
+    - id: l5
+      formula: $v^\top u=0$
+      porque: Es correcta porque $\lambda\neq\mu$.
+  linea_error: l3
+  correccion: $(\Sigma v)^\top u=\mu\,v^\top u$
+  enunciado: Sean $\Sigma u=\lambda u$ y $\Sigma v=\mu v$, con $\lambda\neq\mu$. Toca la primera línea que no se deduce de lo anterior.
+  idea_clave: Como $\Sigma v=\mu v$, corresponde $(\Sigma v)^\top u=\mu\,v^\top u$. Con $\lambda$ en ambos lados, la resta no diría nada.
+  camino:
+    - "Las líneas 1 y 2 están bien: usan $\\Sigma u=\\lambda u$ y la simetría de $\\Sigma$."
+    - En la línea 3, $\Sigma$ actúa sobre $v$, y el autovalor de $v$ es $\mu$.
+    - "Corregida: $(\\Sigma v)^\\top u=\\mu\\,v^\\top u$."
+    - "Ahora sí, al restar: $(\\lambda-\\mu)v^\\top u=0$, y como $\\lambda\\neq\\mu$, $v^\\top u=0$."
+- id: ACP_D4
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - componentes
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Porque sin esa condición la varianza crece sin límite al multiplicar $a$ por una constante
+      correcta: true
+    - id: b
+      texto: Porque así la matriz $\Sigma$ se vuelve invertible y se puede despejar $a$ de la ecuación
+      por_que_falla: La invertibilidad de $\Sigma$ depende de los datos, no del largo de $a$.
+    - id: c
+      texto: Porque garantiza que los datos sean normales
+      por_que_falla: Ninguna condición sobre los pesos cambia la distribución de los datos.
+    - id: d
+      texto: Porque obliga a que todos los pesos sean positivos
+      por_que_falla: "La condición fija el largo, no los signos: si $a$ la cumple, $-a$ también."
+  enunciado: ¿Por qué se exige $a^\top a=1$?
+  idea_clave: $\mathrm{Var}(c\,a^\top X)=c^2\,a^\top\Sigma a$. Al aumentar $c$ crece sin tope, así que el máximo no existiría.
+  camino:
+    - "Prueba con $2a$ en lugar de $a$: la varianza pasa a ser $4\\,a^\\top\\Sigma a$."
+    - Con $10a$, 100 veces. No hay tope, así que no hay máximo.
+    - Fijar el largo en 1 obliga a competir solo por dirección.
+- id: ACP_D5
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - autovalores
+    - covarianza
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\Sigma=P\Lambda P^\top$, con $P^\top P=I$
+      porque: "Descomposición espectral: Σ es simétrica, así que se diagonaliza con P ortogonal."
+    - id: p2
+      formula: $\mathrm{tr}(\Sigma)=\mathrm{tr}(P\Lambda P^\top)$
+      porque: Se aplica la traza a ambos lados.
+    - id: p3
+      formula: $=\mathrm{tr}(\Lambda P^\top P)$
+      porque: "Propiedad cíclica: tr(ABC) = tr(BCA). P pasa al final."
+    - id: p4
+      formula: $=\mathrm{tr}(\Lambda)$
+      porque: $P^\top P=I$ desaparece.
+    - id: p5
+      formula: $=\sum_{j=1}^{p}\lambda_j$
+      porque: "Λ es diagonal: su traza es la suma de los autovalores."
+  enunciado: Ordena la prueba de que la varianza total es la suma de los autovalores.
+  idea_clave: La clave es la propiedad cíclica de la traza, que junta las dos matrices ortogonales y las cancela.
+- id: ACP_D6
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - componentes
+    - autovalores
+  tipo: completar
+  lineas:
+    - $\mathrm{Cov}(a_i^\top X,\,a_j^\top X)=a_i^\top\Sigma a_j$
+    - $=a_i^\top($ ▢ $)$
+    - $=\lambda_j\,($ ▢ $)=0$
+  fichas:
+    - id: f1
+      texto: $\lambda_j a_j$
+    - id: f2
+      texto: $a_i^\top a_j$
+    - id: f3
+      texto: $\lambda_i a_j$
+      por_que_falla: "El autovalor que acompaña a $a_j$ es el suyo: $\\lambda_j$."
+    - id: f4
+      texto: $a_j^\top a_j$
+      por_que_falla: $a_j^\top a_j$ vale 1, no 0. Aquí se multiplican dos vectores distintos.
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa la prueba de que dos componentes distintos no están correlacionados ($i\neq j$).
+  idea_clave: Se usa $\Sigma a_j=\lambda_j a_j$ y que los autovectores elegidos son ortogonales.
+  camino:
+    - "$a_j$ es autovector: reemplaza $\\Sigma a_j$ por $\\lambda_j a_j$."
+    - $\lambda_j$ es un número y sale adelante. Queda $a_i^\top a_j$.
+    - "Los autovectores son ortogonales: ese producto es 0."

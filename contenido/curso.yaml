@@ -1,0 +1,136 @@
+# Temas según el sílabo 2026-2. El orden y las semanas salen de ahí.
+titulo: Análisis Multivariante
+unidades:
+  - id: u1
+    titulo: Fundamentos y reducción de dimensiones
+  - id: u2
+    titulo: Agrupación y asociación
+  - id: u3
+    titulo: Regresión y discriminación
+  - id: u4
+    titulo: Ecuaciones estructurales
+temas:
+  - id: fundamentos
+    semana: 1
+    unidad: u1
+    titulo: Fundamentos y matrices
+    corto: Matrices
+    pregunta: ¿Cómo cabe toda una base de datos en una sola matriz?
+    formula: $S=\dfrac{1}{n-1}X_c^\top X_c$
+    demostracion: La matriz de covarianzas sale de los datos centrados
+  - id: supuestos
+    semana: 2
+    unidad: u1
+    titulo: Supuestos multivariantes
+    corto: Supuestos
+    pregunta: ¿Cuándo un caso está de verdad lejos de los demás?
+    formula: $d^2=(x-\mu)^\top\Sigma^{-1}(x-\mu)\sim\chi^2_p$
+    demostracion: La distancia de Mahalanobis sigue una χ² bajo normalidad
+  - id: acp
+    semana: 3
+    unidad: u1
+    titulo: Componentes principales
+    corto: ACP
+    pregunta: ¿Desde qué ángulo se ve mejor una nube de datos?
+    formula: $\Sigma a=\lambda a$
+    demostracion: La varianza máxima es un autovalor
+  - id: afe
+    semana: 4
+    unidad: u1
+    titulo: Análisis factorial exploratorio
+    corto: Factorial
+    pregunta: ¿Qué causa oculta hace que varias respuestas se parezcan?
+    formula: $\Sigma=\Lambda\Lambda^\top+\Psi$
+    demostracion: La covarianza se parte en lo común y lo propio
+  - id: jerarquico
+    semana: 5
+    unidad: u2
+    titulo: Conglomerados jerárquicos
+    corto: Jerárquico
+    pregunta: ¿A quién conviene juntar primero?
+    formula: $\Delta=\dfrac{n_An_B}{n_A+n_B}\,\lVert\bar x_A-\bar x_B\rVert^2$
+    demostracion: El costo de unir dos grupos con el método de Ward
+  - id: kmedias
+    semana: 6
+    unidad: u2
+    titulo: K-medias
+    corto: K-medias
+    pregunta: ¿Dónde se planta la bandera de un grupo?
+    formula: $\sum_i\lVert x_i-c\rVert^2=\sum_i\lVert x_i-\bar x\rVert^2+n\lVert\bar x-c\rVert^2$
+    demostracion: La media es el mejor centro posible
+  - id: correspondencias
+    semana: 7
+    unidad: u2
+    titulo: Análisis de correspondencias
+    corto: Correspondencias
+    pregunta: ¿Cómo se dibuja una tabla de categorías?
+    formula: $\text{Inercia}=\dfrac{\chi^2}{n}$
+    demostracion: La inercia del mapa es la χ² repartida
+  - id: logistica
+    semana: 9
+    unidad: u3
+    titulo: Regresión logística binaria
+    corto: Logística
+    pregunta: ¿Cómo se predice un sí o un no?
+    formula: $\mathrm{OR}=e^{\beta_1}$
+    demostracion: El odds ratio es la exponencial del coeficiente
+  - id: multinomial
+    semana: 10
+    unidad: u3
+    titulo: Logística multinomial y ordinal
+    corto: Multinomial
+    pregunta: ¿Y si hay más de dos respuestas posibles?
+    formula: $\ln\dfrac{P(Y\le j)}{P(Y>j)}=\alpha_j-\beta x$
+    demostracion: En el modelo ordinal, el odds ratio no depende del corte
+  - id: discriminante
+    semana: 11
+    unidad: u3
+    titulo: Análisis discriminante
+    corto: Discriminante
+    pregunta: ¿Dónde se traza la frontera entre dos grupos?
+    formula: $x^\top\Sigma^{-1}(\mu_1-\mu_2)=c$
+    demostracion: Con covarianzas iguales, la frontera es una recta
+  - id: canonica
+    semana: 12
+    unidad: u3
+    titulo: Correlación canónica
+    corto: Canónica
+    pregunta: ¿Cuánto se parecen dos baterías completas de variables?
+    formula: $\Sigma_{xx}^{-1}\Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}\,a=\rho^2a$
+    demostracion: La máxima correlación es otro problema de autovalores
+  - id: sem
+    semana: 13
+    unidad: u4
+    titulo: SEM y factorial confirmatorio
+    corto: SEM y AFC
+    pregunta: ¿Cómo se pone a prueba una teoría con variables que no se ven?
+    formula: $\Sigma(\theta)=\Lambda\Phi\Lambda^\top+\Psi$
+    demostracion: La matriz que el modelo predice
+  - id: ajuste
+    semana: 14
+    unidad: u4
+    titulo: Evaluación del modelo
+    corto: Ajuste
+    pregunta: ¿Cuánto error es demasiado error?
+    formula: $\mathrm{RMSEA}=\sqrt{\dfrac{\max(\chi^2-gl,\,0)}{gl\,(n-1)}}$
+    demostracion: De la χ² al error por grado de libertad
+  - id: sendero
+    semana: 15
+    unidad: u4
+    titulo: Análisis de sendero
+    corto: Sendero
+    pregunta: ¿Por qué caminos llega una causa a su efecto?
+    formula: $c=c'+ab$
+    demostracion: El efecto total es el directo más el indirecto
+hitos:
+  - semana: 8
+    titulo: Parcial
+  - semana: 16
+    titulo: Final
+conceptos:
+  covarianza: Covarianza y escala
+  autovalores: Autovalores y autovectores
+  componentes: Componentes
+  retener: Cuántos retener
+  adecuacion: KMO y Bartlett
+  cargas: Cargas y comunalidad
