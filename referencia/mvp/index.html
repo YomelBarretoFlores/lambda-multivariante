@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Lambda, análisis multivariante</title>
+<meta name="claude:search" content="App para aprender análisis multivariante por niveles, al estilo de Duolingo. Se sube una montaña andina ilustrada en 3D con una llama de guía, resolviendo lecciones de componentes principales, análisis factorial y regresión logística: preguntas, interpretación de salidas y demostraciones para ordenar o completar, precedidas por escenas que arman la fórmula con gráficos. Al fallar muestra la respuesta correcta y el camino. Incluye mapa de conceptos, un cuaderno de pruebas para clase y un panel que reúne las respuestas y calcula dificultad y KR-20.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{color-scheme:light dark;--lago:light-dark(#0c7a85,#06323a);--lago2:light-dark(#0a6670,#04262c);--bg:light-dark(#ffffff,#0b2930);--ink:light-dark(#2b1a33,#f2f6f4);--mut:light-dark(#66586c,#a9c2c4);--lin:light-dark(#dfd8e2,#24505a);--sup:light-dark(#ffffff,#113842);--mg:#d81b60;--mgd:#9c0f43;--or:#ffb92e;--ord:#c98508;--tq:#14a3ad;--tqd:#0a727b;--mo:#7a3690;--mod:#522062;--tqt:light-dark(#086a74,#6fe0e4);--mgt:light-dark(#b5124d,#ff8fb4);--okb:light-dark(#d5f5f1,#0e4a4e);--nob:light-dark(#ffe1ea,#51203a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--lago);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.d{font-family:"Baloo 2","Nunito Sans",sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}[hidden]{display:none!important}
+.b{--c:var(--mg);--k:var(--mgd);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:6px 24px;border-radius:16px;background:var(--c);color:#fff;font:700 18px/1.2 "Baloo 2",sans-serif;box-shadow:0 5px 0 var(--k),inset 0 2px 0 #ffffff55;transition:transform .08s,box-shadow .08s}
+.b:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 0 var(--k),inset 0 2px 0 #ffffff55}.b.b:disabled{--c:var(--lin);--k:light-dark(#c5bcc9,#183d45);color:var(--mut);cursor:default}
+.b.t{--c:var(--tqd);--k:#064d54}.b.o{--c:var(--or);--k:var(--ord);color:#3b1d3a}.b.g{--c:var(--sup);--k:var(--lin);color:var(--ink);border:2px solid var(--lin)}
+.katex{font-size:1.08em}.scroll{overflow-x:auto}
+body::before{content:"";position:fixed;inset:auto 0 0;height:46vh;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.09' d='M0 400V210L130 70 190 130 270 40 390 220 470 150 600 260 720 120 800 190 930 30 1050 180 1110 120 1200 220V400Z'/%3E%3Cpath fill='%23002830' fill-opacity='.28' d='M0 400V300L160 200 260 280 400 180 560 320 700 230 860 330 1000 210 1200 320V400Z'/%3E%3C/svg%3E") center/100% 100%}
+.tj,header::after{content:"";display:block;height:12px;background:url(img/tejido.webp) 0 0/auto 100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#app{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:0;z-index:20;background:var(--lago);color:#fff;display:flex;align-items:center;gap:6px 16px;padding:8px 16px;padding-bottom:18px}header::after{position:absolute;left:0;right:0;bottom:0}
+header h1{font-size:25px;font-weight:800;margin-right:auto;padding-top:3px}header span{display:flex;align-items:center;gap:4px;font:700 19px/1 "Baloo 2",sans-serif}header span img{width:32px;height:32px}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;background:var(--sup);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;box-shadow:0 -3px 0 #0000001a}
+nav button{flex:1;min-height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 14px/1.1 "Baloo 2",sans-serif;color:var(--mut);gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}nav button[aria-current=page]{background:var(--okb);color:var(--tqt)}
+aside{display:none}
+@media(min-width:1000px){#app{grid-template-columns:210px minmax(0,1fr) 300px;grid-template-rows:auto 1fr;padding:0 max(24px,calc(50vw - 620px));column-gap:32px}
+header{grid-column:1/-1;padding:14px 0 24px}header::after{left:calc(-1*max(24px,50vw - 620px));right:calc(-1*max(24px,50vw - 620px))}header h1{font-size:32px}
+nav{position:sticky;top:104px;align-self:start;flex-direction:column;background:none;box-shadow:none;padding:8px 0}nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 18px;font-size:18px;color:#fff}nav button[aria-current=page]{background:#fff;color:#0a666f}
+aside{display:block;position:sticky;top:104px;align-self:start;color:#fff}aside img{width:210px;margin:0 auto -34px;position:relative}aside div{background:var(--sup);color:var(--ink);border-radius:22px;padding:34px 20px 24px;display:grid;gap:10px}aside h2{font-size:24px}aside p{color:var(--mut)}}
+</style>
+<div id="app">
+<header><h1>Lambda</h1><span title="Días seguidos"><img src="img/racha.webp" alt="Racha"><b id="hr">0</b></span><span title="Puntos"><img src="img/xp.webp" alt="Puntos"><b id="hx">0</b></span></header>
+<nav aria-label="Secciones">
+<button data-v="ruta" aria-current="page"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 2.5-4L22 20Z"/></svg>Ruta</button>
+<button data-v="conceptos"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M6.5 8.7 10.4 15.3M17.5 8.7l-3.9 6.6M8 6h8"/></svg>Conceptos</button>
+<button data-v="cuaderno"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14"/></svg>Cuaderno</button>
+<button data-v="datos"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Datos</button></nav>
+
+<style>
+main{min-width:0;width:100%}#ruta{position:relative;max-width:520px;margin:0 auto;overflow:hidden}
+#ruta{background:linear-gradient(#4fb7e6,#dff4ff 12%)}
+#ruta>img{width:100%;height:auto;aspect-ratio:880/3388}
+:root[data-theme=dark] #ruta{background:linear-gradient(#0b1838,#2a4684 12%)}:root[data-theme=dark] #ruta>img{filter:brightness(.62) saturate(.92)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #ruta{background:linear-gradient(#0b1838,#2a4684 12%)}:root:not([data-theme=light]) #ruta>img{filter:brightness(.62) saturate(.92)}}
+@media(min-width:1000px){#ruta{border-radius:28px 28px 0 0}}
+.sd{position:absolute;inset:0;width:100%;height:100%}.sd path{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:0 3.4}.sd .h{stroke:#ffb92e;stroke-opacity:1;stroke-width:2.1}
+.nd{position:absolute;width:0;height:0}.nd button{position:absolute;left:-52px;top:-54px;width:104px;height:104px;background:var(--d) center/contain no-repeat;display:grid;place-items:center;transition:transform .1s;border-radius:50%}
+.nd button:active{transform:translateY(4px) scale(.96)}.nd button>img{width:54px;height:54px;margin-top:-16px;filter:drop-shadow(0 4px 2px #0005)}
+.nd em{position:absolute;top:35px;left:0;transform:translateX(-50%);white-space:nowrap;font:700 14px/1 "Baloo 2",sans-serif;background:#fff;color:#2b1a33;padding:6px 11px 4px;border-radius:99px;box-shadow:0 2px 0 #0003}.nd u{position:absolute;left:50%;bottom:calc(100% - 5px);transform:translateX(-50%);display:flex;gap:1px;text-decoration:none}.nd u img{width:23px;height:23px;max-width:none}.nd u img:nth-child(2){margin-top:-7px}.vac{filter:grayscale(1) brightness(.8);opacity:.65}
+.tq{--c:#17a9b3;--k:#0a6d76;--d:url(img/d_tq.webp)}.mg{--c:#e8387b;--k:#9c0f43;--d:url(img/d_mg.webp)}.mo{--c:#9350ab;--k:#522062;--d:url(img/d_mo.webp)}
+.nd.lock{--d:url(img/d_no.webp)}.nd.lock button>img{filter:grayscale(1);opacity:.42}.nd.lock em{color:#6c6070}
+.nd.now::before{content:"";position:absolute;left:-60px;top:-55px;width:120px;height:100px;border-radius:50%;border:6px solid #fff;animation:pu 1.8s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.1);opacity:.5}}
+.sg{position:absolute;width:41%;padding:10px 14px 9px;border-radius:14px;background:var(--c);color:#fff;box-shadow:0 5px 0 var(--k);text-align:left}.sg.tq{--c:#0a727b;--k:#05464c}.sg.mg{--c:#c2185b;--k:#7d0c36}.sg.mo{--c:#6d2a78;--k:#43174b}.sg b{display:block;font:700 18px/1.1 "Baloo 2",sans-serif}.sg i{font-style:normal;font-size:14px}
+#ll{position:absolute;width:21%;transform:translate(-50%,-100%);animation:bo 2.6s ease-in-out infinite;transform-origin:50% 100%;pointer-events:none}@keyframes bo{50%{transform:translate(-50%,-100%) scale(1.025,.97)}}#ll img{width:100%}#ll img+img{position:absolute;inset:0;animation:pa 4.3s infinite;opacity:0}@keyframes pa{0%,94%{opacity:0}95%,98%{opacity:1}99%{opacity:0}}
+#ll::before{content:"";position:absolute;left:12%;right:4%;bottom:-2%;height:9%;border-radius:50%;background:#1a0a2055}
+#nodos .nd,#nodos .sg{z-index:2}#ruta>#ll{z-index:3}#ai{z-index:1;position:absolute;inset:0;pointer-events:none;overflow:hidden}#ai>*{position:absolute}#ai img{width:30%;left:-32%;top:33%;animation:de 70s linear infinite}#ai img+img{width:22%;top:49%;animation-duration:95s;animation-delay:-50s}#ai img+img+img{width:26%;top:4%;animation-duration:80s;animation-delay:-30s}@keyframes de{to{transform:translateX(480%)}}
+#ai svg{width:11%;top:3.4%;left:-14%;fill:#2b1a33;animation:co 46s linear infinite -12s}@keyframes co{30%{transform:translate(300%,90%) rotate(-6deg)}60%{transform:translate(650%,-40%) rotate(5deg)}100%{transform:translate(1100%,60%)}}
+#ai b{width:6px;height:6px;border-radius:50%;background:#fff;top:8%;left:var(--l);animation:ni 11s linear infinite var(--t)}@keyframes ni{from{transform:translate(0,0)}to{transform:translate(30px,560px);opacity:0}}
+#ai b:nth-of-type(1){--l:5%;--t:-0.0s}#ai b:nth-of-type(2){--l:42%;--t:-2.3s}#ai b:nth-of-type(3){--l:79%;--t:-4.6s}#ai b:nth-of-type(4){--l:19%;--t:-6.9s}#ai b:nth-of-type(5){--l:56%;--t:-9.2s}#ai b:nth-of-type(6){--l:93%;--t:-0.5s}#ai b:nth-of-type(7){--l:33%;--t:-2.8s}#ai b:nth-of-type(8){--l:70%;--t:-5.1s}#ai b:nth-of-type(9){--l:10%;--t:-7.4s}#ai b:nth-of-type(10){--l:47%;--t:-9.7s}#ai b:nth-of-type(11){--l:84%;--t:-1.0s}#ai b:nth-of-type(12){--l:24%;--t:-3.3s}
+.vista{max-width:760px;margin:0 auto;background:var(--bg);padding:24px max(16px,3vw) 40px;min-height:calc(100vh - 120px)}@media(min-width:1000px){.vista{border-radius:28px 28px 0 0;min-height:calc(100vh - 80px)}}.vista h2{font-size:32px}.vista h3{font-size:22px;margin-top:32px}.vista>p{color:var(--mut);max-width:62ch;margin-top:6px}
+</style>
+<main>
+<section id="ruta" aria-label="Ruta de niveles"><img src="img/map.webp" width="880" height="3388" alt="Ladera andina: laguna turquesa, andenes de piedra, campos de quinua y nevado"><div id="nodos"></div><div id="ll"><img src="img/llama-idle.webp" alt=""><img src="img/llama-parpadeo.webp" alt=""></div><div id="ai" aria-hidden="true"><img src="img/nube.webp" alt=""><img src="img/nube.webp" alt=""><img src="img/nube.webp" alt=""><svg viewBox="0 0 44 12"><path d="M0 6Q10-4 19 4L22 2 25 4Q34-4 44 6 34 1 26 8L22 11 18 8Q10 1 0 6Z"/></svg><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></section>
+
+<style>
+#gr{position:relative;margin-top:18px;height:640px}#gr svg{position:absolute;inset:0;width:100%;height:100%}#gr line{stroke:var(--lin);stroke-width:4;stroke-linecap:round}
+#gr button{position:absolute;transform:translate(-50%,-50%);width:31%;min-height:62px;border-radius:16px;padding:8px 6px 6px;background:linear-gradient(90deg,var(--okb) var(--p),var(--sup) var(--p));border:2px solid var(--lin);box-shadow:0 4px 0 var(--lin);font:700 15px/1.12 "Baloo 2",sans-serif}#gr button.m{border-color:var(--tq);box-shadow:0 4px 0 var(--tq)}#gr small{display:block;font:600 13px/1.3 "Nunito Sans",sans-serif;color:var(--mut)}
+.fila{display:flex;flex-wrap:wrap;gap:14px 12px;margin-top:16px}
+</style>
+<section id="conceptos" class="vista" hidden><h2>Mapa de conceptos</h2><p>Cada línea une un concepto con lo que necesitas antes. El relleno es tu acierto al primer intento. Toca uno para practicarlo.</p><div id="gr"></div><div class="fila"><button class="b" id="rep">Repasar errores</button></div></section>
+
+<style>
+#cq{display:grid;gap:30px;margin-top:20px}.cq{display:grid;gap:12px}.cq h3{margin:0 0 2px;padding-bottom:8px;border-bottom:4px solid var(--c)}
+.vv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:12px 16px;border-radius:20px;color:#fff;background:linear-gradient(#ffffff30,#fff0 45%),var(--k);box-shadow:0 5px 0 #0005,inset 0 2px 0 #ffffff50}.vv:active{transform:translateY(4px);box-shadow:0 1px 0 #0005}.vv b{display:block;font:700 21px/1.15 "Baloo 2",sans-serif}
+.pb{display:flex;justify-content:space-between;align-items:center;gap:12px}.pb small{color:var(--mut);flex:none;font-size:14px}.pb.ce{opacity:.6;box-shadow:none;cursor:default}
+</style>
+<section id="cuaderno" class="vista" hidden><h2>Cuaderno de demostraciones</h2><p>Cada prueba completa, revelada paso a paso para repasar o proyectar en clase. Se abre cuando respondes su reto, para no adelantar la respuesta.</p><div id="cq"></div>
+<label class="sw" for="lib"><input type="checkbox" id="lib">Modo docente: abrir todos los niveles y demostraciones</label></section>
+
+<style>
+label{display:block;font-weight:700;margin-top:16px}input[type=text],textarea{width:100%;min-height:48px;border:2px solid var(--lin);border-radius:14px;background:var(--sup);padding:10px 14px;font-size:16px;margin-top:4px;color:inherit;font-family:inherit}textarea{min-height:92px;resize:vertical}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:16px;border-block:2px solid var(--lin);padding:14px 0}.kp b{display:block;font:800 30px/1 "Baloo 2",sans-serif}.kp span{font-size:14px;color:var(--mut);line-height:1.25;display:block}@media(max-width:520px){.kp{grid-template-columns:1fr 1fr}}
+.it{display:grid;grid-template-columns:74px minmax(0,1fr) 52px 52px;gap:8px;align-items:center;font-size:14px;padding:3px 0}.it i{height:16px;border-radius:8px;background:var(--lin);overflow:hidden;display:block}.it i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:8px}.it span{text-align:right;font-variant-numeric:tabular-nums}.it .bad{color:var(--mgt);font-weight:800}
+#gt{margin:12px 0 0;border-collapse:separate;border-spacing:3px}#gt td,#gt th{border:0;border-radius:10px;padding:10px 6px}@media(max-width:520px){#gt{font-size:13px;border-spacing:2px}#gt td,#gt th{padding:9px 2px}}.sw{display:flex;gap:12px;align-items:center;margin-top:18px;font-weight:600}.sw input{width:26px;height:26px;accent-color:var(--tqd);flex:none}#av{min-height:24px;margin-top:12px;font-weight:700;color:var(--tqt)}
+</style>
+<section id="datos" class="vista" hidden><h2>Datos para tu análisis</h2><p>Solo cuenta la primera respuesta a cada pregunta. Los repasos no cambian el registro.</p>
+<label for="ali">Tu alias o código de participante</label><input type="text" id="ali" maxlength="24" autocomplete="off" placeholder="Por ejemplo, E07">
+<div class="fila"><button class="b t" id="cop">Copiar mi código de resultados</button></div>
+<h3>Reunir a los participantes</h3><p style="color:var(--mut);margin-top:4px">Cada estudiante copia su código y te lo envía. Pega aquí uno o varios.</p>
+<label for="peg">Códigos recibidos</label><textarea id="peg" spellcheck="false" placeholder="LAM1|…"></textarea>
+<div class="fila"><button class="b" id="agr">Agregar códigos</button><button class="b g" id="sim">Cargar 240 simulados</button></div><p id="av" role="status"></p>
+<div class="kp" id="kp"></div><p id="kn" style="color:var(--mut);font-size:14px;margin-top:8px"></p>
+<div class="fila"><button class="b o" id="csv">Descargar CSV</button><button class="b g" id="ccsv">Copiar CSV</button><button class="b g" id="bor">Vaciar muestra</button></div>
+<h3>Dónde se atasca el grupo</h3><p style="color:var(--mut);margin-top:4px">Acierto medio al primer intento. Lo más bajo es lo que conviene repasar en clase.</p><div class="scroll"><table id="gt"></table></div>
+<h3>Comportamiento de cada pregunta</h3><div class="it" style="color:var(--mut);margin-top:8px"><b>Ítem</b><b>Aciertos</b><span>%</span><span title="Correlación ítem-total corregida">r ítem</span></div><div id="its"></div>
+</section>
+</main>
+<aside><img src="img/llama-piensa.webp" alt="Lambda, la llama guía"><div id="asi"></div></aside>
+</div>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink)}
+#ho{width:min(440px,100%);margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--bg);padding:20px 22px calc(26px + env(safe-area-inset-bottom,0px));max-width:100%}@media(min-width:700px){#ho{margin:auto;border-radius:26px}}#ho::backdrop{background:#04262cb0}#ho::before{content:"";display:block;height:14px;margin:-20px -22px 16px;background:url(img/tejido.webp) 0 0/auto 100%}#ho{overflow:hidden auto}#ho>img{width:128px;margin:0 auto}#ho h2{font-size:28px;text-align:center}#ho p{text-align:center;color:var(--mut);margin:6px 0 18px}#ho .b{width:100%;margin-top:12px}
+#le{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tp{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:760px;width:100%;margin:auto}.tp button{width:44px;height:44px;border-radius:12px;color:var(--mut);display:grid;place-items:center;flex:none}.tp svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pr{flex:1;height:18px;border-radius:9px;background:var(--lin);overflow:hidden}.pr i{display:block;height:100%;border-radius:9px;background:linear-gradient(#ffffff66 0 35%,#fff0 36%),var(--or);transition:width .35s}
+#cu{overflow-y:auto;padding:8px 16px 24px}#cu>div{max-width:640px;margin:0 auto}#cu h2{font-size:25px;line-height:1.22;margin:4px 0 18px;text-wrap:pretty}#cu h2 .katex{font-size:1em}.nv{color:var(--mut);font-weight:700;font-size:14px}
+#pi{border-top:2px solid var(--lin);padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}#pi>div{max-width:640px;margin:0 auto;display:grid;gap:12px}#pi .b{width:100%}#pi.si{background:var(--okb);border-color:transparent}#pi.no{background:var(--nob);border-color:transparent}
+#fig{scroll-margin-top:8px;padding-bottom:12px}.fb{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center}.fb img{width:86px;animation:sa .5s}@keyframes sa{40%{transform:translateY(-14px)}70%{transform:translateY(3px)}}.fb h3{font-size:22px}.si h3{color:var(--tqt)}.no h3{color:var(--mgt)}.fb p{font-size:15.5px;line-height:1.45}
+.op{display:grid;gap:12px}.op button,.pz,.ln{width:100%;min-height:56px;text-align:left;padding:11px 16px;border-radius:16px;border:2px solid var(--lin);box-shadow:0 4px 0 var(--lin);background:var(--sup);font-weight:600;line-height:1.35}.op button:active,.pz:active,.ln:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lin)}
+.sel{border-color:var(--tq)!important;box-shadow:0 4px 0 var(--tq)!important;background:var(--okb)!important}.bien{border-color:var(--tq)!important;box-shadow:0 4px 0 var(--tqd)!important;background:var(--okb)!important}.mal{border-color:var(--mg)!important;box-shadow:0 4px 0 var(--mgd)!important;background:var(--nob)!important}.off{opacity:.35;pointer-events:none}
+table{border-collapse:collapse;width:100%;margin:0 0 18px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:2px solid var(--lin);text-align:left}th:not(:first-child),td:not(:first-child){text-align:center}td.h{color:#fff;font-weight:800}
+.nu{display:flex;align-items:center;gap:10px;max-width:260px}.nu input{width:100%;height:68px;border:2px solid var(--lin);border-radius:18px;background:var(--sup);font:800 32px/1 "Baloo 2",sans-serif;text-align:center}.nu b{font:800 28px "Baloo 2",sans-serif}
+.sl{border:2px dashed var(--lin);border-radius:18px;padding:10px;min-height:120px;display:grid;gap:8px;margin-bottom:18px;align-content:start}.sl:empty::before{content:"Toca los pasos en orden";color:var(--mut);padding:8px}.pz{min-height:52px;padding:8px 14px}.bk{display:grid;gap:8px}
+.pf{display:grid;gap:14px;font-size:18px;margin-bottom:22px}.hu{display:inline-grid;place-items:center;min-width:76px;min-height:46px;padding:3px 10px;border-radius:12px;border:2px dashed var(--mut);vertical-align:middle;background:var(--sup)}.hu.sel{border-style:solid}.fi{display:flex;flex-wrap:wrap;gap:12px}.fi .pz{width:auto;min-width:72px;text-align:center}
+.mt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px 12px}.mt .pz{height:100%;min-height:68px;font-size:15.5px}
+.sc{display:flex;align-items:flex-end;gap:4%;height:290px;border-bottom:4px solid var(--lin);padding-top:26px}.sc button{flex:1;height:var(--h);min-height:30px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,#fff5,#fff0 35%),var(--tqd);position:relative;box-shadow:inset 0 5px 0 #fff6}.sc button.on{background:linear-gradient(90deg,#fff5,#fff0 35%),var(--mg)}.sc span{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-weight:800;padding-bottom:3px}
+svg.w,canvas.w{display:block;width:100%;height:auto;touch-action:none;border-radius:20px;background:light-dark(#e2f6f5,#0f3f48)}input[type=range]{width:100%;height:44px;accent-color:var(--mg);margin-top:8px}.vr{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-top:10px}.vr b{font:800 30px/1 "Baloo 2",sans-serif}
+.tx{max-width:60ch;margin-bottom:12px}.fo{font-size:19px;background:var(--okb);border-radius:16px;padding:12px 16px;overflow-x:auto;text-align:center}.me{font-weight:800;margin:14px 0 10px}.cu2{font-size:18px;text-align:center;margin-top:6px;font-variant-numeric:tabular-nums}.cu2 b{font:800 24px/1 "Baloo 2",sans-serif}.ba{height:16px;border-radius:8px;background:var(--lin);overflow:hidden;margin-top:6px}.ba i{display:block;height:100%;border-radius:8px;background:var(--or)}.mn{margin-top:10px;font-size:15px}.mn input{margin-top:0;display:block}
+.pzs{justify-content:center}.pzs .pz{min-width:84px;min-height:72px;font-size:24px}.sg2{text-align:center;font-size:18px;min-height:84px;margin:18px auto 0;max-width:42ch}.ge{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;padding:10px 0}.ge i{aspect-ratio:1;border-radius:50%;background:var(--lin);box-shadow:inset 0 -4px 0 #0002}.ge i.s{background:radial-gradient(circle at 35% 28%,#fff9,#fff0 45%),var(--tq)}
+.ms{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;text-align:center;font-weight:800;padding:8px 0}.ms em{font-style:normal;font-size:22px;padding-bottom:22px}.ms span{display:block;margin-top:4px}.mc{display:grid;gap:3px}.mc b{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:clamp(10.5px,3vw,15px);letter-spacing:-.03em}
+.so{margin-top:22px;border-radius:22px;border:2px solid var(--lin);padding:18px 18px 20px;scroll-margin-top:6px;background:var(--sup)}.so h3{font-size:20px;margin:18px 0 6px}.so h3:first-child{margin-top:0}.so .x{color:var(--mgt)}.so .v{color:var(--tqt)}.so .r{font-weight:800;margin-bottom:4px}.rc{margin-top:16px;padding:12px 14px;border-radius:14px;background:light-dark(#fff0cf,#4a3a12)}
+.ca{list-style:none;margin:10px 0 0;padding:0;counter-reset:p}.ca li{counter-increment:p;position:relative;padding:3px 0 18px 48px;min-height:46px}.ca li:last-child{padding-bottom:0}.ca li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff9,#fff0 50%),var(--or);box-shadow:0 3px 0 var(--ord);color:#3b1d3a;display:grid;place-items:center;font:800 17px/1 "Baloo 2",sans-serif;padding-top:2px}.ca li:not(:last-child)::after{content:"";position:absolute;left:14px;top:40px;bottom:2px;border-left:4px dotted var(--ord)}.ca div{overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;font-size:18px}.ca.gr div{font-size:clamp(19px,4.6vw,25px)}.ca.gr p{font-size:17px;color:var(--mut)}
+.es{display:flex;gap:6px;margin-bottom:-6px}.es img{width:64px;animation:sa .6s}.es img:nth-child(2){margin-top:-14px;width:76px}
+.gu{text-align:center;display:grid;justify-items:center;gap:14px}.gu>img{width:170px}.gu h2{font-size:32px!important;margin:0!important}.gu p{max-width:46ch;font-size:17px}.gu .fo{font-size:20px;background:var(--okb);border-radius:18px;padding:16px 20px;max-width:100%;overflow-x:auto}.gu small{color:var(--mut);font-size:14px}
+.fin{display:grid;justify-items:center;text-align:center;gap:12px;padding-top:2vh}#pi.no .fb{grid-template-columns:56px minmax(0,1fr)}#pi.no .fb img{width:56px}.fin>img{width:160px;animation:sa .7s 2}.fin h2{font-size:38px!important;margin:0!important}.re{display:flex;gap:28px;margin:8px 0}.re b{display:block;font:800 36px/1 "Baloo 2",sans-serif}.re span{color:var(--mut)}
+.cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;animation:ca 2.6s linear forwards;pointer-events:none}@keyframes ca{to{transform:translate(var(--x),108vh) rotate(900deg)}}@media(prefers-reduced-motion:reduce){.cf{display:none}}
+</style>
+<dialog id="ho" aria-labelledby="hot"></dialog>
+<section id="le" hidden aria-label="Lección"><div class="tp"><button id="sal" aria-label="Salir de la lección"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button><div class="pr" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100"><i></i></div><button id="son" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path id="ond" d="M17 8.5a5 5 0 0 1 0 7"/></svg></button></div><div id="cu"><div></div></div><div id="pi"><div></div></div></section>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="js/contenido.js"></script><script defer src="js/soluciones.js"></script><script defer src="js/demos.js"></script><script defer src="js/app.js"></script>
+</body></html>
