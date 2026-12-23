@@ -10,3 +10,5 @@ playwright-report/
 datos/
 *.local
 *.tsbuildinfo
+blender/salida/
+.atl/

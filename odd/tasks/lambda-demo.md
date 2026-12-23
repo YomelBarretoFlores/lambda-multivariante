@@ -21,6 +21,7 @@ Entrega: `ask-on-risk`, solo si se pide publicar. Pruebas: `pnpm test` y `pnpm e
 - [ ] T4 Laboratorio con CSV, panel simulado, mapa de conceptos y repaso final. S4, S9.
 
 - [x] T1b Sonido, vibración y celebración, con silencio. S3, S5. Directo.
+- [x] T1c Ruta con mapa 3D renderizado (16 paradas) y objeto por tema. S3. Directo.
 
 ## Log
 - L1 (2026-12-23) Petición original: convertir el MVP de `referencia/` "en un producto mantenible, no empezar de cero". Sus fragmentos vigentes están citados en Specs.
@@ -29,3 +30,4 @@ Entrega: `ask-on-risk`, solo si se pide publicar. Pruebas: `pnpm test` y `pnpm e
 - L4 (2026-12-23) T1 lista y pendiente de la revisión visual del usuario antes de T2. Falta el tipo de reto «curva logística» (entra con T3) y la nube 3D giratoria del MVP (T4).
 - L5 (2026-12-23) "No me gusta para nada, se ve oscuro y muy saturado el color. No se parece a duolingo, por ejemplo duolingo tiene buena identidad. Por ejemplo podría ser una paleta de los colores de la llama." Rediseño hecho; T2 sigue pendiente de su visto bueno.
 - L6 (2026-12-23) "bien, mejoró mucho. pero además se agregará sonido?" y pregunta si es para celular o también desktop: ambos.
+- L7 (2026-12-23) "Bien, continúa pero date cuenta que incluso en el artefacto inicial el fondo, las texturas eran mucho más elboradas." Mapa rehecho con bpy en `blender/`; autoriza T2.

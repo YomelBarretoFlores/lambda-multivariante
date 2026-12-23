@@ -15,6 +15,7 @@ Fecha: 2026-12-23. Estado: aprobadas.
 | Todos los temas abiertos | El docente debe poder ver cualquiera | Bloqueo secuencial del MVP |
 | Paleta tomada del render de la llama (lana, turquesa, dorado, rosa, azul nevado) y botones en relieve | Identidad de juego, clara y cálida, como Duolingo | Azul noche y cobalto: se veía oscuro y saturado |
 | Tema claro por defecto | La primera impresión debe ser luminosa | Seguir el modo oscuro del sistema |
+| Mapa y objetos renderizados con `bpy` (`blender/`) | Textura y profundidad sin costo en el celular (280 KB) | Fondo plano en SVG, 3D en tiempo real |
 | Ruta vertical que sube y se abre en la parada actual | Es el patrón conocido de Duolingo | Perfil horizontal de montaña |
 
 ## Si algún día se usa con estudiantes
