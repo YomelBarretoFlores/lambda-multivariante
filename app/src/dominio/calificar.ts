@@ -7,7 +7,7 @@ export type Respuesta =
   | { tipo: 'numerico'; texto: string }
   | { tipo: 'ordenar' | 'completar'; ids: string[] }
   | { tipo: 'unir'; pares: Record<string, string> }
-  | { tipo: 'codo' | 'girar_eje'; valor: number };
+  | { tipo: 'codo' | 'girar_eje' | 'curva'; valor: number };
 
 export type Calificacion = {
   acierto: boolean;
@@ -104,6 +104,17 @@ export function calificar(r: Reto, x: Respuesta): Calificacion {
         tuya: `Conservar ${valor}`,
         correcta: `Conservar ${r.conservar}`,
         ...(valor !== r.conservar && { motivo: valor < r.conservar ? r.si_pocos : r.si_muchos }),
+      };
+    }
+    case 'curva': {
+      const { valor } = x as { valor: number };
+      const p = 1 / (1 + Math.exp(-(r.b0 + r.b1 * valor)));
+      const acierto = Math.abs(valor - r.respuesta) <= r.tolerancia + 1e-9;
+      return {
+        acierto,
+        tuya: `x = ${valor.toFixed(1)}`,
+        correcta: `x = ${r.respuesta}`,
+        ...(!acierto && { motivo: `Ahí el logit vale ${(r.b0 + r.b1 * valor).toFixed(2)} y la probabilidad es ${p.toFixed(2)}, no 0.50.` }),
       };
     }
     case 'girar_eje': {

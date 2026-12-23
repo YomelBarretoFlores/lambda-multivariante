@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aplicar, AUTO, covarianzas, desvio, direccion, NUBE, punto, varianzaEn } from '../src/dominio/acp.ts';
 import { avanzar, ESTADO_INICIAL, nuevaSesion, primerIntento, type Estado, type Intento } from '../src/dominio/progreso.ts';
+import * as D from '../src/dominio/dependencia.ts';
 import * as M from '../src/dominio/multivariante.ts';
 import type { Reto } from '../src/dominio/esquema.ts';
 
@@ -82,5 +83,50 @@ describe('unidades 1 y 2', () => {
     expect(Math.sign(costa![0])).toBe(-Math.sign(sierra![0]));
     const mayor = [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => [M.aporte(1, i, j), i, j])).sort((a, b) => b[0]! - a[0]!)[0]!;
     expect(mayor.slice(1)).toEqual([1, 0]); // Sierra y radio
+  });
+});
+
+describe('unidades 3 y 4', () => {
+  it('logística: el odds ratio es e^β en toda la curva', () => {
+    const odds = (x: number) => D.pLogit(x) / (1 - D.pLogit(x));
+    for (const x of [0, 3.5, 9]) expect(odds(x + 1) / odds(x)).toBeCloseTo(Math.exp(0.8), 8);
+    expect(Math.exp(0.8).toFixed(2)).toBe('2.23');
+  });
+  it('multinomial: bus y a pie empatan a 4 km; los momios son proporcionales', () => {
+    const p = D.porDistancia(4);
+    expect(p[1]! / p[0]!).toBeCloseTo(1);
+    const o = (j: 0 | 1, x: number) => D.acumulada(j, x) / (1 - D.acumulada(j, x));
+    for (const j of [0, 1] as const) expect(o(j, 3) / o(j, 2)).toBeCloseTo(Math.exp(-0.8), 8);
+  });
+  it('discriminante: con covarianzas iguales la frontera es lineal', () => {
+    const f = (x: number, y: number) => D.diferencia([x, y]);
+    expect(f(0, 0.1)).toBeCloseTo(0, 10);
+    expect(f(2, 1) + f(0, 0)).toBeCloseTo(f(1, 1) + f(1, 0), 8); // afín en x e y
+    const g = (x: number, y: number) => D.diferencia([x, y], 0.9);
+    expect(Math.abs(g(2, 0) - 2 * g(1, 0) + g(0, 0))).toBeGreaterThan(0.1); // curva
+  });
+  it('canónica: el autovalor es la mayor correlación al cuadrado', () => {
+    const [c1, c2] = D.CANONICAS;
+    expect(Math.abs(D.corrUV(c1!.a, c1!.b))).toBeCloseTo(c1!.rho, 8);
+    let max = 0;
+    for (let a = 0; a < 180; a += 2) for (let b = 0; b < 180; b += 2) max = Math.max(max, Math.abs(D.corrUV(direccion(a), direccion(b))));
+    expect(max).toBeLessThanOrEqual(c1!.rho + 1e-9);
+    expect(max).toBeGreaterThan(c1!.rho - 0.005);
+    expect(D.desvioM(c1!.a)).toBeLessThan(1e-3);
+    expect(c1!.rho).toBeGreaterThan(2 * c2!.rho); // «mucho más débil»
+    for (const v of [[1, 0], [0, 1]] as const) for (const w of [[1, 0], [0, 1]] as const) expect(Math.abs(D.corrUV(v, w))).toBeLessThan(c1!.rho); // «ninguna variable sola»
+  });
+  it('sem: los residuos son mínimos cerca de φ = 0.45', () => {
+    const mejor = Array.from({ length: 20 }, (_, i) => i / 20).sort((a, b) => D.srmr(a) - D.srmr(b))[0];
+    expect(mejor).toBeCloseTo(0.45);
+  });
+  it('ajuste y sendero: valores citados en los textos', () => {
+    expect(D.rmsea(30, 10, 201)).toBeCloseTo(0.1);
+    expect(D.rmsea(16, 8, 300)).toBeLessThan(0.06);
+    expect(D.cfi(20)).toBeGreaterThan(0.95);
+    expect(D.ave([0.8, 0.7, 0.6])).toBeCloseTo(0.497, 3);
+    let area = 0;
+    for (let x = 0.005; x < 80; x += 0.01) area += 0.01 * D.densidadChi2(x, 8);
+    expect(area).toBeCloseTo(1, 3);
   });
 });

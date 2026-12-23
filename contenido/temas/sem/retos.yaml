@@ -1,0 +1,154 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: SEM_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - latentes
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: El círculo es una variable latente, y los cuadrados son las variables observadas
+      correcta: true
+    - id: b
+      texto: El círculo es la muestra, y los cuadrados son los casos
+      por_que_falla: El diagrama muestra variables y sus relaciones, no casos.
+    - id: c
+      texto: El círculo es el error, y los cuadrados son los factores
+      por_que_falla: Los factores van en círculos. Los errores también son latentes, pero apuntan a un solo cuadrado.
+    - id: d
+      texto: El círculo es la variable dependiente, y los cuadrados son las independientes
+      por_que_falla: La forma indica si se observa o no. La dirección la indican las flechas.
+  enunciado: En un diagrama de senderos, un círculo tiene flechas hacia cuatro cuadrados. ¿Qué representa?
+  camino:
+    - "Cuadrado: algo que tienes en tu base de datos."
+    - "Círculo: algo que supones, pero no mides directamente."
+    - "La flecha va del concepto a la respuesta: la ansiedad causa los síntomas, no al revés."
+  idea_clave: "Es un modelo de medida: un concepto que no se ve, medido con cuatro preguntas."
+- id: SEM_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - identificacion
+  tipo: numerico
+  respuesta: 8
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 21
+      por_que_falla: "21 son los datos: varianzas y covarianzas. Falta restar los parámetros."
+    - valor: 13
+      por_que_falla: 13 son los parámetros. Hay que restarlos de los 21 datos.
+    - valor: 9
+      por_que_falla: Olvidaste la correlación entre los dos factores.
+  enunciado: Un AFC tiene 6 ítems y 2 factores correlacionados, con varianza 1. Cada ítem carga en un solo factor. ¿Cuántos grados de libertad tiene?
+  camino:
+    - "Datos: $6\\cdot7/2=21$ varianzas y covarianzas."
+    - "Parámetros: 6 cargas + 6 errores + 1 correlación entre factores = 13."
+    - $21-13=8$.
+  idea_clave: "Grados de libertad positivos significan que el modelo puede fallar: por eso se puede poner a prueba."
+- id: SEM_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - confirmatorio
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: En una muestra distinta de la que se usó para explorar
+      correcta: true
+    - id: b
+      texto: En la misma muestra, para que coincidan
+      por_que_falla: Confirmar con los mismos datos que sugirieron la idea es circular.
+    - id: c
+      texto: Solo en las preguntas con cargas altas de esa misma muestra
+      por_que_falla: Elegir y confirmar con los mismos datos infla el ajuste.
+    - id: d
+      texto: "No hace falta: el exploratorio ya lo confirma"
+      por_que_falla: El exploratorio sugiere una estructura; no la pone a prueba.
+  enunciado: Un análisis exploratorio te sugirió tres factores. ¿Dónde conviene hacer el confirmatorio?
+  camino:
+    - El exploratorio se adapta a las casualidades de su muestra.
+    - Si confirmas ahí mismo, esas casualidades también se confirman.
+    - "Opciones: otra muestra, o dividir una muestra grande en dos mitades al azar."
+  idea_clave: Explorar propone; confirmar pone a prueba. Para eso hacen falta datos nuevos.
+- id: SEM_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - latentes
+    - covarianza
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $X=\Lambda\eta+\varepsilon$
+      porque: El modelo de medida, con variables centradas.
+    - id: p2
+      formula: $\Sigma(\theta)=\mathrm{Cov}(\Lambda\eta+\varepsilon)$
+      porque: Se calcula la covarianza de ambos lados.
+    - id: p3
+      formula: $=\Lambda\,\mathrm{Cov}(\eta)\,\Lambda^\top+\mathrm{Cov}(\varepsilon)$
+      porque: "Los factores y los errores no se correlacionan: no hay términos cruzados."
+    - id: p4
+      formula: $=\Lambda\Phi\Lambda^\top+\Psi$
+      porque: $\Phi$ es la covarianza de los factores y $\Psi$ la de los errores.
+  enunciado: Ordena la deducción de la matriz de covarianzas que predice el modelo.
+  idea_clave: Si los factores no se correlacionan, $\Phi=I$ y se recupera el modelo del análisis factorial.
+- id: SEM_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - latentes
+  tipo: completar
+  lineas:
+    - $\mathrm{Cov}(X_1,X_4)=\lambda_{11}\,\cdot$ ▢ $\cdot\,\lambda_{42}$
+    - $\mathrm{Var}(X_1)=\lambda_{11}^2+$ ▢
+  fichas:
+    - id: f1
+      texto: $\phi_{12}$
+    - id: f2
+      texto: $\psi_1$
+    - id: f3
+      texto: $1$
+      por_que_falla: Eso supondría que los dos factores son el mismo.
+    - id: f4
+      texto: $\phi_{11}^{-1}$
+      por_que_falla: La varianza del factor vale 1. Lo que falta es la parte propia de la pregunta.
+  solucion:
+    - f1
+    - f2
+  enunciado: $X_1$ depende del factor 1 y $X_4$ del factor 2. Los factores tienen varianza 1. Completa.
+  camino:
+    - "El camino de $X_1$ a $X_4$ pasa por: carga, correlación entre factores, carga."
+    - "Se multiplica: $\\lambda_{11}\\,\\phi_{12}\\,\\lambda_{42}$."
+    - La varianza de $X_1$ suma lo que viene del factor y su propio error, $\psi_1$.
+  idea_clave: Entre preguntas de factores distintos, el único puente es la correlación entre esos factores.
+- id: SEM_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - identificacion
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "No está identificado: hay 3 datos y 4 parámetros, así que no hay una solución única"
+      correcta: true
+    - id: b
+      texto: Es el modelo ideal, porque es el más simple
+      por_que_falla: Simple, pero sin información suficiente para estimarlo.
+    - id: c
+      texto: Tiene un grado de libertad
+      por_que_falla: "Los grados de libertad son 3 − 4 = −1: faltan datos."
+    - id: d
+      texto: Solo falta aumentar el número de encuestados
+      por_que_falla: Más casos hacen más precisas las 3 covarianzas, pero siguen siendo 3.
+  enunciado: Un factor de varianza 1 se mide con solo 2 preguntas, sin nada más en el modelo. ¿Qué ocurre?
+  camino:
+    - "Datos: $2\\cdot3/2=3$ (dos varianzas y una covarianza)."
+    - "Parámetros: 2 cargas y 2 errores = 4."
+    - "Es como resolver 4 incógnitas con 3 ecuaciones: hay infinitas soluciones."
+  idea_clave: Se necesitan al menos 3 preguntas por factor aislado, y 4 para poder poner a prueba el modelo.

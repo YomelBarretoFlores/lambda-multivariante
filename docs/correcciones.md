@@ -10,8 +10,14 @@ Ninguna reemplaza la validación de un docente.
 | AF_D3 | "Toca la línea con el error" | Pide la primera línea que no se deduce de lo anterior |
 | Escena nueva | No había demostración de la rotación | Seis ítems con ejes que giran y comunalidad constante |
 
+## Regresión logística
+| Dónde | Antes | Ahora |
+|---|---|---|
+| LOG_I6 | "1/2" se marcaba como error | Se aceptan fracciones |
+| LOG_D4 | "Toca la línea con el error" | Pide la primera línea que no se deduce de lo anterior |
+
 ## Contenido nuevo (sin validar)
-Fundamentos, supuestos, jerárquico, K-medias y correspondencias no existían en el MVP.
+Solo ACP, análisis factorial y logística venían del MVP. Los otros 11 temas son nuevos.
 Sus cálculos se comprueban en `app/pruebas/dominio.test.ts`, pero la redacción y el enfoque necesitan la revisión de un docente.
 
 ## ACP

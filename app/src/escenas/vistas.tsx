@@ -3,6 +3,8 @@ import { aplicar, AUTO, covarianzas, desvio, direccion, NUBE, punto, varianzaEn,
 import { PUNTO_X } from './logica.ts';
 import { UNIDAD1 } from './vistas-unidad1.tsx';
 import { UNIDAD2 } from './vistas-unidad2.tsx';
+import { UNIDAD3 } from './vistas-unidad3.tsx';
+import { UNIDAD4 } from './vistas-unidad4.tsx';
 import { Etiqueta, Flecha, K, Linea, Medida, Plano, Puntos, Varilla } from './Plano.tsx';
 
 export type Vista = FC<{ valores: readonly number[]; cambiar: (i: number, v: number) => void }>;
@@ -128,6 +130,8 @@ const Autovector: Vista = ({ valores: [t = 0], cambiar }) => {
 export const VISTAS: Record<string, Vista> = {
   ...UNIDAD1,
   ...UNIDAD2,
+  ...UNIDAD3,
+  ...UNIDAD4,
   'acp.sombras': Sombras,
   'acp.proyeccion': Proyeccion,
   'acp.cuadrados': Cuadrados,

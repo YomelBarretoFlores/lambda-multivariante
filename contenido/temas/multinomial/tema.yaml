@@ -1,0 +1,83 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: multinomial
+escenas:
+  - id: MUL_E1
+    titulo: Lo que gana uno lo pierden los otros
+    texto: Una persona inventada puede ir a la universidad a pie, en bus o en colectivo. Cada opción tiene un atractivo, y entre las tres reparten el 100 %.
+    tarea: Sube el atractivo del colectivo hasta que pase del 60 %.
+    hallazgo: Solo moviste una opción, pero cambiaron las tres. Con varias categorías, las probabilidades siempre se reparten un total fijo.
+    motor: multinomial.reparto
+    solucion:
+      - 2
+  - id: MUL_E2
+    titulo: Una opción como punto de partida
+    texto: Se elige una categoría de referencia, aquí ir a pie, y se compara cada una de las demás con ella. Cada comparación es una regresión logística.
+    formula: $\ln\dfrac{P(\text{bus})}{P(\text{a pie})}=\clave{\alpha+\beta\,\mano{x}}$
+    tarea: Encuentra la distancia a la que ir en bus y a pie son igual de probables.
+    hallazgo: "A 4 km los odds valen 1 y el logaritmo vale 0. Con tres categorías bastan dos ecuaciones: la tercera sale por diferencia."
+    motor: multinomial.referencia
+    solucion:
+      - 4
+  - id: MUL_E3
+    titulo: Categorías con orden
+    texto: Baja, media y alta tienen un orden. Se imagina una satisfacción continua que no se ve, partida por dos cortes fijos. El predictor desplaza toda la curva.
+    formula: $P(Y\le j)=F(\clave{\alpha_j}-\beta\mano{x})$
+    tarea: Mueve el predictor hasta que «alta» sea la respuesta más probable, con más del 50 %.
+    hallazgo: "Los cortes no se movieron: se movió la curva. Un solo coeficiente basta para todas las categorías."
+    motor: multinomial.cortes
+    solucion:
+      - 4
+  - id: MUL_E4
+    titulo: El mismo cociente en cada corte
+    texto: "Hay dos maneras de partir la escala: baja contra el resto, o alta contra el resto. Compara los odds al aumentar x en una unidad."
+    formula: $\dfrac{e^{\alpha_j-\beta(\mano{x}+1)}}{e^{\alpha_j-\beta\mano{x}}}=\clave{e^{-\beta}}$
+    tarea: Lleva x hasta 6 y compara el cociente de los dos cortes.
+    hallazgo: Los odds de cada corte son distintos, pero el cociente es siempre el mismo. Eso es el supuesto de momios proporcionales, y con datos reales hay que comprobarlo.
+    motor: multinomial.momios
+    solucion:
+      - 6
+  - id: MUL_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\ln\dfrac{P(Y\le j)}{P(Y>j)}=\alpha_j-\beta x$
+    tarea: Toca las tres piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $P(Y\le j)$
+        texto: La probabilidad de quedar en la categoría j o en una más baja.
+      - formula: $\alpha_j$
+        texto: El corte entre categorías. Hay uno menos que el número de categorías.
+      - formula: $\beta$
+        texto: Un solo efecto para todos los cortes. Por eso el modelo es más sencillo que el multinomial.
+niveles:
+  - id: concepto
+    titulo: Más de dos respuestas
+    entrada:
+      titulo: ¿Tienen orden o no?
+      texto: Si las categorías no tienen orden, se usa el modelo multinomial. Si lo tienen, el ordinal aprovecha esa información con menos coeficientes.
+      formula: $P_j=\dfrac{e^{\eta_j}}{1+\sum_ke^{\eta_k}}$
+  - id: demostracion
+    titulo: De los logaritmos al reparto
+    entrada:
+      titulo: Todo tiene que sumar 1
+      texto: Las ecuaciones comparan pares de categorías. Para volver a probabilidades se usa que todas juntas suman 1.
+      formula: $P_0+P_1+\dots+P_{J}=1$
+cuaderno:
+  - id: MUL_P1
+    titulo: De las comparaciones a las probabilidades
+    reto: MUL_D1
+    conclusion: Con dos categorías se obtiene la regresión logística de siempre.
+  - id: MUL_P2
+    titulo: El odds ratio no depende del corte
+    reto: MUL_D2
+    conclusion: Por eso el modelo ordinal resume el efecto en un solo número.
+    pasos:
+      - formula: $\dfrac{P(Y\le j)}{P(Y>j)}=e^{\alpha_j-\beta x}$
+        porque: Se quita el logaritmo del modelo.
+      - formula: $\dfrac{\text{odds}_j(x+1)}{\text{odds}_j(x)}=\dfrac{e^{\alpha_j-\beta(x+1)}}{e^{\alpha_j-\beta x}}$
+        porque: Se comparan los odds al avanzar una unidad.
+      - formula: $=e^{\alpha_j-\beta x-\beta-\alpha_j+\beta x}$
+        porque: Al dividir potencias se restan los exponentes.
+      - formula: $=e^{-\beta}$
+        porque: "$\\alpha_j$ desaparece: el resultado es igual en todos los cortes."

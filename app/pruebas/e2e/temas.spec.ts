@@ -82,6 +82,7 @@ async function responder(page: Page, r: Reto, bien: boolean) {
     case 'hallar_error': return tocar(page, '.renglones', (bien ? r.lineas.find((l) => l.id === r.linea_error)! : r.lineas[0]!).formula);
     case 'unir': for (const p of bien ? r.pares : [...r.pares].reverse()) await tocar(page, '.fila', p.derecha); return;
     case 'codo': return page.getByRole('button', { name: `Conservar hasta el componente ${bien ? r.conservar : r.conservar + 1}` }).click();
+    case 'curva': return page.getByRole('slider').fill(bien ? String(r.respuesta) : '9');
     case 'girar_eje': return page.getByRole('slider').fill(bien ? '38' : '100');
   }
 }

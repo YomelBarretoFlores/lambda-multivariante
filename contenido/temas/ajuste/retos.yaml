@@ -1,0 +1,157 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: AJU_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - ajuste
+  tipo: unir
+  pares:
+    - id: u1
+      izquierda: RMSEA
+      derecha: "Error por grado de libertad: mejor cerca de 0"
+    - id: u2
+      izquierda: CFI
+      derecha: "Mejora frente al modelo base: mejor cerca de 1"
+    - id: u3
+      izquierda: χ²
+      derecha: "Prueba de ajuste exacto: sensible al tamaño de muestra"
+    - id: u4
+      izquierda: SRMR
+      derecha: Tamaño medio de los residuos de correlación
+  enunciado: Une cada índice con lo que mide.
+  camino:
+    - "RMSEA y SRMR miden error: mientras más bajos, mejor."
+    - "El CFI mide mejora: mientras más alto, mejor."
+    - "La χ² es una prueba: con muestras grandes rechaza casi cualquier modelo."
+  idea_clave: Se informan varios a la vez, porque cada uno mira un aspecto distinto.
+- id: AJU_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - ajuste
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "Mirar los demás índices: con esa muestra, la χ² rechaza por diferencias mínimas"
+      correcta: true
+    - id: b
+      texto: Descartar el modelo sin mirar nada más
+      por_que_falla: Con 2000 casos, un desajuste sin importancia práctica ya es significativo.
+    - id: c
+      texto: Concluir que el modelo ajusta bien, porque p es menor que 0.05
+      por_que_falla: "Es al revés: la hipótesis nula es que el modelo ajusta."
+    - id: d
+      texto: Reducir la muestra hasta que p sea mayor que 0.05
+      por_que_falla: "Perder datos no mejora el modelo: solo reduce la capacidad de ver el error."
+  enunciado: Con 2000 encuestados, la χ² del modelo da p < 0.001, con CFI = 0.97 y RMSEA = 0.03. ¿Qué haces?
+  camino:
+    - "Hipótesis nula: el modelo reproduce exactamente las covarianzas."
+    - "El estadístico crece con n: con 2000 casos detecta errores minúsculos."
+    - CFI y RMSEA indican un desajuste pequeño. Se informa todo, también la χ².
+  idea_clave: La χ² pregunta si el ajuste es exacto. Los otros índices preguntan si es razonable.
+- id: AJU_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - ajuste
+    - confirmatorio
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "No, si no tiene sentido teórico: puede ser una casualidad de esta muestra"
+      correcta: true
+    - id: b
+      texto: Sí, siempre que baje la χ²
+      por_que_falla: Toda flecha agregada baja la χ². Eso no la justifica.
+    - id: c
+      texto: Sí, y luego buscar una teoría que la explique
+      por_que_falla: Inventar la explicación después es la receta para capitalizar el azar.
+    - id: d
+      texto: Nunca se puede modificar un modelo
+      por_que_falla: Sí se puede, con justificación teórica y, si es posible, con datos nuevos.
+  enunciado: El programa sugiere correlacionar los errores de dos preguntas que no tienen nada en común. ¿Lo haces?
+  camino:
+    - Los índices de modificación solo miran esta muestra.
+    - Algunas mejoras son casualidades que no se repetirán.
+    - "Regla práctica: pocos cambios, con teoría, y verificados en otra muestra."
+  idea_clave: Ajustar el modelo a las casualidades de la muestra se llama capitalización del azar.
+- id: AJU_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - ajuste
+  tipo: numerico
+  respuesta: 0.1
+  tolerancia: 0.002
+  errores_frecuentes:
+    - valor: 0.01
+      por_que_falla: Falta la raíz cuadrada.
+    - valor: 0.12
+      por_que_falla: Usaste la χ² completa. Primero resta los grados de libertad.
+    - valor: 20
+      por_que_falla: 20 es el exceso. Falta dividir y sacar raíz.
+  enunciado: Un modelo da $\chi^2=30$ con $gl=10$ y $n=201$. ¿Cuánto vale el RMSEA?
+  camino:
+    - "Exceso: $30-10=20$."
+    - "Reparte: $\\dfrac{20}{10\\cdot200}=0.01$."
+    - "Raíz: $\\sqrt{0.01}=0.10$."
+  idea_clave: Un RMSEA de 0.10 suele considerarse un ajuste pobre.
+- id: AJU_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - ajuste
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $E[\chi^2]\approx gl+(n-1)F_0$
+      porque: $F_0$ es el error del modelo en la población. Si vale 0, la χ² promedia gl.
+    - id: p2
+      formula: $F_0\approx\dfrac{E[\chi^2]-gl}{n-1}$
+      porque: Se despeja el error poblacional.
+    - id: p3
+      formula: $\hat F_0=\dfrac{\max(\chi^2-gl,\,0)}{n-1}$
+      porque: Se estima con la χ² observada. Un error no puede ser negativo.
+    - id: p4
+      formula: $\mathrm{RMSEA}=\sqrt{\dfrac{\hat F_0}{gl}}$
+      porque: Se reparte por grado de libertad y se saca raíz.
+    - id: p5
+      formula: $=\sqrt{\dfrac{\max(\chi^2-gl,\,0)}{gl\,(n-1)}}$
+      porque: Se reemplaza el error estimado.
+  enunciado: Ordena la deducción del RMSEA.
+  idea_clave: Por eso el RMSEA se interpreta como error de aproximación en la población, y no solo en la muestra.
+- id: AJU_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - ajuste
+  tipo: completar
+  lineas:
+    - $\mathrm{CFI}=\dfrac{d_B-\,\cdot}{d_B}$, donde el punto es ▢
+    - $=1-d_M\,/$ ▢
+  fichas:
+    - id: f1
+      texto: $d_M$
+    - id: f2
+      texto: $d_B$
+    - id: f3
+      texto: $\chi^2_M$
+      por_que_falla: "Falta restar los grados de libertad: el azar también produce desajuste."
+    - id: f4
+      texto: $gl_M$
+      por_que_falla: Los grados de libertad ya están descontados dentro de d.
+  solucion:
+    - f1
+    - f2
+  enunciado: Sea $d=\chi^2-gl$ el desajuste del modelo ($d_M$) y del modelo base ($d_B$), con $0<d_M<d_B$. Completa el CFI.
+  camino:
+    - El modelo elimina $d_B-d_M$ del desajuste.
+    - "Como proporción del total: $(d_B-d_M)/d_B$."
+    - "Separando la fracción: $1-d_M/d_B$."
+  idea_clave: El CFI es la proporción del peor desajuste que tu modelo logra eliminar.

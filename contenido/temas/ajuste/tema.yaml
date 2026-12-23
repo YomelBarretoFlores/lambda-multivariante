@@ -1,0 +1,86 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: ajuste
+escenas:
+  - id: AJU_E1
+    titulo: La tentación de agregar flechas
+    texto: Tu modelo inventado no ajusta del todo. El programa sugiere agregar relaciones. Cada una mejora el ajuste. ¿Seguimos?
+    tarea: Agrega flechas hasta que el desajuste sea cero.
+    hallazgo: "Ajuste perfecto, pero ya no quedan grados de libertad: el modelo solo copió los datos. Cualquier teoría habría llegado ahí. Mejorar el ajuste no es lo mismo que tener razón."
+    motor: ajuste.flechas
+    solucion:
+      - 8
+  - id: AJU_E2
+    titulo: ¿Cuánto desajuste es normal?
+    texto: Aunque el modelo sea correcto, la muestra nunca coincide exactamente. En ese caso, la $\chi^2$ sale en promedio igual a sus grados de libertad.
+    formula: $E[\chi^2]=gl\;\Rightarrow\;\text{exceso}=\clave{\mano{\chi^2}-gl}$
+    tarea: Lleva la χ² hasta donde el exceso sea cero.
+    hallazgo: Hasta ahí llega lo que explica el azar. Solo cuenta como error del modelo lo que pasa de los grados de libertad.
+    motor: ajuste.exceso
+    solucion:
+      - 8
+  - id: AJU_E3
+    titulo: Repartir el exceso
+    texto: El exceso crece con la muestra y con los grados de libertad. El RMSEA lo reparte entre ambos para poder comparar modelos.
+    formula: $\mathrm{RMSEA}=\sqrt{\dfrac{\clave{\max(\mano{\chi^2}-gl,\,0)}}{gl\,(\mano{n}-1)}}$
+    tarea: Consigue un RMSEA de 0.06 o menos.
+    hallazgo: "Puedes bajar el RMSEA con un modelo mejor, que reduce la χ². O con la misma χ² en una muestra mayor: ese desajuste resulta más pequeño por persona."
+    motor: ajuste.rmsea
+    solucion:
+      - 16
+      - 300
+  - id: AJU_E4
+    titulo: Comparar con el peor modelo
+    texto: "El CFI ubica tu modelo entre dos extremos: el que dice que nada se relaciona con nada, y el que ajusta perfecto."
+    formula: $\mathrm{CFI}=1-\dfrac{\mano{\chi^2_M}-gl_M}{\chi^2_B-gl_B}$
+    tarea: Reduce la χ² del modelo hasta que el CFI llegue a 0.95.
+    hallazgo: Tu modelo recorrió el 95 % o más del camino entre el peor modelo y el perfecto. Es una guía, no una demostración de que la teoría sea cierta.
+    motor: ajuste.cfi
+    solucion:
+      - 20
+  - id: AJU_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\mathrm{RMSEA}=\sqrt{\dfrac{\max(\chi^2-gl,\,0)}{gl\,(n-1)}}$
+    tarea: Toca las cuatro piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\chi^2-gl$
+        texto: El desajuste que no se explica por azar.
+      - formula: $\max(\cdot,0)$
+        texto: Si el modelo ajusta mejor de lo esperado, el error se cuenta como cero.
+      - formula: $gl$
+        texto: "Premia los modelos sencillos: más grados de libertad, menos error por cada uno."
+      - formula: $n-1$
+        texto: Descuenta el tamaño de la muestra.
+niveles:
+  - id: concepto
+    titulo: Leer los índices
+    entrada:
+      titulo: Ningún índice basta por sí solo
+      texto: Los absolutos miden error (RMSEA, SRMR), los incrementales comparan con un modelo base (CFI, TLI) y los de parsimonia castigan la complejidad.
+      formula: $\mathrm{RMSEA}\lesssim0.06,\quad\mathrm{CFI}\gtrsim0.95$
+  - id: demostracion
+    titulo: De dónde sale el RMSEA
+    entrada:
+      titulo: Del exceso al error medio
+      texto: El RMSEA estima el error del modelo en la población, por cada grado de libertad.
+      formula: $E[\chi^2]\approx gl+(n-1)F_0$
+cuaderno:
+  - id: AJU_P1
+    titulo: De la χ² al RMSEA
+    reto: AJU_D2
+    conclusion: Es el error estimado en la población, repartido entre los grados de libertad.
+  - id: AJU_P2
+    titulo: Qué compara el CFI
+    reto: AJU_D3
+    conclusion: Un CFI de 0.95 elimina el 95 % del desajuste del peor modelo.
+    pasos:
+      - formula: $d_B=\chi^2_B-gl_B$
+        porque: "Desajuste del modelo base: ninguna variable se relaciona con otra."
+      - formula: $d_M=\chi^2_M-gl_M$
+        porque: Desajuste de tu modelo.
+      - formula: $\mathrm{CFI}=\dfrac{d_B-d_M}{d_B}$
+        porque: Qué parte del desajuste eliminó tu modelo.
+      - formula: $=1-\dfrac{d_M}{d_B}$
+        porque: Se separa la fracción.

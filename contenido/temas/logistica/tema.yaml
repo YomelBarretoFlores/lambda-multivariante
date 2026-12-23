@@ -1,0 +1,121 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: logistica
+escenas:
+  - id: LOG_E1
+    titulo: Imagina una apuesta justa
+    texto: "De 20 estudiantes inventados, algunos aprueban. En vez de decir qué parte aprueba, compara: ¿cuántos aprueban por cada uno que no?"
+    tarea: "Mueve la probabilidad hasta que haya empate: uno por cada uno."
+    hallazgo: "Esa comparación se llama odds. Un empate son odds de 1: la mitad aprueba y la mitad no."
+    motor: logistica.apuesta
+    solucion:
+      - 0.5
+  - id: LOG_E2
+    titulo: El logaritmo pone orden
+    texto: Los odds van de 0 a 1 cuando pierdes, y de 1 a infinito cuando ganas. Esa escala es dispareja. El logaritmo la vuelve simétrica alrededor de 0.
+    formula: $\text{logit}(\mano{p})=\clave{\ln\dfrac{\mano{p}}{1-\mano{p}}}$
+    tarea: Con p = 0.80 el logit es 1.39. Encuentra la p cuyo logit es −1.39.
+    hallazgo: Es 0.20. Cambiar aprobar por no aprobar solo cambia el signo. Y el logit puede tomar cualquier valor real.
+    motor: logistica.logit
+    solucion:
+      - 0.2
+  - id: LOG_E3
+    titulo: Una recta que se dobla
+    texto: "Como el logit no tiene límites, ahí sí cabe una recta: $\\eta=\\beta_0+\\beta_1\\mano{x}$. Al volver a la probabilidad, la recta se dobla en una S."
+    formula: $\ln\dfrac{p}{1-p}=\eta\;\Rightarrow\;p=\clave{\dfrac{e^{\eta}}{1+e^{\eta}}}$
+    tarea: Lleva $x$ hasta donde la recta vale 0.
+    hallazgo: "Con $\\eta=0$ la probabilidad es 0.5: el centro de la S. A partir de ahí, la curva se acerca a 0 y a 1 sin tocarlos."
+    motor: logistica.curva
+    solucion:
+      - 5
+  - id: LOG_E4
+    titulo: Un paso a la derecha
+    texto: Avanza $x$ en una unidad y compara los odds nuevos con los anteriores. Las dos medidas empiezan en el centro de la curva.
+    formula: $\dfrac{e^{\beta_0+\beta_1(\mano{x}+1)}}{e^{\beta_0+\beta_1\mano{x}}}=\clave{e^{\beta_1}}$
+    tarea: Aléjate hacia la derecha, hasta donde la probabilidad casi no suba. Vigila los dos resultados.
+    hallazgo: La probabilidad sube distinto en cada tramo, pero los odds se multiplican siempre por 2.23. Ese número fijo es el odds ratio.
+    motor: logistica.paso
+    solucion:
+      - 9
+  - id: LOG_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\ln\dfrac{p}{1-p}=\beta_0+\beta_1x$
+    tarea: Toca las cuatro piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\frac{p}{1-p}$
+        texto: "Los odds: cuántos sí por cada no."
+      - formula: $\ln$
+        texto: Vuelve simétrica la escala y le quita los límites.
+      - formula: $\beta_0$
+        texto: El logit cuando $x=0$. Mueve la S hacia los lados.
+      - formula: $\beta_1$
+        texto: Cuánto sube el logit por cada unidad de $x$. Su exponencial es el odds ratio.
+niveles:
+  - id: concepto
+    titulo: De la recta a la curva
+    entrada:
+      titulo: Una probabilidad no puede pasarse de 1
+      texto: La regresión logística no modela la probabilidad con una recta. Modela el logaritmo de los odds, que sí puede tomar cualquier valor.
+      formula: $\ln\dfrac{p}{1-p}=\beta_0+\beta_1x$
+  - id: interpretacion
+    titulo: Interpretar odds ratios
+    entrada:
+      titulo: "Cuidado: odds no es probabilidad"
+      texto: El error más común es decir que un OR de 2 duplica la probabilidad. Duplica los odds. Además, un OR sin su intervalo dice poco.
+      formula: $\mathrm{OR}=e^{\beta_1}$
+  - id: demostracion
+    titulo: Del logit a la verosimilitud
+    entrada:
+      titulo: Despejar, multiplicar, derivar
+      texto: "Tres deducciones sostienen el método: despejar la probabilidad, escribir la verosimilitud y ver de dónde sale el odds ratio."
+      formula: $\ell(\beta)=\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]$
+cuaderno:
+  - id: LOG_P1
+    titulo: Del logit a la probabilidad
+    reto: LOG_D1
+    conclusion: "La curva en S no se inventa: sale de despejar p."
+  - id: LOG_P2
+    titulo: La verosimilitud
+    reto: LOG_D2
+    conclusion: La verosimilitud mide qué tan probable era observar justo estos datos.
+    pasos:
+      - formula: $P(y_i=1)=p_i,\quad P(y_i=0)=1-p_i$
+        porque: Cada caso es un sí o un no.
+      - formula: $P(y_i)=p_i^{\,y_i}(1-p_i)^{1-y_i}$
+        porque: "Los exponentes funcionan como interruptores: solo queda el factor que toca."
+      - formula: $L(\beta)=\prod_ip_i^{\,y_i}(1-p_i)^{1-y_i}$
+        porque: "Los casos son independientes: las probabilidades se multiplican."
+      - formula: $\ell(\beta)=\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]$
+        porque: El logaritmo convierte el producto en suma. El máximo está en el mismo lugar.
+  - id: LOG_P3
+    titulo: El odds ratio es una exponencial
+    reto: LOG_D3
+    conclusion: El efecto sobre los odds es el mismo en toda la curva.
+  - id: LOG_P4
+    titulo: La derivada de la función logística
+    reto: LOG_D4
+    conclusion: La pendiente es máxima en el centro y se apaga en los extremos.
+    pasos:
+      - formula: $p=(1+e^{-\eta})^{-1}$
+        porque: La función logística, escrita como potencia.
+      - formula: $p'=e^{-\eta}(1+e^{-\eta})^{-2}$
+        porque: Regla de la cadena.
+      - formula: $=\dfrac{1}{1+e^{-\eta}}\cdot\dfrac{e^{-\eta}}{1+e^{-\eta}}$
+        porque: Se separa en dos fracciones.
+      - formula: $=p(1-p)$
+        porque: La primera fracción es p. Las dos suman 1, así que la segunda es 1 − p.
+  - id: LOG_P5
+    titulo: La ecuación de verosimilitud
+    reto: LOG_D5
+    conclusion: En el máximo, los residuos no guardan relación lineal con el predictor.
+    pasos:
+      - formula: $\ell=\sum_i\big[y_i\eta_i-\ln(1+e^{\eta_i})\big],\quad\eta_i=\beta_0+\beta_1x_i$
+        porque: La log-verosimilitud, escrita con el logit.
+      - formula: $\dfrac{\partial\ell}{\partial\eta_i}=y_i-\dfrac{e^{\eta_i}}{1+e^{\eta_i}}=y_i-p_i$
+        porque: "Se deriva cada término: aparece el residuo."
+      - formula: $\dfrac{\partial\ell}{\partial\beta_1}=\sum_i(y_i-p_i)\,x_i$
+        porque: "Regla de la cadena: $\\partial\\eta_i/\\partial\\beta_1=x_i$."
+      - formula: $\sum_i(y_i-p_i)\,x_i=0$
+        porque: "En el máximo la derivada es cero. No se puede despejar β: se resuelve por iteraciones."

@@ -19,6 +19,7 @@ function correcta(r: Reto): Respuesta {
     case 'unir': return { tipo: r.tipo, pares: Object.fromEntries(r.pares.map((p) => [p.id, p.id])) };
     case 'codo': return { tipo: r.tipo, valor: r.conservar };
     case 'girar_eje': return { tipo: r.tipo, valor: AUTO_RETO.angulo };
+    case 'curva': return { tipo: r.tipo, valor: r.respuesta };
   }
 }
 
@@ -35,6 +36,7 @@ function erradas(r: Reto): Respuesta[] {
     case 'hallar_error': return r.lineas.filter((l) => l.id !== r.linea_error).map((l) => ({ tipo: r.tipo, id: l.id }));
     case 'unir': return [{ tipo: r.tipo, pares: Object.fromEntries(r.pares.map((p, i) => [p.id, r.pares[(i + 1) % r.pares.length]!.id])) }];
     case 'codo': return r.autovalores.map((_, i) => i + 1).filter((n) => n !== r.conservar).map((valor) => ({ tipo: r.tipo, valor }));
+    case 'curva': return [0, 10, r.respuesta + 3 * r.tolerancia].map((valor) => ({ tipo: r.tipo, valor }));
     case 'girar_eje': return [{ tipo: r.tipo, valor: AUTO_RETO.angulo + 90 }, { tipo: r.tipo, valor: AUTO_RETO.angulo + 20 }];
   }
 }

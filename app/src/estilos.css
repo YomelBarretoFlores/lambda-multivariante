@@ -163,11 +163,11 @@ small { color: var(--suave); font-size: 15px; }
 @media (max-width: 599px) { .acciones { width: 100%; } .acciones .b { flex: 1 1 auto; padding-inline: 10px; font-size: 17px; } .solo-ancho { display: none; } }
 
 /* Escenas */
-.escena { display: grid; gap: 20px; }
+.escena { display: grid; gap: 20px; } .escena > * { min-width: 0; }
 .dicho { display: grid; gap: 13px; align-content: start; } .dicho h1 { font-size: clamp(27px, 3.4vw, 36px); }
 .tarea { font-weight: 800; }
 @media (min-width: 900px) { .escena { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 46px; align-items: start; padding-top: 14px; } }
-.figura { display: grid; gap: 12px; }
+.figura { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .plano { display: block; width: 100%; max-height: 42vh; border-radius: 20px; background: var(--sup); border: 2px solid var(--linea); }
 .gira { touch-action: none; cursor: grab; } .gira:active { cursor: grabbing; }
 .tira { display: block; width: 100%; }
@@ -237,6 +237,17 @@ mark { background: var(--mano); color: #4a3340; border-radius: 5px; padding: 1px
 .f0 { background: #0b7f84; color: #fff; } .f1 { background: #c93e6c; color: #fff; } .f2 { background: #6a5a9c; color: #fff; }
 .leyenda-medios { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; } .leyenda-medios span { display: inline-flex; align-items: center; gap: 7px; } .leyenda-medios i { width: 15px; height: 15px; border-radius: 4px; }
 .control.opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .opciones > span { flex: 1 0 100%; } .opciones .ficha { flex: 1; width: auto; min-height: 46px; padding: 8px 6px; text-align: center; }
+
+/* Piezas de las unidades 3 y 4 */
+.gente { display: grid; grid-template-columns: repeat(10, 1fr); gap: 9px; padding: 14px 0; } .gente i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--linea); color: #fff; font: 800 clamp(13px, 3vw, 22px) var(--texto); } .gente .si { background: var(--dato); }
+.linea { fill: none; stroke-width: 3.5; } .linea.b0, .linea.b1, .linea.b2 { stroke-width: 3.5; } .cruz-mano.fina { stroke-width: 2.5; stroke-dasharray: 5 6; }
+.corte-fijo { stroke: var(--tinta); stroke-width: 2.5; stroke-dasharray: 6 5; } .perfiles.unica > span { width: 100%; } .leyenda-medios b { font-variant-numeric: tabular-nums; }
+.zonas { shape-rendering: crispEdges; } .zonas .z0 { fill: var(--dato); fill-opacity: .17; } .zonas .z1 { fill: var(--res); fill-opacity: .17; } .contorno { fill: none; stroke-width: 2.5; }
+.m4 { grid-template-columns: repeat(4, 1fr); gap: 3px; } .m4 b { border-radius: 6px; font-size: clamp(9px, 2.3vw, 14px); letter-spacing: -.03em; } .figura > .m4 { width: min(210px, 100%); margin: auto; } .figura > .m4 b { font-size: 14px; } .figura > .m4 span { font-size: 15px; }
+.relacion { fill: none; stroke: var(--dato); opacity: .85; } .relacion.mano { stroke: var(--mano); opacity: 1; } .relacion.negativa { stroke: var(--res); } .punta { fill: var(--tinta); }
+.latente { fill: var(--sup); stroke: var(--tinta); stroke-width: 2.5; } .observada { fill: var(--uf); stroke: var(--tinta); stroke-width: 2; } .etiqueta-mano { fill: var(--mano); } .oscura { fill: #4a3340; } .eje-n.fuerte { font-weight: 700; fill: var(--tinta); }
+.fichas-cuenta { display: grid; gap: 12px; } .fichas-cuenta p { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; align-items: center; } .fichas-cuenta small { grid-column: 1 / -1; } .fichas-cuenta span { display: flex; flex-wrap: wrap; gap: 4px; } .fichas-cuenta i { width: 15px; height: 15px; border-radius: 4px; } .fichas-cuenta b { font: 700 22px var(--titulo); }
+.zona-bien { fill: var(--bien); fill-opacity: .32; } .zona-mal { fill: var(--mal); fill-opacity: .2; } .f-gris { background: light-dark(#e5dace, #6b5865); color: var(--tinta); }
 
 /* Retos */
 .reto { display: grid; gap: 20px; } .reto h1 { font-size: clamp(23px, 3vw, 29px); font-weight: 600; line-height: 1.25; text-wrap: pretty; } .reto .paso { margin-bottom: -12px; }

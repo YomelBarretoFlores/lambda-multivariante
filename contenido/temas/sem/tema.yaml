@@ -1,0 +1,85 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: sem
+escenas:
+  - id: SEM_E1
+    titulo: Dos causas que se dan la mano
+    texto: Ansiedad y depresión no se ven. Se ven sus síntomas, en cuatro preguntas de una encuesta inventada. ¿Qué pasa con los síntomas si las dos causas se relacionan?
+    tarea: Sube la relación entre las dos causas ocultas a 0.70 o más.
+    hallazgo: Los síntomas de un lado empezaron a parecerse a los del otro. La relación entre lo que no se ve deja huella en lo que sí se ve.
+    motor: sem.factores
+    solucion:
+      - 0.7
+  - id: SEM_E2
+    titulo: Seguir el camino
+    texto: La correlación entre dos preguntas de factores distintos se obtiene recorriendo el camino que las une y multiplicando lo que hay en él.
+    formula: $\sigma_{13}=\clave{\mano{\lambda_1}\cdot\mano{\phi}\cdot\mano{\lambda_3}}$
+    tarea: "Ajusta los tres números hasta que el modelo prediga la correlación observada: 0.32."
+    hallazgo: "Hay muchas combinaciones que dan 0.32. Por eso una sola correlación no basta: el modelo tiene que reproducirlas todas a la vez."
+    motor: sem.camino
+    solucion:
+      - 0.8
+      - 0.5
+      - 0.8
+  - id: SEM_E3
+    titulo: Lo que predice contra lo que hay
+    texto: El modelo fabrica una matriz completa, $\Sigma(\theta)$. Estimar es buscar los parámetros que la acercan a la matriz observada $S$.
+    formula: $\dato{S}\;\approx\;\Sigma(\theta)=\Lambda\mano{\Phi}\Lambda^\top+\Psi$
+    tarea: Mueve la correlación entre factores hasta que las diferencias sean mínimas.
+    hallazgo: Los residuos casi desaparecieron. Los programas hacen lo mismo con todos los parámetros a la vez, por máxima verosimilitud.
+    motor: sem.residuos
+    solucion:
+      - 0.45
+  - id: SEM_E4
+    titulo: ¿Hay datos suficientes?
+    texto: Las covarianzas son los datos; las cargas y los errores, las incógnitas. Con más incógnitas que datos no hay solución única. Este modelo tiene un solo factor.
+    formula: $gl=\clave{\dfrac{\mano{p}(\mano{p}+1)}{2}}-\text{parámetros}$
+    tarea: Agrega preguntas hasta que sobren datos para poner a prueba el modelo.
+    hallazgo: "Con 2 preguntas faltan datos. Con 3 alcanzan justo, y el modelo ajusta siempre. Desde 4 sobran: recién ahí el modelo puede fallar, y por eso dice algo."
+    motor: sem.grados
+    solucion:
+      - 4
+  - id: SEM_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\Sigma(\theta)=\Lambda\Phi\Lambda^\top+\Psi$
+    tarea: Toca las cuatro piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\Sigma(\theta)$
+        texto: La matriz de covarianzas que el modelo predice.
+      - formula: $\Lambda$
+        texto: "Las cargas: qué pregunta depende de qué factor. En el confirmatorio, muchas se fijan en 0."
+      - formula: $\Phi$
+        texto: Cómo se relacionan los factores entre sí.
+      - formula: $\Psi$
+        texto: El error de cada pregunta.
+niveles:
+  - id: concepto
+    titulo: Dibujar una teoría
+    entrada:
+      titulo: Círculos, cuadrados y flechas
+      texto: En un diagrama de senderos, lo que no se observa va en círculos, lo observado en cuadrados, y cada flecha es una hipótesis.
+      formula: $X=\Lambda\eta+\varepsilon$
+  - id: demostracion
+    titulo: La matriz que el modelo predice
+    entrada:
+      titulo: De las flechas a las covarianzas
+      texto: Un modelo no se compara con los datos uno por uno, sino a través de sus covarianzas.
+      formula: $\Sigma(\theta)=\Lambda\Phi\Lambda^\top+\Psi$
+cuaderno:
+  - id: SEM_P1
+    titulo: La matriz implicada por el modelo
+    reto: SEM_D1
+    conclusion: Cada teoría deja su propia huella en las covarianzas.
+  - id: SEM_P2
+    titulo: La correlación sigue el camino
+    reto: SEM_D2
+    conclusion: Para predecir una covarianza se multiplican los coeficientes del camino.
+    pasos:
+      - formula: $X_1=\lambda_{11}\eta_1+\varepsilon_1,\quad X_4=\lambda_{42}\eta_2+\varepsilon_4$
+        porque: Dos preguntas, cada una de su factor.
+      - formula: $\mathrm{Cov}(X_1,X_4)=\lambda_{11}\lambda_{42}\,\mathrm{Cov}(\eta_1,\eta_2)$
+        porque: "Los errores no se correlacionan con nada: solo queda la parte de los factores."
+      - formula: $=\lambda_{11}\,\phi_{12}\,\lambda_{42}$
+        porque: Es el producto a lo largo del camino.

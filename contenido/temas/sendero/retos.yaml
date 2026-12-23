@@ -1,0 +1,150 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: SEN_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - sendero
+  tipo: numerico
+  respuesta: 0.5
+  tolerancia: 0.005
+  errores_frecuentes:
+    - valor: 0.3
+      por_que_falla: Ese es solo el efecto indirecto. Falta sumar el directo.
+    - valor: 1.3
+      por_que_falla: Sumaste todo. Los tramos del camino indirecto se multiplican.
+    - valor: 0.2
+      por_que_falla: Ese es solo el efecto directo.
+    - valor: 0.06
+      por_que_falla: Multiplicaste los tres. El directo se suma.
+  enunciado: En un modelo de mediación, $a=0.5$, $b=0.6$ y el efecto directo es $c'=0.2$. ¿Cuánto vale el efecto total?
+  camino:
+    - "Indirecto: $a\\cdot b=0.5\\cdot0.6=0.30$."
+    - "Total: $0.20+0.30=0.50$."
+  idea_clave: Dentro de un camino se multiplica; entre caminos distintos se suma.
+- id: SEN_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - sendero
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "Una mediación parcial: parte del efecto pasa por el mediador y parte llega de forma directa"
+      correcta: true
+    - id: b
+      texto: Una mediación total, porque el indirecto es significativo
+      por_que_falla: Sería total si el efecto directo no se distinguiera de cero.
+    - id: c
+      texto: Que no hay mediación, porque el directo es significativo
+      por_que_falla: El directo y el indirecto pueden existir a la vez.
+    - id: d
+      texto: Que el mediador causa la variable X
+      por_que_falla: "El modelo supone la dirección contraria: de X al mediador."
+  enunciado: El efecto indirecto y el directo son significativos, con el mismo signo. ¿Qué describe esto?
+  camino:
+    - "Indirecto distinto de cero: algo pasa por el mediador."
+    - "Directo distinto de cero: algo llega sin él."
+    - "Las dos cosas a la vez: mediación parcial."
+  idea_clave: El modelo describe caminos compatibles con los datos. La causalidad depende del diseño del estudio.
+- id: SEN_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - validez
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "No: los factores comparten más varianza entre sí que con sus propias preguntas"
+      correcta: true
+    - id: b
+      texto: Sí, porque la AVE es mayor que 0.50
+      por_que_falla: Eso indica validez convergente. La discriminante compara la AVE con la correlación al cuadrado.
+    - id: c
+      texto: Sí, porque la correlación es positiva
+      por_que_falla: El signo no interviene. Importa qué tan alta es.
+    - id: d
+      texto: No se puede saber sin la χ²
+      por_que_falla: La comparación solo necesita la AVE y la correlación entre factores.
+  enunciado: Dos factores tienen AVE de 0.55 y 0.60, y su correlación es 0.85. ¿Hay validez discriminante según el criterio de Fornell y Larcker?
+  camino:
+    - "Eleva la correlación al cuadrado: $0.85^2=0.72$."
+    - "Compárala con cada AVE: 0.72 supera a 0.55 y a 0.60."
+    - "El criterio pide lo contrario: que cada AVE sea mayor."
+  idea_clave: Si dos factores se parecen demasiado, quizá miden lo mismo con distinto nombre.
+- id: SEN_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - sendero
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $Y=c'X+bM+e_Y$
+      porque: La nota depende del estudio y de la comprensión.
+    - id: p2
+      formula: $Y=c'X+b(aX+e_M)+e_Y$
+      porque: "Se reemplaza el mediador: $M=aX+e_M$."
+    - id: p3
+      formula: $Y=(c'+ab)X+(b\,e_M+e_Y)$
+      porque: Se distribuye b y se juntan los términos con X.
+    - id: p4
+      formula: $c=c'+ab$
+      porque: El coeficiente de X es el efecto total.
+  enunciado: Ordena la prueba de que el efecto total es el directo más el indirecto.
+  idea_clave: "El producto ab no se inventa: aparece al reemplazar una ecuación en la otra."
+- id: SEN_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - validez
+    - cargas
+  tipo: numerico
+  respuesta: 0.497
+  tolerancia: 0.006
+  errores_frecuentes:
+    - valor: 0.7
+      por_que_falla: 0.70 es el promedio de las cargas. Hay que elevarlas al cuadrado primero.
+    - valor: 1.49
+      por_que_falla: 1.49 es la suma de los cuadrados. Falta dividir entre 3.
+  enunciado: Tres preguntas estandarizadas tienen cargas 0.8, 0.7 y 0.6 en su factor. ¿Cuánto vale la AVE? Responde con dos o tres decimales.
+  camino:
+    - "Eleva al cuadrado: $0.64$, $0.49$ y $0.36$."
+    - "Suma: $1.49$."
+    - "Divide entre 3: $0.497$."
+  idea_clave: Queda apenas por debajo de 0.50, el mínimo que suele pedirse para validez convergente.
+- id: SEN_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - sendero
+  tipo: hallar_error
+  lineas:
+    - id: l1
+      formula: $M=aX+e_M$, así que si $X$ sube 1, $M$ sube $a$
+      porque: "Es correcta: a es la pendiente de M respecto de X."
+    - id: l2
+      formula: $Y=c'X+bM+e_Y$, así que si $M$ sube 1, $Y$ sube $b$
+      porque: "Es correcta: b es la pendiente de Y respecto de M."
+    - id: l3
+      formula: Si $X$ sube 1, $Y$ cambia $c'$ por el camino directo
+      porque: "Es correcta: es el coeficiente de X con M constante."
+    - id: l4
+      formula: Por el camino del mediador, $Y$ cambia $a+b$
+      porque: "$M$ sube $a$, y cada unidad de $M$ aporta $b$: el cambio es $a\\cdot b$."
+    - id: l5
+      formula: El efecto total suma los dos caminos
+      porque: "Es correcta: los caminos distintos se suman."
+  linea_error: l4
+  correccion: Ese cambio en $M$ modifica $Y$ en $a\cdot b$.
+  enunciado: Un compañero explica el efecto total. Toca la primera afirmación que no se deduce.
+  camino:
+    - "$X$ sube 1: $M$ sube $a$."
+    - Por cada unidad que sube $M$, $Y$ sube $b$.
+    - Si $M$ subió $a$ unidades, $Y$ sube $a\cdot b$.
+  idea_clave: A lo largo de un camino se multiplica. Entre caminos, se suma.

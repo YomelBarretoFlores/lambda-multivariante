@@ -1,0 +1,88 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: discriminante
+escenas:
+  - id: DIS_E1
+    titulo: La sombra que mejor separa
+    texto: "Dos grupos de empresas inventadas: solventes y en quiebra. Otra vez hay una linterna y una varilla, pero ahora la meta es distinta: que las sombras de los dos grupos no se mezclen."
+    tarea: Gira la varilla hasta que las sombras de los dos grupos queden lo más separadas posible.
+    hallazgo: La mejor dirección no es la más larga, como en el ACP. Es la que aleja los centros y mantiene compacto a cada grupo.
+    motor: discriminante.sombras
+    solucion:
+      - 138
+  - id: DIS_E2
+    titulo: La línea de empate
+    texto: Un caso nuevo se asigna al grupo cuyo centro está más cerca, medido con la distancia de Mahalanobis. En la frontera, las dos distancias son iguales.
+    formula: $d_1^2=(\mano{x}-\mu_1)^\top\Sigma^{-1}(\mano{x}-\mu_1)\;\clave{=}\;d_2^2$
+    tarea: Arrastra el caso hasta un punto donde las dos distancias empaten.
+    hallazgo: "Hay muchos puntos de empate, y todos están sobre una misma línea recta: la frontera."
+    motor: discriminante.empate
+    solucion:
+      - 0
+      - 0.1
+  - id: DIS_E3
+    titulo: ¿Recta o curva?
+    texto: Al igualar las distancias, cada una trae un término cuadrático, $x^\top\Sigma_k^{-1}x$. Si las covarianzas son iguales, esos términos se cancelan.
+    formula: $\dato{x}^\top\clave{(\mano{\Sigma_1^{-1}}-\mano{\Sigma_2^{-1}})}\,\dato{x}+\text{términos lineales}=0$
+    tarea: Iguala las covarianzas y mira qué le pasa a la frontera.
+    hallazgo: "Con covarianzas iguales queda una recta: análisis lineal. Con covarianzas distintas queda una curva: análisis cuadrático. La prueba de Box ayuda a decidir."
+    motor: discriminante.forma
+    solucion:
+      - 0
+  - id: DIS_E4
+    titulo: Si un grupo es más común
+    texto: La frontera también depende de cuántos casos se esperan de cada grupo. Si casi todas las empresas son solventes, hace falta más evidencia para declarar una quiebra.
+    formula: $c=\tfrac12(\mu_1+\mu_2)^\top\Sigma^{-1}(\mu_1-\mu_2)+\clave{\ln\dfrac{\pi_2}{\mano{\pi_1}}}$
+    tarea: Sube al 80 % la proporción esperada de solventes.
+    hallazgo: "La recta no gira, solo se traslada: le cede terreno al grupo más frecuente."
+    motor: discriminante.previa
+    solucion:
+      - 0.8
+  - id: DIS_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $x^\top\Sigma^{-1}(\mu_1-\mu_2)=c$
+    tarea: Toca las cuatro piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\mu_1-\mu_2$
+        texto: La diferencia entre los centros de los dos grupos.
+      - formula: $\Sigma^{-1}$
+        texto: Ajusta la regla a la forma de las nubes, igual que en Mahalanobis.
+      - formula: $x^\top\Sigma^{-1}(\mu_1-\mu_2)$
+        texto: "La puntuación discriminante: un solo número por caso."
+      - formula: $c$
+        texto: El valor de corte. A un lado, un grupo; al otro, el otro.
+niveles:
+  - id: concepto
+    titulo: Asignar a un grupo
+    entrada:
+      titulo: Clasificar con una regla
+      texto: A diferencia de los conglomerados, aquí los grupos ya se conocen. Se busca una regla para asignar casos nuevos.
+      formula: $\text{asignar al grupo 1 si}\quad d_1^2<d_2^2$
+  - id: demostracion
+    titulo: Por qué sale una recta
+    entrada:
+      titulo: Lo cuadrático se cancela
+      texto: La frontera nace de igualar dos distancias. Con la misma covarianza, los cuadrados desaparecen.
+      formula: $x^\top\Sigma^{-1}(\mu_1-\mu_2)=c$
+cuaderno:
+  - id: DIS_P1
+    titulo: Con covarianzas iguales, la frontera es una recta
+    reto: DIS_D1
+    conclusion: Todo se reduce a comparar un número, $x^\top\Sigma^{-1}(\mu_1-\mu_2)$, con un corte.
+  - id: DIS_P2
+    titulo: La dirección de Fisher
+    reto: DIS_D2
+    conclusion: "La misma dirección aparece por dos caminos: distancias y separación máxima."
+    pasos:
+      - formula: $\max_a\;\dfrac{a^\top Ba}{a^\top Wa}$
+        porque: Se busca separar los centros (B) sin que los grupos se dispersen (W).
+      - formula: $Ba=\lambda\,Wa$
+        porque: Derivar e igualar a cero da una ecuación de autovalores, como en el ACP.
+      - formula: $(\bar x_1-\bar x_2)(\bar x_1-\bar x_2)^\top a\;\propto\;Wa$
+        porque: Con dos grupos, $B$ es proporcional a ese producto.
+      - formula: $\bar x_1-\bar x_2\;\propto\;Wa$
+        porque: $(\bar x_1-\bar x_2)^\top a$ es un número y solo cambia el largo.
+      - formula: $a\;\propto\;W^{-1}(\bar x_1-\bar x_2)$
+        porque: Se multiplica por $W^{-1}$.

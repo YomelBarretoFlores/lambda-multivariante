@@ -68,6 +68,8 @@ const reto = z.discriminatedUnion('tipo', [
     si_muchos: texto,
   }),
   z.strictObject({ ...base, tipo: z.literal('girar_eje'), fraccion_minima: z.number().min(0.9).max(1) }),
+  /* Curva p = 1/(1 + e^-(b0 + b1 x)) con x de 0 a 10. */
+  z.strictObject({ ...base, tipo: z.literal('curva'), b0: z.number(), b1: z.number(), respuesta: z.number().min(0).max(10), tolerancia: z.number().positive() }),
 ]);
 
 const repetidos = (xs: string[]) => xs.filter((x, i) => xs.indexOf(x) !== i);

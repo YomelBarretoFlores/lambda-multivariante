@@ -1,0 +1,475 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: LOG_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - probabilidad
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Puede predecir probabilidades fuera de 0 y 1, y la varianza del error no es constante
+      correcta: true
+    - id: b
+      texto: Los coeficientes no se pueden calcular, porque la matriz de diseño deja de ser invertible
+      por_que_falla: Sí se pueden calcular. El problema es lo que significan las predicciones.
+    - id: c
+      texto: Solo admite predictores cualitativos
+      por_que_falla: La regresión lineal admite predictores numéricos y cualitativos.
+    - id: d
+      texto: Exige que haya igual número de ceros y unos
+      por_que_falla: Ninguno de los dos modelos exige ese equilibrio.
+  enunciado: Tu respuesta es binaria (0 o 1). ¿Qué problema tiene ajustar una regresión lineal común?
+  camino:
+    - "Una recta no tiene tope: con x grande predice más de 1, y con x pequeño menos de 0."
+    - Además, una variable 0/1 tiene varianza $p(1-p)$, que cambia con $p$.
+    - "Fallan dos cosas: el rango de la predicción y la varianza constante."
+  idea_clave: Los coeficientes sí se calculan. El problema es que la recta no respeta los límites y que $\mathrm{Var}(Y)=p(1-p)$ cambia con $x$.
+- id: LOG_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - probabilidad
+  tipo: curva
+  b0: -4
+  b1: 0.8
+  respuesta: 5
+  tolerancia: 0.15
+  enunciado: Con $\ln\frac{p}{1-p}=-4+0.8x$, mueve el punto hasta donde la probabilidad es 0.5.
+  camino:
+    - Con $p=0.5$ los odds son $0.5/0.5=1$, y $\ln1=0$.
+    - "Iguala la recta a 0: $-4+0.8x=0$."
+    - "Despeja: $x=4/0.8=5$."
+  idea_clave: $p=0.5$ equivale a logit 0. De $-4+0.8x=0$ sale $x=5$.
+- id: LOG_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - probabilidad
+    - odds
+  tipo: unir
+  pares:
+    - id: u1
+      izquierda: Odds
+      derecha: $\dfrac{p}{1-p}$
+    - id: u2
+      izquierda: Logit
+      derecha: $\ln\dfrac{p}{1-p}$
+    - id: u3
+      izquierda: Odds ratio
+      derecha: Cociente entre dos odds
+    - id: u4
+      izquierda: $\beta_1$
+      derecha: Cambio en el logit por unidad de $x$
+  enunciado: Une cada término con su expresión.
+  camino:
+    - "Odds: lo que ocurre entre lo que no ocurre, $\\frac{p}{1-p}$."
+    - "Logit: el logaritmo natural de esos odds."
+    - "Odds ratio: odds de un grupo divididos entre los de otro."
+    - "$\\beta_1$: lo que sube el logit cuando $x$ aumenta 1."
+  idea_clave: Exponenciar $\beta_1$ lleva de la escala del logit a la del odds ratio.
+- id: LOG_C4
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - probabilidad
+  tipo: numerico
+  respuesta: 4
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 0.8
+      por_que_falla: Esa es la probabilidad. Los odds la comparan con la de que no ocurra.
+    - valor: 0.25
+      por_que_falla: "Invertiste el cociente: son los odds de que no ocurra."
+    - valor: 0.2
+      por_que_falla: Esa es la probabilidad de que no ocurra.
+  enunciado: La probabilidad de un evento es 0.80. ¿Cuánto valen sus odds?
+  camino:
+    - "Probabilidad de que no ocurra: $1-0.80=0.20$."
+    - "Odds: $0.80/0.20=4$."
+  idea_clave: "$0.80/0.20=4$: se esperan cuatro ocurrencias por cada no ocurrencia."
+- id: LOG_C5
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - odds
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Que en el modelo los odds no cambian con ese predictor
+      correcta: true
+    - id: b
+      texto: Que el evento ocurre siempre
+      por_que_falla: Un OR compara odds. No fija la probabilidad del evento.
+    - id: c
+      texto: Que la probabilidad del evento es 0.5
+      por_que_falla: Confundes odds con odds ratio. Odds de 1 sí equivale a $p=0.5$; un OR de 1, no.
+    - id: d
+      texto: Que el predictor explica toda la varianza
+      por_que_falla: "Un OR de 1 indica lo contrario: el predictor no aporta."
+  enunciado: El odds ratio de un predictor es 1. ¿Qué significa?
+  camino:
+    - El OR es un cociente entre dos odds.
+    - Si vale 1, ambos odds son iguales.
+    - "Mover el predictor no cambia los odds: $\\beta=\\ln1=0$."
+  idea_clave: "$\\mathrm{OR}=1$ equivale a $\\beta=0$: no hay asociación en el modelo."
+- id: LOG_C6
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - verosimilitud
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Por máxima verosimilitud, con un algoritmo iterativo
+      correcta: true
+    - id: b
+      texto: Por mínimos cuadrados ordinarios, con la misma fórmula cerrada de la regresión lineal
+      por_que_falla: Esa fórmula minimiza residuos de una recta. Aquí la relación con $p$ no es lineal.
+    - id: c
+      texto: Promediando los odds de cada grupo
+      por_que_falla: Eso daría una descripción por grupo, no coeficientes ajustados.
+    - id: d
+      texto: Con los autovectores de la matriz de covarianzas
+      por_que_falla: Los autovectores son del ACP.
+  enunciado: ¿Cómo se estiman los coeficientes de la regresión logística?
+  camino:
+    - Se escribe la probabilidad de haber observado exactamente tus datos.
+    - Se buscan los $\beta$ que la hacen máxima.
+    - Al derivar e igualar a 0 no se puede despejar, así que se aproxima por iteraciones.
+  idea_clave: Las ecuaciones de verosimilitud no son lineales en los coeficientes. Se resuelven con Newton-Raphson o mínimos cuadrados reponderados.
+- id: LOG_I1
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - odds
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Por cada unidad más de x, los odds del evento se multiplican por 2
+      correcta: true
+    - id: b
+      texto: Por cada unidad más de x, la probabilidad del evento se duplica
+      por_que_falla: Eso sería un riesgo relativo de 2. Desde p = 0.50, la probabilidad ni siquiera podría duplicarse sin llegar a 1.
+    - id: c
+      texto: Por cada unidad más de x, la probabilidad sube 2 puntos
+      por_que_falla: El OR multiplica, no suma puntos porcentuales.
+    - id: d
+      texto: El evento es dos veces más frecuente que su ausencia
+      por_que_falla: Esa frase describe unos odds de 2, no un odds ratio.
+  enunciado: $\hat\beta_1=0.693$, así que $\mathrm{OR}\approx2$. ¿Qué frase es correcta?
+  camino:
+    - $\mathrm{OR}=e^{0.693}\approx2$.
+    - El OR actúa sobre los odds, multiplicando.
+    - "Compruébalo: con $p=0.50$, odds 1. Por 2 son 2. Vuelve a probabilidad: $2/3\\approx0.67$."
+    - Los odds se duplicaron; la probabilidad no.
+  idea_clave: Si p pasa de 0.50, los odds pasan de 1 a 2 y la probabilidad de 0.50 a 0.67. No se duplica.
+- id: LOG_I2
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - odds
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Factor asociado a menores odds del evento, significativo al 5 %
+      correcta: true
+    - id: b
+      texto: Factor de riesgo, significativo al 5 %
+      por_que_falla: Un factor de riesgo tiene OR mayor que 1.
+    - id: c
+      texto: No significativo, porque el OR es menor que 1
+      por_que_falla: La significancia depende de si el intervalo incluye el 1, no de si el OR es menor.
+    - id: d
+      texto: La probabilidad del evento baja exactamente 60 %
+      por_que_falla: "Se reducen los odds, no la probabilidad, y en 40 %: 1 − 0.60."
+  enunciado: OR = 0.60, IC 95 % [0.42; 0.86]. ¿Cómo lo informas?
+  camino:
+    - "Compara el OR con 1: 0.60 es menor, así que los odds bajan."
+    - "Cuánto: $1-0.60=0.40$, un 40 %."
+    - "Mira si el intervalo cruza el 1: va de 0.42 a 0.86. No lo cruza, es significativo al 5 %."
+  idea_clave: Todo el intervalo queda por debajo de 1. Los odds se reducen 40 %. Se suele llamar factor protector, sin afirmar causalidad.
+- id: LOG_I3
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - odds
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: No es significativo al 5 %, porque el intervalo incluye el 1
+      correcta: true
+    - id: b
+      texto: Es significativo, porque el OR es mayor que 1
+      por_que_falla: Un OR mayor que 1 en la muestra puede deberse al azar. Decide el intervalo.
+    - id: c
+      texto: Queda probado que no existe asociación
+      por_que_falla: No rechazar no es probar. El intervalo también admite un OR de 3.
+    - id: d
+      texto: Es significativo, porque el intervalo no incluye el 0
+      por_que_falla: El 0 es el valor nulo de β. El del OR es 1.
+  enunciado: OR = 1.80, IC 95 % [0.90; 3.60]. ¿Qué concluyes?
+  camino:
+    - El valor nulo del OR es 1.
+    - "El intervalo va de 0.90 a 3.60: incluye el 1."
+    - No se rechaza al 5 %. Como el intervalo es amplio, faltan datos para concluir más.
+  idea_clave: "El valor nulo del OR es 1, no 0. No rechazar tampoco demuestra ausencia de efecto: el intervalo es amplio."
+- id: LOG_I4
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - clasificacion
+  tipo: numerico
+  respuesta: 80
+  tolerancia: 0.5
+  unidad: "%"
+  errores_frecuentes:
+    - valor: 85
+      por_que_falla: "Esa es la exactitud: mira todos los casos, no solo los positivos."
+    - valor: 66.7
+      por_que_falla: Dividiste entre los que el modelo predijo como sí. Eso es la precisión.
+    - valor: 20
+      por_que_falla: Ese es el porcentaje de positivos que se escapó.
+  tabla:
+    encabezado:
+      - Real
+      - Predice sí
+      - Predice no
+    filas:
+      - - Sí
+        - "40"
+        - "10"
+      - - No
+        - "20"
+        - "130"
+  enunciado: ¿Cuál es la sensibilidad del modelo, en porcentaje?
+  camino:
+    - "La sensibilidad mira solo a los casos reales positivos: la fila Sí."
+    - Son $40+10=50$ casos.
+    - "El modelo detectó 40: $40/50=80\\,\\%$."
+  idea_clave: "De los 50 casos reales detectó 40: $40/(40+10)=80\\,\\%$. La exactitud sería 85 %, otra medida distinta."
+- id: LOG_I5
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - clasificacion
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: No hay evidencia de mal ajuste
+      correcta: true
+    - id: b
+      texto: El modelo ajusta mal
+      por_que_falla: Un p alto no permite rechazar el buen ajuste. Mal ajuste se vería con p pequeño.
+    - id: c
+      texto: El modelo acierta el 62 % de los casos
+      por_que_falla: Un valor p nunca es un porcentaje de aciertos.
+    - id: d
+      texto: Los predictores no son significativos
+      por_que_falla: La significancia de los predictores se ve con Wald o razón de verosimilitud.
+  enunciado: Hosmer-Lemeshow da p = 0.62. ¿Qué dice?
+  camino:
+    - "Hipótesis nula: lo observado y lo esperado coinciden, es decir, el modelo ajusta."
+    - "p = 0.62 es mayor que 0.05: no se rechaza."
+    - "Conclusión prudente: no hay evidencia de mal ajuste."
+  idea_clave: La hipótesis nula es que el modelo ajusta bien. No rechazarla no lo garantiza, sobre todo con muestras pequeñas.
+- id: LOG_I6
+  version: 1
+  estado: borrador
+  nivel: interpretacion
+  conceptos:
+    - probabilidad
+    - clasificacion
+  tipo: numerico
+  respuesta: 0.5
+  tolerancia: 0.005
+  errores_frecuentes:
+    - valor: 0
+      por_que_falla: 0 es el logit. Falta volver a la escala de probabilidad.
+    - valor: 1
+      por_que_falla: 1 son los odds. Falta dividir entre 1 + odds.
+  enunciado: $\hat\beta_0=-2$, $\hat\beta_1=0.5$. ¿Qué probabilidad estima el modelo para $x=4$?
+  camino:
+    - "Calcula el logit: $-2+0.5\\cdot4=0$."
+    - "Exponencia: $e^0=1$. Los odds son 1."
+    - "Vuelve a probabilidad: $1/(1+1)=0.5$."
+  idea_clave: El logit es $-2+0.5\cdot4=0$, y $e^0/(1+e^0)=1/2$.
+- id: LOG_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - probabilidad
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\ln\dfrac{p}{1-p}=\eta$
+      porque: El modelo, tal como se define.
+    - id: p2
+      formula: $\dfrac{p}{1-p}=e^{\eta}$
+      porque: Se aplica la exponencial, que deshace el logaritmo.
+    - id: p3
+      formula: $p=e^{\eta}(1-p)$
+      porque: Se multiplica ambos lados por 1 − p.
+    - id: p4
+      formula: $p\,(1+e^{\eta})=e^{\eta}$
+      porque: Se distribuye y se juntan los términos con p.
+    - id: p5
+      formula: $p=\dfrac{e^{\eta}}{1+e^{\eta}}$
+      porque: Se divide entre 1 + e^η, que nunca es 0.
+  enunciado: Ordena el despeje de $p$ a partir del logit, con $\eta=\beta_0+\beta_1x$.
+  idea_clave: Dividiendo entre $e^{\eta}$ se obtiene la forma equivalente $1/(1+e^{-\eta})$.
+- id: LOG_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - verosimilitud
+  tipo: completar
+  lineas:
+    - $L(\beta)=\prod_i p_i^{\,a}\,(1-p_i)^{\,b}$
+    - $a=$ ▢
+    - $b=$ ▢
+  fichas:
+    - id: f1
+      texto: $y_i$
+    - id: f2
+      texto: $1-y_i$
+    - id: f3
+      texto: $n$
+      por_que_falla: El exponente depende de cada caso, no del tamaño de la muestra.
+    - id: f4
+      texto: $1-p_i$
+      por_que_falla: Esa es una probabilidad. El exponente debe valer 0 o 1.
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa la verosimilitud de n observaciones Bernoulli independientes.
+  camino:
+    - "Para un caso con $y=1$ quieres que quede $p$: exponente 1 en $p$, 0 en $1-p$."
+    - "Para $y=0$ quieres $1-p$: los exponentes se intercambian."
+    - Los que hacen eso son $a=y_i$ y $b=1-y_i$.
+  idea_clave: Si $y_i=1$ queda $p_i$; si $y_i=0$ queda $1-p_i$. Los exponentes funcionan como interruptores.
+- id: LOG_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - odds
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\mathrm{OR}=\dfrac{\mathrm{odds}(x+1)}{\mathrm{odds}(x)}$
+      porque: "Definición: odds después entre odds antes."
+    - id: p2
+      formula: $=\dfrac{e^{\beta_0+\beta_1(x+1)}}{e^{\beta_0+\beta_1x}}$
+      porque: "Se reemplaza el modelo: odds(x) es la exponencial de la recta."
+    - id: p3
+      formula: $=e^{\beta_0+\beta_1(x+1)-\beta_0-\beta_1x}$
+      porque: Al dividir potencias de igual base se restan los exponentes.
+    - id: p4
+      formula: $=e^{\beta_1(x+1)-\beta_1x}$
+      porque: β₀ se cancela.
+    - id: p5
+      formula: $=e^{\beta_1}$
+      porque: β₁(x + 1) − β₁x = β₁. La x desaparece.
+  enunciado: Ordena la prueba de que $\mathrm{OR}=e^{\beta_1}$ al aumentar $x$ en una unidad.
+  idea_clave: "El resultado no depende de $x$: el efecto sobre los odds es constante, aunque el efecto sobre $p$ no lo sea."
+- id: LOG_D4
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - verosimilitud
+    - probabilidad
+  tipo: hallar_error
+  lineas:
+    - id: l1
+      formula: $p=(1+e^{-\eta})^{-1}$
+      porque: Es la definición de la función logística.
+    - id: l2
+      formula: $p'=e^{-\eta}(1+e^{-\eta})^{-2}$
+      porque: "Regla de la cadena: baja el exponente y los dos signos menos se cancelan."
+    - id: l3
+      formula: $p'=\dfrac{1}{1+e^{-\eta}}\cdot\dfrac{e^{-\eta}}{1+e^{-\eta}}$
+      porque: Se separa en dos fracciones.
+    - id: l4
+      formula: $\dfrac{e^{-\eta}}{1+e^{-\eta}}=1+p$
+      porque: Las dos fracciones suman 1, así que la segunda es $1-p$.
+    - id: l5
+      formula: $p'=p(1-p)$
+      porque: Es el resultado correcto, con la línea 4 bien escrita.
+  linea_error: l4
+  correccion: $\dfrac{e^{-\eta}}{1+e^{-\eta}}=1-p$
+  enunciado: Toca la primera línea que no se deduce de lo anterior, en la derivada de la función logística.
+  camino:
+    - "Las líneas 1 a 3 están bien: regla de la cadena y separar en dos fracciones."
+    - "En la línea 4, suma las dos fracciones: $\\frac{1}{1+e^{-\\eta}}+\\frac{e^{-\\eta}}{1+e^{-\\eta}}=1$."
+    - La primera es $p$, así que la segunda es $1-p$, no $1+p$.
+    - Entonces $p'=p(1-p)$.
+  idea_clave: Lo correcto es $\frac{e^{-\eta}}{1+e^{-\eta}}=1-p$, y con eso sí se llega a la última línea.
+- id: LOG_D5
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - verosimilitud
+  tipo: completar
+  lineas:
+    - $\dfrac{\partial\ell}{\partial\beta_1}=\sum_i\big($ ▢ $-$ ▢ $\big)\,x_i$
+  fichas:
+    - id: f1
+      texto: $y_i$
+    - id: f2
+      texto: $p_i$
+    - id: f3
+      texto: $x_i$
+      por_que_falla: "$x_i$ ya está fuera del paréntesis: es el factor que multiplica al residuo."
+    - id: f4
+      texto: $\beta_1$
+      por_que_falla: $\beta_1$ es la variable respecto a la que se deriva. Lo que queda es observado menos predicho.
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa la derivada de la log-verosimilitud.
+  camino:
+    - Escribe $\ell=\sum_i\big[y_i\eta_i-\ln(1+e^{\eta_i})\big]$, con $\eta_i=\beta_0+\beta_1x_i$.
+    - "Deriva respecto de $\\eta_i$: $y_i-\\frac{e^{\\eta_i}}{1+e^{\\eta_i}}=y_i-p_i$."
+    - Por la regla de la cadena, multiplica por $\partial\eta_i/\partial\beta_1=x_i$.
+  idea_clave: Es la suma de residuos (observado menos predicho) ponderada por el predictor. En el máximo vale cero.
+- id: LOG_D6
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - verosimilitud
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "El coeficiente crece sin límite: no existe un estimador finito de máxima verosimilitud"
+      correcta: true
+    - id: b
+      texto: El coeficiente vale exactamente 1
+      por_que_falla: No hay nada que lo detenga en 1. El programa reporta valores muy grandes.
+    - id: c
+      texto: "El modelo es ideal: los coeficientes son exactos y sus errores estándar resultan muy pequeños"
+      por_que_falla: Los errores estándar salen enormes, señal de que la estimación no es confiable.
+    - id: d
+      texto: El algoritmo converge más rápido a un valor único
+      por_que_falla: "Ocurre lo contrario: el algoritmo no converge o avisa de separación."
+  enunciado: Un predictor separa perfectamente los casos con evento de los que no lo tienen. ¿Qué ocurre con la estimación?
+  camino:
+    - Con separación perfecta, una curva más empinada siempre ajusta mejor.
+    - "El ajuste ideal sería un escalón vertical: pendiente infinita."
+    - La verosimilitud se acerca a 1 sin alcanzarlo, y el coeficiente crece sin parar.
+  idea_clave: La verosimilitud sigue subiendo al aumentar el coeficiente. Se reconoce por errores estándar enormes; una salida es la corrección de Firth.

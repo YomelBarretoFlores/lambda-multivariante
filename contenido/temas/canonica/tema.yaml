@@ -1,0 +1,86 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: canonica
+escenas:
+  - id: CAN_E1
+    titulo: Dos mezcladoras
+    texto: A un lado, dos hábitos de estudio. Al otro, dos notas. Son datos simulados. Cada perilla mezcla las dos variables de su lado en un solo número.
+    tarea: Mueve las dos perillas hasta que las mezclas se parezcan lo más posible.
+    hallazgo: Encontraste la mejor pareja de mezclas. Ninguna variable sola logra una relación tan fuerte.
+    motor: canonica.mezclas
+    solucion:
+      - 46
+      - 64
+  - id: CAN_E2
+    titulo: El largo no importa
+    texto: Si multiplicas los pesos de una mezcla, la covarianza crece. Pero la correlación divide entre la dispersión de cada mezcla.
+    formula: $\rho=\dfrac{\mano{a}^\top\Sigma_{xy}\,b}{\sqrt{\mano{a}^\top\Sigma_{xx}\mano{a}}\,\sqrt{b^\top\Sigma_{yy}b}}$
+    tarea: Alarga los pesos de la primera mezcla hasta el triple.
+    hallazgo: La covarianza se triplicó y la correlación no se movió. Por eso se puede fijar en 1 la varianza de cada mezcla y maximizar solo la covarianza.
+    motor: canonica.escala
+    solucion:
+      - 3
+  - id: CAN_E3
+    titulo: Otra vez los autovectores
+    texto: Para cada $\mano{a}$ existe una mejor $b$. Al reemplazarla queda una matriz $M$ que solo depende de $a$. En el máximo, $Ma$ no se desvía.
+    formula: $M\mano{a}=\Sigma_{xx}^{-1}\Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}\,\mano{a}=\clave{\rho^2\mano{a}}$
+    tarea: Lleva la curva a su cima y mira el desvío entre a y Ma.
+    hallazgo: Es la misma idea del ACP, con otra matriz. El autovalor es la correlación canónica al cuadrado.
+    motor: canonica.autovector
+    solucion:
+      - 46
+  - id: CAN_E4
+    titulo: La segunda pareja
+    texto: Después de la mejor pareja queda otra, no correlacionada con la primera. Recoge lo que la primera dejó fuera.
+    formula: $\rho_1\ge\clave{\rho_2}\ge\dots$
+    tarea: Compara y quédate con la segunda pareja.
+    hallazgo: La segunda relación es mucho más débil. Hay tantas parejas como variables tenga el conjunto más pequeño, pero solo se interpretan las que son significativas.
+    motor: canonica.parejas
+    solucion:
+      - 2
+  - id: CAN_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $\Sigma_{xx}^{-1}\Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}\,a=\rho^2a$
+    tarea: Toca las cuatro piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $\Sigma_{xy}$
+        texto: Cómo se relacionan las variables de un conjunto con las del otro.
+      - formula: $\Sigma_{xx}^{-1},\Sigma_{yy}^{-1}$
+        texto: Descuentan lo que cada conjunto se parece a sí mismo.
+      - formula: $a$
+        texto: Los pesos de la mezcla del primer conjunto.
+      - formula: $\rho^2$
+        texto: "La correlación canónica al cuadrado: el autovalor."
+niveles:
+  - id: concepto
+    titulo: Dos conjuntos de variables
+    entrada:
+      titulo: Una correlación entre equipos
+      texto: La correlación simple compara dos variables. La canónica compara dos conjuntos completos, buscando la mejor mezcla de cada uno.
+      formula: $\max_{a,b}\;\mathrm{Corr}(a^\top X,\;b^\top Y)$
+  - id: demostracion
+    titulo: Un problema de autovalores
+    entrada:
+      titulo: Dos restricciones, dos multiplicadores
+      texto: Se maximiza la covarianza entre mezclas, con la varianza de cada una fijada en 1.
+      formula: $\max\;a^\top\Sigma_{xy}b,\quad a^\top\Sigma_{xx}a=b^\top\Sigma_{yy}b=1$
+cuaderno:
+  - id: CAN_P1
+    titulo: De la correlación máxima a los autovalores
+    reto: CAN_D1
+    conclusion: La mayor correlación canónica es la raíz del mayor autovalor.
+  - id: CAN_P2
+    titulo: La correlación entre dos mezclas
+    reto: CAN_D2
+    conclusion: Las tres matrices de covarianzas bastan para calcularla.
+    pasos:
+      - formula: $\mathrm{Corr}(U,V)=\dfrac{\mathrm{Cov}(U,V)}{\sqrt{\mathrm{Var}(U)\,\mathrm{Var}(V)}}$
+        porque: Definición, con $U=a^\top X$ y $V=b^\top Y$.
+      - formula: $\mathrm{Cov}(a^\top X,\,b^\top Y)=a^\top\Sigma_{xy}\,b$
+        porque: Los pesos son constantes y salen por los lados.
+      - formula: $\mathrm{Var}(a^\top X)=a^\top\Sigma_{xx}\,a,\quad\mathrm{Var}(b^\top Y)=b^\top\Sigma_{yy}\,b$
+        porque: La misma cuenta que en el ACP.
+      - formula: $\rho=\dfrac{a^\top\Sigma_{xy}\,b}{\sqrt{a^\top\Sigma_{xx}a\;\cdot\;b^\top\Sigma_{yy}b}}$
+        porque: Se reúnen las tres piezas.

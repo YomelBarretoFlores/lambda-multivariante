@@ -1,0 +1,154 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: MUL_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - categorias
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Logística ordinal, porque las categorías tienen un orden natural
+      correcta: true
+    - id: b
+      texto: Logística binaria, uniendo las categorías al azar
+      por_que_falla: Perderías información, y el resultado dependería de cómo las unas.
+    - id: c
+      texto: Logística multinomial, porque hay más de dos categorías
+      por_que_falla: Serviría, pero ignora el orden y gasta más coeficientes. Es la alternativa si falla el supuesto de momios proporcionales.
+    - id: d
+      texto: Regresión lineal, con valores 1, 2 y 3
+      por_que_falla: Supone que la distancia entre baja y media es igual a la de media y alta.
+  enunciado: "La respuesta es el nivel de satisfacción: baja, media o alta. ¿Qué modelo conviene probar primero?"
+  camino:
+    - "Cuenta las categorías: tres, así que la binaria no basta."
+    - "¿Tienen orden? Sí: baja, media, alta."
+    - El modelo ordinal usa ese orden con un solo coeficiente por predictor.
+  idea_clave: "El tipo de respuesta decide el modelo: dos categorías, varias sin orden o varias con orden."
+- id: MUL_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - categorias
+  tipo: numerico
+  respuesta: 3
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 4
+      por_que_falla: "Hay una ecuación menos: la categoría de referencia no necesita la suya."
+    - valor: 6
+      por_que_falla: 6 son todos los pares posibles. Basta comparar cada una con la referencia.
+    - valor: 1
+      por_que_falla: Con una sola ecuación compararías solo dos categorías.
+  enunciado: Una respuesta sin orden tiene 4 categorías. ¿Cuántas ecuaciones estima el modelo multinomial?
+  camino:
+    - Elige una categoría como referencia.
+    - Compara cada una de las otras tres con ella.
+    - Son 3 ecuaciones.
+  idea_clave: Con $J$ categorías hay $J-1$ ecuaciones. La de referencia sale por diferencia.
+- id: MUL_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - momios
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Que el efecto del predictor no parece igual en todos los cortes; hay que revisar el modelo
+      correcta: true
+    - id: b
+      texto: Que el modelo ajusta bien
+      por_que_falla: Aquí un valor p pequeño va en contra del supuesto, no a favor.
+    - id: c
+      texto: Que las categorías no tienen orden
+      por_que_falla: El orden viene del significado de las categorías, no de esta prueba.
+    - id: d
+      texto: Que los predictores no son significativos
+      por_que_falla: Eso se ve con las pruebas de los coeficientes.
+  enunciado: En un modelo ordinal, la prueba de líneas paralelas da p = 0.01. ¿Qué indica?
+  camino:
+    - "Hipótesis nula: el mismo β en todos los cortes."
+    - "0.01 es menor que 0.05: se rechaza."
+    - "Con muestras grandes la prueba rechaza por diferencias pequeñas: conviene mirar también cuánto cambian los coeficientes."
+  idea_clave: La hipótesis nula es que los momios son proporcionales. Si se rechaza, se puede usar un modelo ordinal parcial o el multinomial.
+- id: MUL_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - categorias
+    - probabilidad
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $\ln\dfrac{P_j}{P_0}=\eta_j$
+      porque: "El modelo: cada categoría contra la de referencia."
+    - id: p2
+      formula: $P_j=P_0\,e^{\eta_j}$
+      porque: Se aplica la exponencial y se despeja.
+    - id: p3
+      formula: $P_0+\sum_kP_0\,e^{\eta_k}=1$
+      porque: Todas las probabilidades suman 1.
+    - id: p4
+      formula: $P_0=\dfrac{1}{1+\sum_ke^{\eta_k}}$
+      porque: Se saca $P_0$ como factor común y se despeja.
+    - id: p5
+      formula: $P_j=\dfrac{e^{\eta_j}}{1+\sum_ke^{\eta_k}}$
+      porque: Se reemplaza $P_0$ en la segunda línea.
+  enunciado: Ordena el despeje de las probabilidades en el modelo multinomial. $P_0$ es la categoría de referencia.
+  idea_clave: La condición de sumar 1 es la que convierte comparaciones por pares en probabilidades completas.
+- id: MUL_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - momios
+  tipo: completar
+  lineas:
+    - $\dfrac{\text{odds}_j(x+1)}{\text{odds}_j(x)}=\dfrac{e^{\alpha_j-\beta(x+1)}}{e^{\alpha_j-\beta x}}=\exp($ ▢ $)$
+    - Al restar los exponentes se cancelan $\beta x$ y ▢
+  fichas:
+    - id: f1
+      texto: $-\beta$
+    - id: f2
+      texto: $\alpha_j$
+    - id: f3
+      texto: $\beta$
+      por_que_falla: "Revisa el signo: el exponente cambia de $-\\beta x$ a $-\\beta x-\\beta$."
+    - id: f4
+      texto: $x+1$
+      por_que_falla: "$x$ también desaparece: el cociente no depende de dónde empieces."
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa la prueba de que el cociente de odds no depende del corte.
+  camino:
+    - "Resta los exponentes: $\\alpha_j-\\beta(x+1)-(\\alpha_j-\\beta x)$."
+    - $\alpha_j$ y $\beta x$ se cancelan.
+    - Queda $-\beta$.
+  idea_clave: "Como $\\alpha_j$ se cancela, el cociente es el mismo para cualquier corte: momios proporcionales."
+- id: MUL_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - categorias
+    - probabilidad
+  tipo: numerico
+  respuesta: 0.25
+  tolerancia: 0.005
+  errores_frecuentes:
+    - valor: 0.5
+      por_que_falla: Esa es la probabilidad de A, que es el doble de la de referencia.
+    - valor: 0.33
+      por_que_falla: "Las tres no son iguales: A es el doble de probable que las otras."
+    - valor: 4
+      por_que_falla: 4 es la suma de las proporciones. La probabilidad es 1 entre 4.
+  enunciado: Hay tres categorías. Se sabe que $P_A/P_0=2$ y $P_B/P_0=1$. ¿Cuánto vale $P_0$?
+  camino:
+    - "Escribe todo con $P_0$: $P_A=2P_0$ y $P_B=P_0$."
+    - "Suman 1: $P_0+2P_0+P_0=4P_0=1$."
+    - $P_0=1/4=0.25$.
+  idea_clave: Las razones dan las proporciones; sumar 1 fija la escala.

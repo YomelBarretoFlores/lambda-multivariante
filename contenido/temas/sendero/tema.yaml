@@ -1,0 +1,88 @@
+# Marcas de color en fórmulas: \mano (lo que se mueve), \dato (los datos), \clave (la idea central).
+id: sendero
+escenas:
+  - id: SEN_E1
+    titulo: Dos canales de agua
+    texto: "El estudio alimenta la nota por dos canales: uno directo y otro que pasa por la comprensión. Los valores son inventados."
+    tarea: Abre la compuerta del estudio hacia la comprensión hasta que a la nota le llegue 0.60 o más.
+    hallazgo: El canal directo no cambió. Todo lo que ganó la nota llegó por el camino largo.
+    motor: sendero.canales
+    solucion:
+      - 0.8
+  - id: SEN_E2
+    titulo: El efecto que da un rodeo
+    texto: Si el estudio sube 1, la comprensión sube $\mano{a}$. Y por cada unidad de comprensión, la nota sube $\mano{b}$.
+    formula: $\text{efecto indirecto}=\clave{\mano{a}\cdot\mano{b}}$
+    tarea: Consigue un efecto indirecto de 0.30.
+    hallazgo: Los efectos se multiplican a lo largo del camino. Si uno de los tramos vale 0, por ahí no llega nada.
+    motor: sendero.indirecto
+    solucion:
+      - 0.6
+      - 0.5
+  - id: SEN_E3
+    titulo: Cuando todo parece nada
+    texto: El efecto total suma el camino directo y el indirecto. Pero un camino puede empujar hacia arriba y el otro hacia abajo.
+    formula: $\clave{c}=\mano{c'}+\mano{a}\mano{b}$
+    tarea: Consigue un efecto total de 0 sin que el directo sea 0.
+    hallazgo: El total es cero, y sin embargo hay dos efectos reales que se cancelan. Mirar solo el total habría escondido toda la historia.
+    motor: sendero.total
+    solucion:
+      - 0.5
+      - 0.6
+      - -0.3
+  - id: SEN_E4
+    titulo: ¿Miden lo mismo?
+    texto: Antes de interpretar caminos hay que confiar en las medidas. La varianza extraída media (AVE) resume cuánto de cada pregunta viene de su factor.
+    formula: $\mathrm{AVE}=\dfrac{\mano{\lambda_1}^2+\mano{\lambda_2}^2+\mano{\lambda_3}^2}{3}$
+    tarea: Sube las cargas hasta que la AVE llegue a 0.50.
+    hallazgo: "Al menos la mitad de la varianza viene del factor: hay validez convergente. Y si la AVE supera el cuadrado de la correlación con otro factor, también hay validez discriminante."
+    motor: sendero.ave
+    solucion:
+      - 0.8
+      - 0.7
+      - 0.7
+  - id: SEN_E5
+    titulo: Ahora lee la fórmula
+    texto: Ya usaste cada parte. Tócalas para fijar qué es cada una.
+    formula: $c=c'+ab$
+    tarea: Toca las tres piezas.
+    hallazgo: Así se arma la fórmula. Ahora ponla a prueba con los retos.
+    motor: piezas
+    piezas:
+      - formula: $c$
+        texto: "El efecto total: todo lo que cambia Y cuando X aumenta 1."
+      - formula: $c'$
+        texto: "El efecto directo: lo que llega sin pasar por el mediador."
+      - formula: $ab$
+        texto: "El efecto indirecto: lo que llega a través del mediador."
+niveles:
+  - id: concepto
+    titulo: Caminos y validez
+    entrada:
+      titulo: No basta con saber que influye
+      texto: El análisis de sendero separa por dónde llega cada efecto. Antes, conviene comprobar que los conceptos están bien medidos.
+      formula: $\text{total}=\text{directo}+\text{indirecto}$
+  - id: demostracion
+    titulo: Por qué se suman
+    entrada:
+      titulo: Reemplazar una ecuación en otra
+      texto: "El efecto indirecto no es una definición arbitraria: aparece solo al sustituir el mediador."
+      formula: $M=aX+e_M,\quad Y=c'X+bM+e_Y$
+cuaderno:
+  - id: SEN_P1
+    titulo: El efecto total es el directo más el indirecto
+    reto: SEN_D1
+    conclusion: La descomposición es exacta en modelos lineales.
+  - id: SEN_P2
+    titulo: La AVE es una comunalidad promedio
+    reto: SEN_D2
+    conclusion: Une el análisis de sendero con el análisis factorial.
+    pasos:
+      - formula: $X_i=\lambda_i\eta+\varepsilon_i,\quad\mathrm{Var}(X_i)=1$
+        porque: Cada pregunta estandarizada depende de su factor.
+      - formula: $1=\lambda_i^2+\psi_i$
+        porque: Su varianza se parte en comunalidad y error, como en el factorial.
+      - formula: $\mathrm{AVE}=\dfrac1p\sum_i\lambda_i^2$
+        porque: Se promedia la parte que viene del factor.
+      - formula: $\mathrm{AVE}\ge0.5\iff\text{promedio de }\psi_i\le0.5$
+        porque: Al menos la mitad de la varianza es del factor, y no error.

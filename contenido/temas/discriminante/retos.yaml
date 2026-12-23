@@ -1,0 +1,173 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: DIS_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - frontera
+    - normalidad
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Que los grupos sigan distribuciones normales multivariadas con la misma matriz de covarianzas
+      correcta: true
+    - id: b
+      texto: Que los grupos tengan el mismo número de casos
+      por_que_falla: No hace falta. Los tamaños distintos se incorporan con las proporciones previas.
+    - id: c
+      texto: Que las variables no tengan correlación entre sí
+      por_que_falla: "Las correlaciones están permitidas: por eso aparece $\\Sigma^{-1}$."
+    - id: d
+      texto: Que no se conozcan los grupos de antemano
+      por_que_falla: Eso es análisis de conglomerados. Aquí los grupos son el punto de partida.
+  enunciado: ¿Qué supone el análisis discriminante lineal, y no la regresión logística?
+  camino:
+    - La logística modela directamente la probabilidad del grupo.
+    - El discriminante modela cómo se distribuyen las variables dentro de cada grupo.
+    - Para eso necesita normalidad y, en su versión lineal, covarianzas iguales.
+  idea_clave: Si los supuestos se cumplen, el discriminante aprovecha mejor los datos. Si no, la logística suele ser más segura.
+- id: DIS_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - clasificacion
+  tipo: numerico
+  respuesta: 85
+  tolerancia: 0.1
+  unidad: "%"
+  errores_frecuentes:
+    - valor: 90
+      por_que_falla: "90 % es el acierto solo en las solventes: 45 de 50."
+    - valor: 80
+      por_que_falla: "80 % es el acierto solo en las que quebraron: 40 de 50."
+    - valor: 15
+      por_que_falla: 15 % es el error. Se pide el acierto.
+  tabla:
+    encabezado:
+      - Real
+      - Predice solvente
+      - Predice quiebra
+    filas:
+      - - Solvente
+        - "45"
+        - "5"
+      - - Quiebra
+        - "10"
+        - "40"
+  enunciado: ¿Qué porcentaje de casos clasifica bien este modelo?
+  camino:
+    - "Los aciertos están en la diagonal: 45 + 40 = 85."
+    - El total es 100 casos.
+    - "85 de 100: 85 %."
+  idea_clave: El acierto total está en la diagonal. Conviene mirarlo también por grupo y con datos que el modelo no haya visto.
+- id: DIS_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - frontera
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: "Que las covarianzas difieren: conviene considerar el análisis cuadrático"
+      correcta: true
+    - id: b
+      texto: Que las medias de los grupos son distintas
+      por_que_falla: La prueba de Box compara covarianzas, no medias. Para medias se usa la lambda de Wilks.
+    - id: c
+      texto: Que el modelo lineal es el adecuado
+      por_que_falla: "Al contrario: se pone en duda el supuesto que lo sostiene."
+    - id: d
+      texto: Que los datos son normales
+      por_que_falla: La prueba supone normalidad y es muy sensible a su incumplimiento.
+  enunciado: La prueba M de Box da p < 0.001. ¿Qué indica?
+  camino:
+    - "Hipótesis nula: todas las matrices de covarianzas son iguales."
+    - "p < 0.001: se rechaza."
+    - Sin igualdad, los términos cuadráticos no se cancelan y la frontera es curva.
+  idea_clave: Con muestras grandes o sin normalidad, la prueba de Box rechaza con facilidad. Se complementa comparando las covarianzas.
+- id: DIS_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - frontera
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $(x-\mu_1)^\top\Sigma^{-1}(x-\mu_1)=(x-\mu_2)^\top\Sigma^{-1}(x-\mu_2)$
+      porque: En la frontera, las dos distancias son iguales.
+    - id: p2
+      formula: $x^\top\Sigma^{-1}x-2\mu_1^\top\Sigma^{-1}x+\mu_1^\top\Sigma^{-1}\mu_1=x^\top\Sigma^{-1}x-2\mu_2^\top\Sigma^{-1}x+\mu_2^\top\Sigma^{-1}\mu_2$
+      porque: Se desarrollan los dos cuadrados.
+    - id: p3
+      formula: $-2\mu_1^\top\Sigma^{-1}x+\mu_1^\top\Sigma^{-1}\mu_1=-2\mu_2^\top\Sigma^{-1}x+\mu_2^\top\Sigma^{-1}\mu_2$
+      porque: $x^\top\Sigma^{-1}x$ está en ambos lados y se cancela.
+    - id: p4
+      formula: $2(\mu_1-\mu_2)^\top\Sigma^{-1}x=\mu_1^\top\Sigma^{-1}\mu_1-\mu_2^\top\Sigma^{-1}\mu_2$
+      porque: Se juntan a un lado los términos con $x$.
+    - id: p5
+      formula: $x^\top\Sigma^{-1}(\mu_1-\mu_2)=c$
+      porque: Se divide entre 2. Lo que no depende de x es el corte c. Es la ecuación de una recta.
+  enunciado: Ordena la prueba de que la frontera es una recta cuando las covarianzas son iguales.
+  idea_clave: "El paso decisivo es el tercero: el término cuadrático solo se cancela si la covarianza es la misma."
+- id: DIS_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - frontera
+    - autovalores
+  tipo: completar
+  lineas:
+    - $\max_a\dfrac{a^\top Ba}{a^\top Wa}\;\Rightarrow\;Ba=\lambda\,$ ▢
+    - $a\;\propto\;$ ▢ $(\bar x_1-\bar x_2)$
+  fichas:
+    - id: f1
+      texto: $Wa$
+    - id: f2
+      texto: $W^{-1}$
+    - id: f3
+      texto: $a$
+      por_que_falla: Eso ocurriría con la restricción $a^\top a=1$. Aquí el denominador es $a^\top Wa$.
+    - id: f4
+      texto: $W$
+      por_que_falla: "Hay que despejar $a$: se multiplica por la inversa."
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa el criterio de Fisher para dos grupos. B mide la separación entre grupos y W la dispersión dentro de ellos.
+  camino:
+    - "Al derivar el cociente e igualar a cero: $Ba=\\lambda Wa$."
+    - Con dos grupos, $Ba$ siempre apunta en la dirección de $\bar x_1-\bar x_2$.
+    - Entonces $Wa\propto\bar x_1-\bar x_2$, y se despeja con $W^{-1}$.
+  idea_clave: "Coincide con la dirección del discriminante lineal: $\\Sigma^{-1}(\\mu_1-\\mu_2)$."
+- id: DIS_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - frontera
+  tipo: hallar_error
+  lineas:
+    - id: l1
+      formula: $d_1^2$ contiene el término $x^\top\Sigma_1^{-1}x$
+      porque: "Es correcta: sale de desarrollar la distancia al primer centro."
+    - id: l2
+      formula: $d_2^2$ contiene el término $x^\top\Sigma_2^{-1}x$
+      porque: "Es correcta: sale de desarrollar la distancia al segundo centro."
+    - id: l3
+      formula: Al igualar $d_1^2=d_2^2$, esos dos términos se cancelan
+      porque: Solo se cancelan si $\Sigma_1=\Sigma_2$.
+    - id: l4
+      formula: Por lo tanto, la frontera es una recta
+      porque: Sería correcta si los términos cuadráticos se hubieran cancelado.
+  linea_error: l3
+  correccion: Al restar queda $x^\top(\Sigma_1^{-1}-\Sigma_2^{-1})x$, que no es cero.
+  enunciado: Alguien analiza dos grupos con covarianzas distintas, $\Sigma_1\neq\Sigma_2$. Toca la primera afirmación que no se deduce.
+  camino:
+    - Cada distancia usa la covarianza de su propio grupo.
+    - Al restar queda $x^\top(\Sigma_1^{-1}-\Sigma_2^{-1})x$.
+    - "Como las matrices son distintas, ese término sobrevive: la frontera es curva."
+  idea_clave: "Con covarianzas distintas la frontera es cuadrática: una elipse, una parábola o una hipérbola."

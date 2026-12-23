@@ -1,0 +1,155 @@
+# Los retos entran como borrador. Solo un docente los marca como revisado, con nombre y fecha.
+- id: CAN_C1
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - canonica
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Cuando quieres relacionar un conjunto de variables con otro conjunto, ambos numéricos
+      correcta: true
+    - id: b
+      texto: Cuando hay una sola variable respuesta
+      por_que_falla: Con una sola respuesta basta la regresión múltiple.
+    - id: c
+      texto: Cuando quieres reducir un solo conjunto de variables
+      por_que_falla: Eso lo hacen el ACP o el análisis factorial.
+    - id: d
+      texto: Cuando quieres clasificar casos en grupos
+      por_que_falla: Eso lo hacen el discriminante o la logística.
+  enunciado: ¿Cuándo corresponde usar correlación canónica?
+  camino:
+    - "Cuenta los conjuntos: dos."
+    - "Cuenta las variables de cada lado: varias."
+    - "Ejemplo: hábitos de estudio por un lado y notas en varios cursos por el otro."
+  idea_clave: "Generaliza la correlación: en lugar de una variable por lado, un conjunto por lado."
+- id: CAN_C2
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - canonica
+  tipo: numerico
+  respuesta: 3
+  tolerancia: 0.01
+  errores_frecuentes:
+    - valor: 5
+      por_que_falla: El número lo limita el conjunto más pequeño, no el más grande.
+    - valor: 8
+      por_que_falla: 8 es el total de variables, no el número de parejas.
+    - valor: 15
+      por_que_falla: 15 son las correlaciones entre pares de variables. Las parejas canónicas son muchas menos.
+  enunciado: Un conjunto tiene 3 variables y el otro, 5. ¿Cuántas parejas canónicas se pueden extraer?
+  camino:
+    - Cada pareja usa una dirección nueva en cada conjunto.
+    - El conjunto de 3 variables solo tiene 3 direcciones independientes.
+    - "Cuando se agotan, no hay más parejas: 3."
+  idea_clave: El máximo es $\min(p,q)$.
+- id: CAN_C3
+  version: 1
+  estado: borrador
+  nivel: concepto
+  conceptos:
+    - canonica
+    - colinealidad
+  tipo: opcion_multiple
+  opciones:
+    - id: a
+      texto: Las cargas canónicas, que son correlaciones entre cada variable y su mezcla
+      correcta: true
+    - id: b
+      texto: Los pesos, porque nunca cambian de signo
+      por_que_falla: Con variables muy correlacionadas, los pesos pueden cambiar de signo y tamaño con facilidad.
+    - id: c
+      texto: El valor p de cada variable por separado
+      por_que_falla: Las pruebas se hacen sobre las parejas canónicas, no sobre variables sueltas.
+    - id: d
+      texto: La media de cada variable
+      por_que_falla: La media no influye en las correlaciones.
+  enunciado: Las variables de un conjunto están muy correlacionadas entre sí. ¿Qué conviene mirar para interpretar la mezcla?
+  camino:
+    - Los pesos se reparten la información compartida de forma inestable.
+    - Las cargas miden la relación de cada variable con la mezcla, una por una.
+    - Por eso las cargas suelen ser más estables para interpretar.
+  idea_clave: Los pesos dicen cómo se construye la mezcla; las cargas, con qué se relaciona.
+- id: CAN_D1
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - canonica
+    - autovalores
+  tipo: ordenar
+  pasos:
+    - id: p1
+      formula: $L=a^\top\Sigma_{xy}b-\dfrac{\lambda}{2}(a^\top\Sigma_{xx}a-1)-\dfrac{\mu}{2}(b^\top\Sigma_{yy}b-1)$
+      porque: Se maximiza la covarianza con las dos varianzas fijas en 1.
+    - id: p2
+      formula: $\Sigma_{xy}b=\lambda\Sigma_{xx}a,\qquad\Sigma_{yx}a=\mu\Sigma_{yy}b$
+      porque: Se deriva respecto de a y de b, y se iguala a cero.
+    - id: p3
+      formula: $\lambda=\mu=a^\top\Sigma_{xy}b=\rho$
+      porque: Se multiplica por $a^\top$ y por $b^\top$. Las varianzas valen 1.
+    - id: p4
+      formula: $b=\dfrac1\rho\,\Sigma_{yy}^{-1}\Sigma_{yx}\,a$
+      porque: Se despeja b de la segunda ecuación.
+    - id: p5
+      formula: $\Sigma_{xx}^{-1}\Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}\,a=\rho^2a$
+      porque: Se reemplaza b en la primera ecuación.
+  enunciado: Ordena la prueba de que la correlación canónica sale de un problema de autovalores.
+  idea_clave: "Se sigue el mismo camino que en el ACP: Lagrange, derivar, y una ecuación de autovalores."
+- id: CAN_D2
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - canonica
+  tipo: completar
+  lineas:
+    - $\mathrm{Cov}(a^\top X,\,b^\top Y)=$ ▢
+    - $\mathrm{Var}(b^\top Y)=$ ▢
+  fichas:
+    - id: f1
+      texto: $a^\top\Sigma_{xy}\,b$
+    - id: f2
+      texto: $b^\top\Sigma_{yy}\,b$
+    - id: f3
+      texto: $a^\top\Sigma_{xx}\,b$
+      por_que_falla: $\Sigma_{xx}$ solo relaciona las X entre sí. Entre X e Y va $\Sigma_{xy}$.
+    - id: f4
+      texto: $b^\top\Sigma_{yy}^{-1}\,b$
+      por_que_falla: La varianza usa la matriz de covarianzas, no su inversa.
+  solucion:
+    - f1
+    - f2
+  enunciado: Completa las piezas de la correlación entre dos mezclas.
+  camino:
+    - "Los pesos $a$ y $b$ son constantes: salen de la covarianza por los lados."
+    - Entre X e Y queda $\Sigma_{xy}$.
+    - "Una varianza es la covarianza de algo consigo mismo: $b^\\top\\Sigma_{yy}b$."
+  idea_clave: Con estas piezas y la varianza de la otra mezcla se arma la correlación.
+- id: CAN_D3
+  version: 1
+  estado: borrador
+  nivel: demostracion
+  conceptos:
+    - canonica
+    - autovalores
+  tipo: numerico
+  respuesta: 0.8
+  tolerancia: 0.005
+  errores_frecuentes:
+    - valor: 0.64
+      por_que_falla: 0.64 es el autovalor, es decir, la correlación al cuadrado.
+    - valor: 0.41
+      por_que_falla: Elevaste al cuadrado. Hay que sacar raíz.
+    - valor: 0.32
+      por_que_falla: La raíz no es la mitad. Busca el número que al cuadrado da 0.64.
+  enunciado: El mayor autovalor de $\Sigma_{xx}^{-1}\Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}$ es 0.64. ¿Cuánto vale la primera correlación canónica?
+  camino:
+    - "La ecuación es $Ma=\\rho^2a$: el autovalor es $\\rho^2$."
+    - $\rho^2=0.64$.
+    - $\rho=\sqrt{0.64}=0.8$.
+  idea_clave: El autovalor es la proporción de varianza compartida por las dos mezclas; su raíz es la correlación.

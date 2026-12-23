@@ -17,7 +17,7 @@ Entrega: `ask-on-risk`, solo si se pide publicar. Pruebas: `pnpm test` y `pnpm e
 ## Tasks
 - [x] T1 Muestra: base, contenido validado, diseño, ruta de 14 paradas y ACP completo. S1-S8. Directo. Commits f541c74, 59e7de7. 62 pruebas unitarias y 14 e2e en verde.
 - [x] T2 Unidades 1 y 2: fundamentos, supuestos, AFE, jerárquico, K-medias, correspondencias. S2-S8.
-- [ ] T3 Unidades 3 y 4: logística, multinomial y ordinal, discriminante, canónica, SEM/AFC, ajuste, sendero. S2-S8.
+- [x] T3 Unidades 3 y 4: logística, multinomial y ordinal, discriminante, canónica, SEM/AFC, ajuste, sendero. S2-S8.
 - [ ] T4 Laboratorio con CSV, panel simulado, mapa de conceptos y repaso final. S4, S9.
 
 - [x] T1b Sonido, vibración y celebración, con silencio. S3, S5. Directo.

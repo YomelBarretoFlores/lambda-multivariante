@@ -183,6 +183,25 @@ const Girar: FC<Props<'girar_eje'>> = ({ r, fin, responder }) => {
   );
 };
 
+const Curva: FC<Props<'curva'>> = ({ r, fin, responder }) => {
+  const [v, setV] = useState(1.5);
+  const x = fin ? r.respuesta : v;
+  const p = (t: number) => 1 / (1 + Math.exp(-(r.b0 + r.b1 * t)));
+  const [X, Y] = [(t: number) => 34 + t * 31, (q: number) => 200 - q * 176];
+  return (
+    <div className="figura">
+      <svg className="plano" viewBox="0 0 360 236" role="img" aria-label="Curva logística con un punto móvil">
+        <path className="ejes" d="M34 24H346M34 200H346" />
+        <text x="26" y="29" className="eje-n fin">1</text><text x="26" y="205" className="eje-n fin">0</text>
+        {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={X(t)} y="222" className="eje-n medio">{t}</text>)}
+        <path className="curva" d={Array.from({ length: 101 }, (_, i) => `${i ? 'L' : 'M'}${X(i / 10).toFixed(1)} ${Y(p(i / 10)).toFixed(1)}`).join('')} />
+        <path className="caida fuerte" d={`M${X(x)} 200V${Y(p(x))}`} /><circle cx={X(x)} cy={Y(p(x))} r="10" className="marca" />
+      </svg>
+      <label className="control"><span>Valor de x</span><output>{x.toFixed(1)}</output><input type="range" min={0} max={10} step={0.1} disabled={fin} value={x} style={{ '--p': `${x * 10}%` } as CSSProperties} onChange={(e) => { const t = Number(e.target.value); setV(t); responder({ tipo: r.tipo, valor: t }); }} /></label>
+    </div>
+  );
+};
+
 export function Cuerpo({ r, fin, responder }: { r: Reto; fin: boolean; responder: (x: Respuesta | null) => void }) {
   const p = { fin, responder };
   switch (r.tipo) {
@@ -194,5 +213,6 @@ export function Cuerpo({ r, fin, responder }: { r: Reto; fin: boolean; responder
     case 'unir': return <Unir r={r} {...p} />;
     case 'codo': return <Codo r={r} {...p} />;
     case 'girar_eje': return <Girar r={r} {...p} />;
+    case 'curva': return <Curva r={r} {...p} />;
   }
 }
