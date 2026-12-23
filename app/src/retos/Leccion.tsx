@@ -5,7 +5,7 @@ import { NOMBRE_NIVEL, type NivelId, type Reto, type Tema } from '../dominio/esq
 import { avanzar, nuevaSesion, primerIntento } from '../dominio/progreso.ts';
 import { Confeti, Llama, Marco, useCronometro } from '../ui/piezas.tsx';
 import { sonar } from '../ui/sonido.ts';
-import { Formula, Texto } from '../ui/Texto.tsx';
+import { Formula, Renglon, Texto } from '../ui/Texto.tsx';
 import { Cuerpo } from './tipos.tsx';
 
 const Tabla = ({ t }: { t: NonNullable<Reto['tabla']> }) => (
@@ -31,7 +31,7 @@ function Solucion({ r, c }: { r: Reto; c: Calificacion }) {
         </div>
       )}
       <h2>El camino</h2>
-      <ol className="camino">{camino.map(([f, p], i) => <li key={i}>{f && <div><Texto>{f}</Texto></div>}<p><Texto>{p}</Texto></p></li>)}</ol>
+      <ol className="camino">{camino.map(([f, p], i) => <li key={i}>{f && <div><Renglon>{f}</Renglon></div>}<p><Texto>{p}</Texto></p></li>)}</ol>
       <p className="clave"><b>Quédate con esto.</b> <Texto>{r.idea_clave}</Texto></p>
     </section>
   );

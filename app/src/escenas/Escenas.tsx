@@ -53,7 +53,7 @@ function Movil({ escena, demo, lograr }: PropsFigura) {
         <div key={c.nombre} className="control opciones" role="group" aria-label={c.nombre}><span>{c.nombre}</span>{c.opciones.map((o, k) => <button key={o} type="button" className="ficha" aria-pressed={Math.round(valores[i]!) === k + 1} onClick={() => cambiar(i, k + 1)}>{o}</button>)}</div>
       ) : (
         <label key={c.nombre} className="control">
-          <span>{c.nombre}</span><output>{valores[i]!.toFixed(c.paso >= 1 ? 0 : c.paso >= 0.1 ? 1 : 2)}{c.unidad}</output>
+          <span>{c.nombre}</span><output>{valores[i]!.toFixed(c.paso >= 1 ? 0 : c.paso >= 0.1 ? 1 : 2).replace('-', '−')}{c.unidad}</output>
           <input type="range" min={c.min} max={c.max} step={c.paso} value={valores[i]} style={{ '--p': `${(100 * (valores[i]! - c.min)) / (c.max - c.min)}%` } as CSSProperties} onChange={(e) => cambiar(i, Number(e.target.value))} />
         </label>
       ))}
@@ -97,6 +97,10 @@ export function Escenas({ tema, salir }: { tema: Tema; salir: () => void }) {
   };
   const [avisar] = useState(() => () => lograr.current());
   const ir = (k: number) => { if (k >= tema.escenas.length) return salir(); setN(k); setLogrado(false); setDemo(0); document.querySelector('.marco main')?.scrollTo(0, 0); };
+  const verDemo = () => { // en celular la figura puede quedar bajo el pliegue: la acerca antes de moverla
+    setDemo((d) => d + 1);
+    document.querySelector('.figura')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
   const Figura = x.motor === 'piezas' ? Piezas : Movil;
   const ultima = n === tema.escenas.length - 1;
   return (
@@ -110,13 +114,13 @@ export function Escenas({ tema, salir }: { tema: Tema; salir: () => void }) {
       ) : (
         <div className="acciones">
           {n > 0 && <button type="button" className="b suave" onClick={() => ir(n - 1)}>Escena anterior</button>}
-          <button type="button" className="b suave" disabled={demo > 0} onClick={() => setDemo((d) => d + 1)}>Muéstrame cómo</button>
+          <button type="button" className="b suave" disabled={demo > 0} onClick={verDemo}>Muéstrame cómo</button>
         </div>
       )}
     >
       <article className="escena">
         <div className="dicho">
-          <p className="paso">Escena {n + 1} de {tema.escenas.length}</p>
+          <p className="paso">Escena {n + 1} de {tema.escenas.length}{x.motor !== 'piezas' && ' · Datos inventados'}</p>
           <h1>{x.titulo}</h1>
           <p><Texto>{x.texto}</Texto></p>
           {x.formula && <Formula>{x.formula}</Formula>}

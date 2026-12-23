@@ -14,7 +14,7 @@ escenas:
     texto: "Entre dos puntos la distancia es clara. Entre dos grupos hay que decidir: ¿los más cercanos, el promedio de todos los pares o los más lejanos?"
     formula: $d(A,B)=\min,\ \text{promedio o}\ \max\ \text{de}\ \lVert\dato{a}-\dato{b}\rVert$
     tarea: Prueba los tres enlaces y quédate con el que da la distancia mayor.
-    hallazgo: El enlace simple une por el punto más cercano y puede formar cadenas. El completo exige que todos estén cerca. Cada criterio arma un árbol distinto.
+    hallazgo: El enlace simple une por el punto más cercano y puede formar cadenas. El completo exige que todos estén cerca. Cada criterio puede armar un árbol distinto.
     motor: jerarquico.enlace
     solucion:
       - 3

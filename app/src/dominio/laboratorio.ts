@@ -63,13 +63,24 @@ export function acp(t: Tabla, variables: string[]) {
   };
 }
 
-/** K-medias en cualquier dimensión, con varios inicios reproducibles. Devuelve el menor desorden. */
+/** Azar reproducible (mulberry32): mismos datos, mismos grupos. */
+const azar = (semilla: number) => () => { let t = (semilla = (semilla + 0x6d2b79f5) | 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+/** K-medias en cualquier dimensión, con varios inicios reproducibles: punto más lejano y k-means++. Devuelve el mejor que encuentra. */
 export function agrupar(Z: number[][], k: number): { grupo: number[]; w: number } {
   const d = (a: number[], b: number[]) => suma(a.map((x, i) => (x - b[i]!) ** 2));
   let mejor = { grupo: Z.map(() => 0), w: Infinity };
-  for (let s = 0; s < 12; s++) {
-    let centros = [Z[(s * 13) % Z.length]!];
-    while (centros.length < k) centros.push(Z.reduce((m, z) => (Math.min(...centros.map((c) => d(z, c))) > Math.min(...centros.map((c) => d(m, c))) ? z : m))); // el punto más lejano
+  const al = azar(7);
+  /** Cada punto sale elegido con probabilidad proporcional a su distancia al centro más cercano. */
+  const sorteo = (centros: number[][]) => {
+    const p = Z.map((z) => Math.min(...centros.map((c) => d(z, c))));
+    let r = al() * suma(p);
+    return Z[Math.max(0, p.findIndex((v) => (r -= v) < 0))]!;
+  };
+  const inicios = 12 + Math.min(80, Math.ceil(20000 / Z.length));
+  for (let s = 0; s < inicios; s++) {
+    let centros = [Z[s < 12 ? (s * 13) % Z.length : Math.floor(al() * Z.length)]!];
+    while (centros.length < k) centros.push(s >= 12 ? sorteo(centros) : Z.reduce((m, z) => (Math.min(...centros.map((c) => d(z, c))) > Math.min(...centros.map((c) => d(m, c))) ? z : m))); // el punto más lejano
     let grupo = Z.map(() => -1);
     for (let it = 0; it < 60; it++) {
       const nuevo = Z.map((z) => centros.reduce((m, c, i) => (d(z, c) < d(z, centros[m]!) ? i : m), 0));

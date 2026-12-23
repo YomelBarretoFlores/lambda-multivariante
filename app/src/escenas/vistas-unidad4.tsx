@@ -69,10 +69,10 @@ const Flechas: Vista = ({ valores: [k = 0] }) => {
   const X = (i: number) => 44 + i * 37;
   return (
     <>
-      <svg className="plano" viewBox="0 0 360 214" role="img" aria-label="Desajuste según las flechas agregadas">
+      <svg className="plano" viewBox="0 0 360 224" role="img" aria-label="Desajuste según las flechas agregadas">
         <path className="ejes" d="M26 176H350" /><polyline className="curva" points={D.FLECHAS.map((v, i) => `${X(i)},${Y(v, 34)}`).join(' ')} />
-        {D.FLECHAS.map((v, i) => <g key={i}><circle cx={X(i)} cy={Y(v, 34)} r={i === k ? 10 : 5} className={i === k ? 'marca' : 'punto'} /><text x={X(i)} y="194" className="eje-n medio">{i}</text></g>)}
-        <text x="92" y="24" className="eje-n">Desajuste (χ²)</text><text x="350" y="210" className="eje-n fin">Flechas agregadas</text>
+        {D.FLECHAS.map((v, i) => <g key={i}><circle cx={X(i)} cy={Y(v, 34)} r={i === k ? 10 : 5} className={i === k ? 'marca' : 'punto'} /><text x={X(i)} y="202" className="eje-n medio">{i}</text></g>)}
+        <text x="92" y="24" className="eje-n">Desajuste (χ²)</text><text x="350" y="219" className="eje-n fin">Flechas agregadas</text>
       </svg>
       <Medida nombre="Desajuste (χ²)" valor={D.FLECHAS[k]!} max={34} /><Medida nombre="Grados de libertad que quedan" valor={D.GL - k} max={D.GL} />
     </>
@@ -101,7 +101,7 @@ const Escala = ({ v, max, corte, bueno, titulo }: { v: number; max: number; cort
   return (
     <svg className="plano" viewBox="0 0 360 116" role="img" aria-label={`${titulo}: ${v.toFixed(3)}`}>
       <rect x="20" y="48" width={X(corte) - 20} height="26" rx="6" className={bueno === 'bajo' ? 'zona-bien' : 'zona-mal'} /><rect x={X(corte) + 2} y="48" width={338 - X(corte)} height="26" rx="6" className={bueno === 'alto' ? 'zona-bien' : 'zona-mal'} />
-      <text x="20" y="94" className="eje-n">0</text><text x={X(corte)} y="94" className="valor">{corte}</text><text x="340" y="94" className="eje-n fin">{max}</text>
+      <text x="20" y="94" className="eje-n">0</text><text x={X(corte)} y="94" className="valor">{corte}</text>{corte / max < 0.9 && <text x="340" y="94" className="eje-n fin">{max}</text>}
       <path className="cruz-mano" d={`M${X(v)} 40V82`} /><text x={Math.max(46, Math.min(314, X(v)))} y="30" className="valor">{titulo} {v.toFixed(3)}</text>
     </svg>
   );

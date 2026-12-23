@@ -23,7 +23,7 @@
   camino:
     - "Cuadrado: algo que tienes en tu base de datos."
     - "Círculo: algo que supones, pero no mides directamente."
-    - "La flecha va del concepto a la respuesta: la ansiedad causa los síntomas, no al revés."
+    - "La flecha va del concepto a la respuesta: por ejemplo, la ansiedad causa los síntomas, no al revés."
   idea_clave: "Es un modelo de medida: un concepto que no se ve, medido con cuatro preguntas."
 - id: SEM_C2
   version: 1
@@ -95,7 +95,7 @@
       formula: $=\Lambda\Phi\Lambda^\top+\Psi$
       porque: $\Phi$ es la covarianza de los factores y $\Psi$ la de los errores.
   enunciado: Ordena la deducción de la matriz de covarianzas que predice el modelo.
-  idea_clave: Si los factores no se correlacionan, $\Phi=I$ y se recupera el modelo del análisis factorial.
+  idea_clave: Si los factores no se correlacionan y tienen varianza 1, $\Phi=I$ y se recupera el modelo del análisis factorial.
 - id: SEM_D2
   version: 1
   estado: borrador
@@ -113,10 +113,10 @@
       texto: $\psi_1$
     - id: f3
       texto: $1$
-      por_que_falla: Eso supondría que los dos factores son el mismo.
+      por_que_falla: 1 es la varianza de cada factor. No mide la relación entre dos factores ni el error de una pregunta.
     - id: f4
-      texto: $\phi_{11}^{-1}$
-      por_que_falla: La varianza del factor vale 1. Lo que falta es la parte propia de la pregunta.
+      texto: $\lambda_{42}^2$
+      por_que_falla: Esa es la parte de $X_4$ que viene de su factor. No conecta factores ni es el error de $X_1$.
   solucion:
     - f1
     - f2

@@ -12,3 +12,7 @@ datos/
 *.tsbuildinfo
 blender/salida/
 .atl/
+
+# Contiene el correo del docente: solo local
+Silabo*.pdf
+.vercel/

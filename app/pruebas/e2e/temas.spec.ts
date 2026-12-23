@@ -7,7 +7,10 @@ const { temas, curso } = cargarContenido(join(import.meta.dirname, '../../../con
 const RUTAS = ['/', '/cuaderno', ...curso.temas.map((t) => `/tema/${t.id}`)];
 
 const sinDesborde = async (p: Page, donde: string) =>
-  expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), donde).toBeLessThanOrEqual(0);
+  expect(await p.evaluate(() => { // la página y también el panel interior de lecciones y escenas
+    const m = document.querySelector('.marco > main');
+    return Math.max(document.documentElement.scrollWidth - innerWidth, m ? m.scrollWidth - m.clientWidth : 0);
+  }), donde).toBeLessThanOrEqual(0);
 
 test('todas las páginas abren sin errores ni desborde', async ({ page }) => {
   const errores: string[] = [];
@@ -66,7 +69,7 @@ async function tocar(page: Page, zona: string, texto: string) {
       const tex = [...n.querySelectorAll('annotation')].map((a) => a.textContent);
       const c = n.cloneNode(true) as HTMLElement;
       c.querySelectorAll('.katex').forEach((k) => k.remove());
-      return tex.length === fs.length && fs.every((f, j) => tex[j] === f) && c.textContent!.trim() === pl;
+      return tex.length === fs.length && fs.every((f, j) => tex[j] === f) && c.textContent!.replaceAll('\u00a0', ' ').trim() === pl;
     }, [formulas, plano] as const);
     if (ok) return botones.nth(i).click();
   }

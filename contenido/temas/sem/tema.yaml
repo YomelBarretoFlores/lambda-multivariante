@@ -11,9 +11,9 @@ escenas:
       - 0.7
   - id: SEM_E2
     titulo: Seguir el camino
-    texto: La correlación entre dos preguntas de factores distintos se obtiene recorriendo el camino que las une y multiplicando lo que hay en él.
+    texto: La correlación entre dos preguntas de factores distintos se obtiene recorriendo el camino que las une y multiplicando lo que hay en él. Este es otro ejemplo inventado.
     formula: $\sigma_{13}=\clave{\mano{\lambda_1}\cdot\mano{\phi}\cdot\mano{\lambda_3}}$
-    tarea: "Ajusta los tres números hasta que el modelo prediga la correlación observada: 0.32."
+    tarea: "Ajusta los tres números hasta que el modelo prediga la correlación de este ejemplo: 0.32."
     hallazgo: "Hay muchas combinaciones que dan 0.32. Por eso una sola correlación no basta: el modelo tiene que reproducirlas todas a la vez."
     motor: sem.camino
     solucion:
@@ -31,10 +31,10 @@ escenas:
       - 0.45
   - id: SEM_E4
     titulo: ¿Hay datos suficientes?
-    texto: Las covarianzas son los datos; las cargas y los errores, las incógnitas. Con más incógnitas que datos no hay solución única. Este modelo tiene un solo factor.
+    texto: Las covarianzas son los datos; las cargas y los errores, las incógnitas. Con más incógnitas que datos no hay solución única. Este modelo tiene un solo factor, con varianza 1.
     formula: $gl=\clave{\dfrac{\mano{p}(\mano{p}+1)}{2}}-\text{parámetros}$
     tarea: Agrega preguntas hasta que sobren datos para poner a prueba el modelo.
-    hallazgo: "Con 2 preguntas faltan datos. Con 3 alcanzan justo, y el modelo ajusta siempre. Desde 4 sobran: recién ahí el modelo puede fallar, y por eso dice algo."
+    hallazgo: "Con 2 preguntas faltan datos. Con 3 alcanzan justo: el modelo copia los datos y no se pone a prueba. Desde 4 sobran: recién ahí el modelo puede fallar, y por eso dice algo."
     motor: sem.grados
     solucion:
       - 4
@@ -53,7 +53,7 @@ escenas:
       - formula: $\Phi$
         texto: Cómo se relacionan los factores entre sí.
       - formula: $\Psi$
-        texto: El error de cada pregunta.
+        texto: La varianza del error de cada pregunta.
 niveles:
   - id: concepto
     titulo: Dibujar una teoría

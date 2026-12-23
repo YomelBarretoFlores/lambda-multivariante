@@ -24,13 +24,13 @@ escenas:
     texto: La misma asociación, con más personas encuestadas. La $\chi^2$ crece aunque los perfiles no cambien.
     formula: $\clave{\text{Inercia}=\dfrac{\chi^2}{\mano{n}}}$
     tarea: Sube la muestra hasta 1000 y mira cuál de las dos medidas se queda quieta.
-    hallazgo: La inercia no depende de cuántas personas encuestaste, solo de cuánto difieren los perfiles. Eso es lo que reparte el mapa.
+    hallazgo: La inercia no depende de cuántas personas encuestaste, sino de cuánto difieren los perfiles y del peso de cada uno. Eso es lo que reparte el mapa.
     motor: correspondencias.inercia
     solucion:
       - 1000
   - id: COR_E4
     titulo: Dibujar la tabla
-    texto: "El mapa coloca juntas las regiones con perfiles parecidos. La inercia es el equivalente de la varianza: cada eje recoge una parte."
+    texto: "El mapa coloca juntas las regiones con perfiles parecidos. La inercia es el equivalente de la varianza: cada eje recoge una parte. Una tabla de 3 × 3 tiene como máximo dos ejes."
     formula: $\text{Inercia}=\lambda_1+\lambda_2$
     tarea: Sube la asociación al máximo y observa qué se separa del centro.
     hallazgo: "El centro es el perfil promedio. Sierra y radio se alejan hacia el mismo lado, y Costa e internet hacia el opuesto: esas son las asociaciones de la tabla."

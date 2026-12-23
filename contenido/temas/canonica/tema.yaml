@@ -21,7 +21,7 @@ escenas:
       - 3
   - id: CAN_E3
     titulo: Otra vez los autovectores
-    texto: Para cada $\mano{a}$ existe una mejor $b$. Al reemplazarla queda una matriz $M$ que solo depende de $a$. En el máximo, $Ma$ no se desvía.
+    texto: 'Para cada $\mano{a}$ existe una mejor $b$. Al reemplazarla, todo depende de $a$ a través de una matriz $M$. La igualdad de abajo solo se cumple en el máximo: ahí $Ma$ no se desvía.'
     formula: $M\mano{a}=\Sigma_{xx}^{-1}\Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}\,\mano{a}=\clave{\rho^2\mano{a}}$
     tarea: Lleva la curva a su cima y mira el desvío entre a y Ma.
     hallazgo: Es la misma idea del ACP, con otra matriz. El autovalor es la correlación canónica al cuadrado.

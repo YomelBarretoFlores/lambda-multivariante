@@ -84,7 +84,7 @@ export function calificar(r: Reto, x: Respuesta): Calificacion {
         acierto,
         tuya: mia.formula,
         correcta: r.correccion,
-        ...(!acierto && { motivo: despues ? `El fallo aparece antes, en la línea ${mala + 1}. ${mia.porque}` : `Esa línea es correcta. ${mia.porque}` }),
+        ...(!acierto && { motivo: despues ? `El fallo aparece antes, en la línea ${mala + 1}. ${mia.porque}` : `Esa línea ${mia.porque.startsWith('Es correcta: ') ? `es correcta: ${mia.porque.slice(13)}` : `es correcta. ${mia.porque}`}` }),
       };
     }
     case 'unir': {

@@ -5,13 +5,13 @@ escenas:
     titulo: La sombra que mejor separa
     texto: "Dos grupos de empresas inventadas: solventes y en quiebra. Otra vez hay una linterna y una varilla, pero ahora la meta es distinta: que las sombras de los dos grupos no se mezclen."
     tarea: Gira la varilla hasta que las sombras de los dos grupos queden lo más separadas posible.
-    hallazgo: La mejor dirección no es la más larga, como en el ACP. Es la que aleja los centros y mantiene compacto a cada grupo.
+    hallazgo: A diferencia del ACP, no gana la dirección donde la nube se estira más. Gana la que aleja los centros y mantiene compacto a cada grupo.
     motor: discriminante.sombras
     solucion:
       - 138
   - id: DIS_E2
     titulo: La línea de empate
-    texto: Un caso nuevo se asigna al grupo cuyo centro está más cerca, medido con la distancia de Mahalanobis. En la frontera, las dos distancias son iguales.
+    texto: Si los dos grupos son igual de frecuentes, un caso nuevo se asigna al de centro más cercano, medido con la distancia de Mahalanobis. En la frontera, las dos distancias son iguales.
     formula: $d_1^2=(\mano{x}-\mu_1)^\top\Sigma^{-1}(\mano{x}-\mu_1)\;\clave{=}\;d_2^2$
     tarea: Arrastra el caso hasta un punto donde las dos distancias empaten.
     hallazgo: "Hay muchos puntos de empate, y todos están sobre una misma línea recta: la frontera."
@@ -21,7 +21,7 @@ escenas:
       - 0.1
   - id: DIS_E3
     titulo: ¿Recta o curva?
-    texto: Al igualar las distancias, cada una trae un término cuadrático, $x^\top\Sigma_k^{-1}x$. Si las covarianzas son iguales, esos términos se cancelan.
+    texto: Al igualar las distancias, cada una trae un término cuadrático, $x^\top\Sigma_k^{-1}x$. Si las covarianzas son iguales, esos términos se cancelan. Si no, la regla los conserva y además suma $\ln|\Sigma_k|$.
     formula: $\dato{x}^\top\clave{(\mano{\Sigma_1^{-1}}-\mano{\Sigma_2^{-1}})}\,\dato{x}+\text{términos lineales}=0$
     tarea: Iguala las covarianzas y mira qué le pasa a la frontera.
     hallazgo: "Con covarianzas iguales queda una recta: análisis lineal. Con covarianzas distintas queda una curva: análisis cuadrático. La prueba de Box ayuda a decidir."
@@ -58,7 +58,7 @@ niveles:
     titulo: Asignar a un grupo
     entrada:
       titulo: Clasificar con una regla
-      texto: A diferencia de los conglomerados, aquí los grupos ya se conocen. Se busca una regla para asignar casos nuevos.
+      texto: "A diferencia de los conglomerados, aquí los grupos ya se conocen. Se busca una regla para asignar casos nuevos. Esta es la más simple: covarianzas iguales y grupos igual de frecuentes."
       formula: $\text{asignar al grupo 1 si}\quad d_1^2<d_2^2$
   - id: demostracion
     titulo: Por qué sale una recta

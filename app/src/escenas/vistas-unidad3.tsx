@@ -180,13 +180,28 @@ const Empate: Vista = ({ valores: [x = 0, y = 0], cambiar }) => {
   );
 };
 
-/** Zonas de decisión: cada cuadro toma el color del grupo al que se asigna. */
-const Zonas = ({ t = 0, previa = 0.5 }: { t?: number; previa?: number }) => (
-  <g className="zonas">{Array.from({ length: 28 }, (_, j) => Array.from({ length: 36 }, (_, i) => {
-    const [cx, cy] = [-175 + i * 10, -135 + j * 10];
-    return <rect key={`${i}-${j}`} x={cx - 5} y={cy - 5} width="10" height="10" className={D.diferencia([cx / K, -cy / K], t, previa) < 0 ? 'z0' : 'z1'} />;
-  }))}</g>
-);
+/** Zonas de decisión y su frontera, interpolada dentro de cada cuadro para que la recta se vea recta. */
+const Zonas = ({ t = 0, previa = 0.5 }: { t?: number; previa?: number }) => {
+  const L = 10;
+  const zonas = ['', ''];
+  let frontera = '';
+  const camino = (ps: Punto[]) => ps.map(([x, y], k) => `${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+  for (let x = -320; x < 320; x += L) for (let y = -140; y < 140; y += L) {
+    const c: Punto[] = [[x, y], [x + L, y], [x + L, y + L], [x, y + L]];
+    const v = c.map(([u, w]) => D.diferencia([u / K, -w / K], t, previa));
+    for (const g of [0, 1] as const) {
+      const [area, cruces]: [Punto[], Punto[]] = [[], []];
+      c.forEach((p, k) => {
+        const [q, a, b] = [c[(k + 1) % 4]!, v[k]!, v[(k + 1) % 4]!];
+        if ((a < 0) === (g === 0)) area.push(p);
+        if ((a < 0) !== (b < 0)) { const r = a / (a - b); const m: Punto = [p[0] + (q[0] - p[0]) * r, p[1] + (q[1] - p[1]) * r]; area.push(m); cruces.push(m); }
+      });
+      if (area.length > 2) zonas[g] += `${camino(area)}Z`;
+      if (g === 0 && cruces.length === 2) frontera += camino(cruces);
+    }
+  }
+  return <g className="zonas"><path d={zonas[0]} className="z0" /><path d={zonas[1]} className="z1" /><path d={frontera} className="frontera" /></g>;
+};
 const Elipse = ({ g, escala, rho }: { g: 0 | 1; escala: number; rho: number }) => {
   const [m, s] = [D.MEDIAS[g], Math.sqrt(0.56 * escala) * 1.6 * K];
   return <ellipse cx={m[0] * K} cy={-m[1] * K} rx={s * Math.sqrt(1 + rho)} ry={s * Math.sqrt(1 - rho)} transform={`rotate(-45 ${m[0] * K} ${-m[1] * K})`} className={`contorno b${g}`} />;

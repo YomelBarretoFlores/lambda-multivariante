@@ -24,7 +24,7 @@ escenas:
     texto: "Con tres centros se repiten dos pasos: cada punto se une al centro más cercano, y cada centro se muda a la media de su grupo."
     formula: $\text{grupo}(\dato{x_i})=\arg\min_k\lVert\dato{x_i}-\mano{c_k}\rVert^2,\qquad\mano{c_k}=\bar x_k$
     tarea: Avanza paso a paso hasta que nada cambie.
-    hallazgo: El desorden interno bajó en cada paso y ya no puede bajar más. Con otro inicio podría terminar en otro reparto.
+    hallazgo: El desorden interno bajó en cada paso, y repartir y mover ya no lo bajan. Con otro inicio podría terminar en otro reparto.
     motor: kmedias.pasos
     solucion:
       - 6

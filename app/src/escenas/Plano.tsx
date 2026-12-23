@@ -60,8 +60,8 @@ export function Plano({ titulo, girar, llevar, ejes = ['Álgebra', 'Estadística
       onPointerMove={mover} onPointerUp={() => { activo.current = false; }} onPointerCancel={() => { activo.current = false; }}
     >
       <path className="ejes" d="M-172 0H172M0-132V132" />
-      {ejes && <><text x="172" y="14" className="eje-n fin">{ejes[0]}</text><text x="6" y="-124" className="eje-n">{ejes[1]}</text></>}
       {children}
+      {ejes && <><text x="172" y="14" className="eje-n halo fin">{ejes[0]}</text><text x="6" y="-124" className="eje-n halo">{ejes[1]}</text></>}
     </svg>
   );
 }

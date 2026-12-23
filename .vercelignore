@@ -1,0 +1,14 @@
+referencia
+blender
+docs
+odd
+datos
+*.pdf
+CLAUDE.md
+.atl
+.env*
+node_modules
+app/node_modules
+app/dist
+app/test-results
+app/pruebas/e2e

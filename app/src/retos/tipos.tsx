@@ -4,12 +4,15 @@ import { leerNumero, type Respuesta } from '../dominio/calificar.ts';
 import { AUTO_RETO, direccion, NUBE_RETO, punto, varianzaEn } from '../dominio/acp.ts';
 import { K, Linea, Medida, Plano, Puntos, Varilla } from '../escenas/Plano.tsx';
 import { useBarajado } from '../ui/piezas.tsx';
-import { Texto } from '../ui/Texto.tsx';
+import { Renglon, Texto } from '../ui/Texto.tsx';
 
 /* Cada tipo dibuja el reto y propone una respuesta (null si está incompleta).
    Con `fin`, se bloquea y muestra la solución. */
 type Props<T extends Reto['tipo']> = { r: RetoDe<T>; fin: boolean; responder: (x: Respuesta | null) => void };
 const clase = (...xs: (string | false | undefined)[]) => xs.filter(Boolean).join(' ');
+
+/** Tras comprobar se muestra la solución: aclara qué parte era del estudiante. */
+const Corregido = ({ mal }: { mal: boolean }) => (mal ? <p className="nota">Esta es la solución. <b className="ok">✓</b> lo que acertaste, <b className="fix">✎</b> lo que corregimos.</p> : null);
 
 const Opciones: FC<Props<'opcion_multiple'>> = ({ r, fin, responder }) => {
   const orden = useBarajado(r.opciones);
@@ -46,17 +49,18 @@ const Ordenar: FC<Props<'ordenar'>> = ({ r, fin, responder }) => {
   const de = (id: string) => r.pasos.find((p) => p.id === id)!;
   return (
     <>
-      <ol className="renglones" aria-label="Tu orden">
+      {fin && <Corregido mal={r.pasos.some((p, i) => p.id !== ids[i])} />}
+      <ol className="renglones" aria-label={fin ? 'Orden correcto' : 'Tu orden'}>
         {r.pasos.map((p, i) => {
           const id = fin ? p.id : ids[i];
           return (
             <li key={i}>{id
-              ? <button type="button" disabled={fin} className={clase('ficha', fin && (ids[i] === p.id ? 'bien' : 'mal'))} aria-label={fin ? undefined : `Quitar el paso ${i + 1}`} onClick={() => poner(ids.filter((x) => x !== id))}><Texto>{de(id).formula}</Texto></button>
+              ? <button type="button" disabled={fin} className={clase('ficha', fin && (ids[i] === p.id ? 'bien' : 'arreglo'))} aria-label={fin ? undefined : `Quitar el paso ${i + 1}`} onClick={() => poner(ids.filter((x) => x !== id))}><Renglon>{de(id).formula}</Renglon></button>
               : <span className="vacio" />}</li>
           );
         })}
       </ol>
-      {!fin && <div className="lista banco">{orden.filter((p) => !ids.includes(p.id)).map((p) => <button type="button" key={p.id} className="ficha" onClick={() => poner([...ids, p.id])}><Texto>{p.formula}</Texto></button>)}</div>}
+      {!fin && <div className="lista banco">{orden.filter((p) => !ids.includes(p.id)).map((p) => <button type="button" key={p.id} className="ficha" onClick={() => poner([...ids, p.id])}><Renglon>{p.formula}</Renglon></button>)}</div>}
     </>
   );
 };
@@ -74,6 +78,7 @@ const Completar: FC<Props<'completar'>> = ({ r, fin, responder }) => {
   let n = -1;
   return (
     <>
+      {fin && <Corregido mal={r.solucion.some((s, i) => s !== ids[i])} />}
       <div className="huecos">
         {r.lineas.map((l, j) => (
           <div key={j}>{l.split('▢').map((t, k) => {
@@ -82,7 +87,7 @@ const Completar: FC<Props<'completar'>> = ({ r, fin, responder }) => {
             const id = k > 0 ? (fin ? r.solucion[i]! : ids[i]) : null;
             return (
               <span key={k}>
-                {k > 0 && <button type="button" disabled={fin} aria-label={id ? undefined : `Hueco ${i + 1}`} aria-pressed={!fin && foco === i} className={clase('hueco', fin && (ids[i] === r.solucion[i] ? 'bien' : 'mal'))}
+                {k > 0 && <button type="button" disabled={fin} aria-label={id ? undefined : `Hueco ${i + 1}`} aria-pressed={!fin && foco === i} className={clase('hueco', fin && (ids[i] === r.solucion[i] ? 'bien' : 'arreglo'))}
                   onClick={() => { poner(ids.with(i, null)); setFoco(i); }}>{id && <Texto>{r.fichas.find((f) => f.id === id)!.texto}</Texto>}</button>}
                 <Texto>{t}</Texto>
               </span>
@@ -101,7 +106,7 @@ const HallarError: FC<Props<'hallar_error'>> = ({ r, fin, responder }) => {
     <ol className="renglones">
       {r.lineas.map((l) => (
         <li key={l.id}><button type="button" disabled={fin} aria-pressed={sel === l.id} className={clase('ficha', fin && l.id === r.linea_error && 'bien', fin && l.id !== r.linea_error && sel === l.id && 'mal')}
-          onClick={() => { setSel(l.id); responder({ tipo: r.tipo, id: l.id }); }}><Texto>{l.formula}</Texto></button></li>
+          onClick={() => { setSel(l.id); responder({ tipo: r.tipo, id: l.id }); }}><Renglon>{l.formula}</Renglon></button></li>
       ))}
     </ol>
   );
@@ -119,11 +124,12 @@ const Unir: FC<Props<'unir'>> = ({ r, fin, responder }) => {
   const elegir = (der: string) => { if (foco) poner({ ...pares, [foco]: der }); };
   return (
     <>
+      {fin && <Corregido mal={r.pares.some((p) => pares[p.id] !== p.id)} />}
       <div className="unir">
         {r.pares.map((p) => {
           const der = fin ? p.id : pares[p.id];
           return (
-            <button type="button" key={p.id} disabled={fin} aria-pressed={!fin && foco === p.id} className={clase('ficha', fin && (pares[p.id] === p.id ? 'bien' : 'mal'))}
+            <button type="button" key={p.id} disabled={fin} aria-pressed={!fin && foco === p.id} className={clase('ficha', fin && (pares[p.id] === p.id ? 'bien' : 'arreglo'))}
               onClick={() => { const { [p.id]: _, ...resto } = pares; poner(resto); setFoco(p.id); }}>
               <b><Texto>{p.izquierda}</Texto></b>
               <span className={der ? '' : 'pendiente'}>{der ? <Texto>{r.pares.find((q) => q.id === der)!.derecha}</Texto> : 'Elige su significado'}</span>
@@ -141,7 +147,7 @@ const Codo: FC<Props<'codo'>> = ({ r, fin, responder }) => {
   const max = r.autovalores[0]!;
   const v = fin ? r.conservar : n;
   const X = (i: number) => 40 + i * (290 / (r.autovalores.length - 1));
-  const Y = (z: number) => 190 - (z / max) * 150;
+  const Y = (z: number) => 190 - (z / max) * 132;
   return (
     <>
       <svg className="plano" viewBox="0 0 360 230" role="img" aria-label={`Gráfico de sedimentación. Autovalores: ${r.autovalores.join(', ')}`}>

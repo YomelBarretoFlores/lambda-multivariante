@@ -66,7 +66,7 @@ export function Laboratorio() {
         <label className="b"><input type="file" accept=".csv,.tsv,.txt" onChange={(e) => { const f = e.target.files?.[0]; if (f) void f.text().then((t) => poner(t)); }} />Abrir un CSV</label>
         <button type="button" className="b suave" onClick={() => poner(EJEMPLO, true)}>Usar un ejemplo</button>
       </div>
-      <details open={!texto}><summary>O pega aquí los datos</summary><textarea aria-label="Datos en formato CSV" spellCheck={false} value={texto} placeholder={'Distrito,Agua,Luz\nA,92,97\nB,71,84'} onChange={(e) => poner(e.target.value)} /></details>
+      <details open={!texto}><summary>O pega aquí los datos</summary><p className="nota">Usa punto o coma solo para los decimales: 1250, no 1,250.</p><textarea aria-label="Datos en formato CSV" spellCheck={false} value={texto} placeholder={'Distrito,Agua,Luz\nA,92,97\nB,71,84'} onChange={(e) => poner(e.target.value)} /></details>
       {ejemplo && <p className="etiqueta-sim">Datos inventados: 20 distritos ficticios</p>}
       {r && 'error' in r && <p className="aviso-error" role="alert">{r.error}</p>}
       {r && 'ok' in r && <Resultado key={texto} t={r.ok} />}

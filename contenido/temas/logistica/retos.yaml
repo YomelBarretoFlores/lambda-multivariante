@@ -169,7 +169,7 @@
     - El OR actúa sobre los odds, multiplicando.
     - "Compruébalo: con $p=0.50$, odds 1. Por 2 son 2. Vuelve a probabilidad: $2/3\\approx0.67$."
     - Los odds se duplicaron; la probabilidad no.
-  idea_clave: Si p pasa de 0.50, los odds pasan de 1 a 2 y la probabilidad de 0.50 a 0.67. No se duplica.
+  idea_clave: Si p parte de 0.50, los odds pasan de 1 a 2 y la probabilidad de 0.50 a 0.67. No se duplica.
 - id: LOG_I2
   version: 1
   estado: borrador

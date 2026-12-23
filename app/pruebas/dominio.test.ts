@@ -105,6 +105,16 @@ describe('unidades 3 y 4', () => {
     const g = (x: number, y: number) => D.diferencia([x, y], 0.9);
     expect(Math.abs(g(2, 0) - 2 * g(1, 0) + g(0, 0))).toBeGreaterThan(0.1); // curva
   });
+  it('discriminante: la regla cuadrática compara densidades normales', () => {
+    const ln = (x: readonly [number, number], m: readonly [number, number], e: number, r: number) => {
+      const [u, v, s] = [x[0] - m[0], x[1] - m[1], 0.56 * e]; // ln f(x) sin la constante común
+      return -0.5 * Math.log(s * s - (r * s) ** 2) - (s * u * u - 2 * r * s * u * v + s * v * v) / (2 * (s * s - (r * s) ** 2));
+    };
+    for (const t of [0, 0.5, 0.9]) for (const x of [[0, 0], [1.2, -0.7], [-2, 1]] as const) {
+      const esperado = -2 * (ln(x, D.MEDIAS[0], 1 + 0.9 * t, 0.6 * (1 - 1.5 * t)) - ln(x, D.MEDIAS[1], 1 - 0.55 * t, 0.6)) - 2 * Math.log(0.7 / 0.3);
+      expect(D.diferencia(x, t, 0.7)).toBeCloseTo(esperado, 8);
+    }
+  });
   it('canónica: el autovalor es la mayor correlación al cuadrado', () => {
     const [c1, c2] = D.CANONICAS;
     expect(Math.abs(D.corrUV(c1!.a, c1!.b))).toBeCloseTo(c1!.rho, 8);

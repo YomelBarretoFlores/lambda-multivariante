@@ -5,7 +5,7 @@ escenas:
     titulo: ¿Quién es el raro?
     texto: Cada punto es una persona inventada, con su talla y su peso estandarizados. El punto dorado siempre está a la misma distancia del centro. Aun así, no siempre llama la atención.
     tarea: Muévelo por el círculo hasta que se vuelva lo más raro posible.
-    hallazgo: "Ser alto y pesar mucho es común. Ser alto y pesar muy poco, no. La regla común no nota la diferencia: hace falta otra distancia."
+    hallazgo: "Ser alto y pesar mucho es común. Ser bajo y pesar mucho, no. La regla común no nota la diferencia: hace falta otra distancia."
     motor: supuestos.raro
     solucion:
       - 135
@@ -21,7 +21,7 @@ escenas:
   - id: SUP_E3
     titulo: Enderezar la nube
     texto: "Con varias variables se hace lo mismo, pero con toda la matriz: $\\Sigma^{-1/2}$ encoge la nube donde es larga y la estira donde es angosta."
-    formula: $z=\mano{\Sigma^{-1/2}}(\dato{x}-\mu)\;\Rightarrow\;d^2=z^\top z=(\dato{x}-\mu)^\top\clave{\Sigma^{-1}}(\dato{x}-\mu)$
+    formula: $\begin{gathered}z=\mano{\Sigma^{-1/2}}(\dato{x}-\mu)\\[6pt]d^2=z^\top z=(\dato{x}-\mu)^\top\clave{\Sigma^{-1}}(\dato{x}-\mu)\end{gathered}$
     tarea: Transforma la nube por completo y compara los puntos A y B.
     hallazgo: "La elipse se volvió un círculo. Ahora la regla común sirve: B está el triple de lejos que A. Esa es la distancia de Mahalanobis."
     motor: supuestos.enderezar
@@ -32,7 +32,7 @@ escenas:
     texto: "Si la nube es normal, $z$ tiene componentes normales e independientes. La suma de sus cuadrados sigue una distribución conocida: la $\\chi^2$."
     formula: $d^2=z_1^2+\dots+z_p^2\sim\clave{\chi^2_p}$
     tarea: Mueve el corte hasta que la elipse deba encerrar al 95 % de las personas.
-    hallazgo: Con dos variables, el corte es 5.99. Quien queda fuera es un posible caso atípico multivariante.
+    hallazgo: Con dos variables, el corte es 5.99. Fuera queda, por puro azar, un 5 % de la gente. Para señalar casos atípicos se suele pedir más, como p < 0.001.
     motor: supuestos.corte
     solucion:
       - 6
@@ -73,7 +73,7 @@ cuaderno:
     reto: SUP_D2
     conclusion: Las nuevas variables tienen varianza 1 y no se correlacionan.
     pasos:
-      - formula: $\mathrm{Cov}(Az)=A\,\mathrm{Cov}(z)\,A^\top$
+      - formula: $\mathrm{Cov}(Ay)=A\,\mathrm{Cov}(y)\,A^\top$
         porque: Regla general para una matriz fija $A$.
       - formula: $\mathrm{Cov}\big(\Sigma^{-1/2}(x-\mu)\big)=\Sigma^{-1/2}\,\Sigma\,\Sigma^{-1/2}$
         porque: Aquí $A=\Sigma^{-1/2}$, que es simétrica.

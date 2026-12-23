@@ -21,6 +21,10 @@ describe('laboratorio', () => {
     for (const [i, j] of [[0, 6], [6, 13], [13, 20]] as const) expect(new Set(grupo.slice(i, j)).size).toBe(1);
     expect(new Set(grupo).size).toBe(3);
   });
+  it('K-medias no se queda en un reparto claramente peor', () => { // mínimo hallado aparte con 600 inicios al azar
+    expect(agrupar(a.Z, 4).w).toBeLessThan(31.53);
+    expect(agrupar(a.Z, 4)).toEqual(agrupar(a.Z, 4));
+  });
   it('lee punto y coma con coma decimal, comillas, y omite filas incompletas', () => {
     const x = leerCsv('"Lugar; raro";a;b\nx;1,5;2\ny;2,5;\nz;3;4\nw;4;7,5');
     expect(x.columnas[0]).toBe('Lugar; raro');

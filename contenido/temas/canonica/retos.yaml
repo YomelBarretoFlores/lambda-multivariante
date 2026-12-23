@@ -40,7 +40,7 @@
     - valor: 8
       por_que_falla: 8 es el total de variables, no el número de parejas.
     - valor: 15
-      por_que_falla: 15 son las correlaciones entre pares de variables. Las parejas canónicas son muchas menos.
+      por_que_falla: 15 son las correlaciones entre una variable de un conjunto y otra del otro. Las parejas canónicas son muchas menos.
   enunciado: Un conjunto tiene 3 variables y el otro, 5. ¿Cuántas parejas canónicas se pueden extraer?
   camino:
     - Cada pareja usa una dirección nueva en cada conjunto.
@@ -60,7 +60,7 @@
       texto: Las cargas canónicas, que son correlaciones entre cada variable y su mezcla
       correcta: true
     - id: b
-      texto: Los pesos, porque nunca cambian de signo
+      texto: 'Nada más: los pesos bastan, porque nunca cambian de signo'
       por_que_falla: Con variables muy correlacionadas, los pesos pueden cambiar de signo y tamaño con facilidad.
     - id: c
       texto: El valor p de cada variable por separado
@@ -68,7 +68,7 @@
     - id: d
       texto: La media de cada variable
       por_que_falla: La media no influye en las correlaciones.
-  enunciado: Las variables de un conjunto están muy correlacionadas entre sí. ¿Qué conviene mirar para interpretar la mezcla?
+  enunciado: Las variables de un conjunto están muy correlacionadas entre sí. ¿Qué es habitual mirar, además de los pesos, para interpretar la mezcla?
   camino:
     - Los pesos se reparten la información compartida de forma inestable.
     - Las cargas miden la relación de cada variable con la mezcla, una por una.

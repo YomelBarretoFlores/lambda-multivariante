@@ -28,9 +28,12 @@ export function d2(x: Punto, m: Punto, escala = 1, rho = RHO): number {
   const [a, b] = [x[0] - m[0], x[1] - m[1]];
   return (a * a - 2 * rho * a * b + b * b) / (VAR * escala * (1 - rho * rho));
 }
-/** Diferencia d₁² − d₂². Con t = 0 las covarianzas son iguales. */
-export const diferencia = (x: Punto, t = 0, previa = 0.5) =>
-  d2(x, MEDIAS[0], 1 + 0.9 * t, RHO * (1 - 1.5 * t)) - d2(x, MEDIAS[1], 1 - 0.55 * t) + 2 * Math.log((1 - previa) / previa);
+const lnDet = (escala: number, rho: number) => Math.log((VAR * escala) ** 2 * (1 - rho * rho));
+/** Regla de asignación: d₁² + ln|Σ₁| − (d₂² + ln|Σ₂|) + 2 ln(π₂/π₁). Negativa asigna al grupo 1. Con t = 0 las covarianzas son iguales. */
+export const diferencia = (x: Punto, t = 0, previa = 0.5) => {
+  const [e1, r1, e2] = [1 + 0.9 * t, RHO * (1 - 1.5 * t), 1 - 0.55 * t];
+  return d2(x, MEDIAS[0], e1, r1) - d2(x, MEDIAS[1], e2) + lnDet(e1, r1) - lnDet(e2, RHO) + 2 * Math.log((1 - previa) / previa);
+};
 /** Separación de Fisher: distancia entre medias al cuadrado sobre dispersión interna. */
 export function fisher(g: number): number {
   const a = direccion(g);

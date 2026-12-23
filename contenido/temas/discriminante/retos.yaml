@@ -20,7 +20,7 @@
     - id: d
       texto: Que no se conozcan los grupos de antemano
       por_que_falla: Eso es análisis de conglomerados. Aquí los grupos son el punto de partida.
-  enunciado: ¿Qué supone el análisis discriminante lineal, y no la regresión logística?
+  enunciado: ¿Qué supone el discriminante lineal que la regresión logística no supone?
   camino:
     - La logística modela directamente la probabilidad del grupo.
     - El discriminante modela cómo se distribuyen las variables dentro de cada grupo.
@@ -97,7 +97,7 @@
   pasos:
     - id: p1
       formula: $(x-\mu_1)^\top\Sigma^{-1}(x-\mu_1)=(x-\mu_2)^\top\Sigma^{-1}(x-\mu_2)$
-      porque: En la frontera, las dos distancias son iguales.
+      porque: En la frontera, con grupos igual de frecuentes, las dos distancias son iguales.
     - id: p2
       formula: $x^\top\Sigma^{-1}x-2\mu_1^\top\Sigma^{-1}x+\mu_1^\top\Sigma^{-1}\mu_1=x^\top\Sigma^{-1}x-2\mu_2^\top\Sigma^{-1}x+\mu_2^\top\Sigma^{-1}\mu_2$
       porque: Se desarrollan los dos cuadrados.
@@ -109,7 +109,7 @@
       porque: Se juntan a un lado los términos con $x$.
     - id: p5
       formula: $x^\top\Sigma^{-1}(\mu_1-\mu_2)=c$
-      porque: Se divide entre 2. Lo que no depende de x es el corte c. Es la ecuación de una recta.
+      porque: Se divide entre 2. Lo que no depende de x es el corte c. Es la ecuación de una recta (de un hiperplano, con más variables).
   enunciado: Ordena la prueba de que la frontera es una recta cuando las covarianzas son iguales.
   idea_clave: "El paso decisivo es el tercero: el término cuadrático solo se cancela si la covarianza es la misma."
 - id: DIS_D2
@@ -170,4 +170,4 @@
     - Cada distancia usa la covarianza de su propio grupo.
     - Al restar queda $x^\top(\Sigma_1^{-1}-\Sigma_2^{-1})x$.
     - "Como las matrices son distintas, ese término sobrevive: la frontera es curva."
-  idea_clave: "Con covarianzas distintas la frontera es cuadrática: una elipse, una parábola o una hipérbola."
+  idea_clave: "Con covarianzas distintas la frontera es cuadrática: en general, una elipse, una parábola o una hipérbola."

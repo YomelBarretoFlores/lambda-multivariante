@@ -138,7 +138,7 @@ const Parabola: Vista = ({ valores: [c = 0] }) => {
   );
 };
 
-const QUE = { inicio: 'Tres centros puestos al azar. Ningún punto tiene grupo todavía.', repartir: 'Repartir: cada punto se une al centro más cercano.', mover: 'Mover: cada centro se muda a la media de su grupo.' };
+const QUE = { inicio: 'Tres centros de partida. Ningún punto tiene grupo todavía.', repartir: 'Repartir: cada punto se une al centro más cercano.', mover: 'Mover: cada centro se muda a la media de su grupo.' };
 const Pasos: Vista = ({ valores: [n = 0] }) => {
   const p = M.PASOS[Math.round(n)]!;
   const max = M.PASOS[1]!.w;

@@ -68,6 +68,7 @@ const Areas: Vista = ({ valores: [nota = 8] }) => {
 };
 
 const NOMBRES = ['Horas', 'Nota'];
+const menos = (v: number) => String(v).replace('-', '−');
 const Producto: Vista = ({ valores: [a = 1, b = 1] }) => {
   const m = M.media(M.ESTUDIANTES);
   const C = M.ESTUDIANTES.map((p) => [p[0] - m[0], p[1] - m[1]]);
@@ -75,7 +76,7 @@ const Producto: Vista = ({ valores: [a = 1, b = 1] }) => {
   return (
     <div className="producto">
       <table className="mini"><thead><tr><th>{NOMBRES[a - 1]}</th><th /><th>{NOMBRES[b - 1]}</th><th /><th>Producto</th></tr></thead>
-        <tbody>{C.map((c, k) => <tr key={k}><td>{c[a - 1]}</td><td>×</td><td>{c[b - 1]}</td><td>=</td><td><b>{c[a - 1]! * c[b - 1]!}</b></td></tr>)}
+        <tbody>{C.map((c, k) => <tr key={k}><td>{menos(c[a - 1]!)}</td><td>×</td><td>{menos(c[b - 1]!)}</td><td>=</td><td><b>{menos(c[a - 1]! * c[b - 1]!)}</b></td></tr>)}
           <tr className="total"><td colSpan={4}>Suma entre n − 1</td><td><b>{M.suma(C.map((c) => c[a - 1]! * c[b - 1]!))} / 4</b></td></tr></tbody></table>
       <div className="matriz m2" role="img" aria-label="Matriz S">
         {[0, 1].flatMap((i) => [0, 1].map((j) => <b key={`${i}${j}`} className={i === a - 1 && j === b - 1 ? 'mano' : i === b - 1 && j === a - 1 ? 'gemela' : ''}>{f2(s(i, j))}</b>))}

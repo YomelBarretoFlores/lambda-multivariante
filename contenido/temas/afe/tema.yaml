@@ -11,7 +11,7 @@ escenas:
       - 2
   - id: AF_E2
     titulo: De la carga a la correlación
-    texto: Dos variables que obedecen al mismo factor terminan pareciéndose, aunque no tengan relación directa. Están estandarizadas y son simuladas.
+    texto: 'Dos variables que obedecen al mismo factor terminan pareciéndose, aunque no tengan relación directa. Son simuladas: el factor tiene varianza 1 y los errores van por su cuenta.'
     formula: $X_i=\mano{\lambda_i}F+\varepsilon_i\;\Rightarrow\;\mathrm{Corr}(X_1,X_2)=\clave{\mano{\lambda_1}\mano{\lambda_2}}$
     tarea: Sube las dos cargas hasta que la correlación teórica pase de 0.70.
     hallazgo: "Hacen falta las dos cargas altas. Si una es débil, el producto cae: la correlación viaja por el factor."

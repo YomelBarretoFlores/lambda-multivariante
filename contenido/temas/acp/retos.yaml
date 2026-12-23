@@ -307,7 +307,7 @@
     - id: d
       texto: Que una es combinación lineal de la otra
       por_que_falla: En ese caso las flechas caerían sobre la misma recta.
-  enunciado: En un biplot, dos variables bien representadas tienen flechas que forman unos 90°. ¿Qué sugiere?
+  enunciado: En un biplot de correlaciones, dos variables bien representadas tienen flechas que forman unos 90°. ¿Qué sugiere?
   idea_clave: El coseno del ángulo aproxima la correlación, y el coseno de 90° es 0. Solo vale si ambas están bien representadas en el plano.
   camino:
     - En el biplot, el coseno del ángulo entre flechas aproxima la correlación.
@@ -385,23 +385,23 @@
       formula: $v^\top\Sigma u=(\Sigma v)^\top u$
       porque: Vale porque $\Sigma$ es simétrica.
     - id: l3
-      formula: $(\Sigma v)^\top u=\lambda\,v^\top u$
-      porque: El autovalor de $v$ es $\mu$, no $\lambda$.
+      formula: $(\Sigma v)^\top u=\mu\,v^\top u$
+      porque: Es $\Sigma v=\mu v$, transpuesta y multiplicada por $u$.
     - id: l4
-      formula: $(\lambda-\mu)\,v^\top u=0$
-      porque: Esta resta es correcta cuando la línea 3 está bien escrita.
+      formula: $(\lambda+\mu)\,v^\top u=0$
+      porque: "Las líneas 1 a 3 dicen que $\\lambda\\,v^\\top u=\\mu\\,v^\\top u$. Al pasar todo a un lado se resta, no se suma."
     - id: l5
       formula: $v^\top u=0$
-      porque: Es correcta porque $\lambda\neq\mu$.
-  linea_error: l3
-  correccion: $(\Sigma v)^\top u=\mu\,v^\top u$
+      porque: Se cumple porque $\lambda\neq\mu$, una vez corregida la línea 4.
+  linea_error: l4
+  correccion: $(\lambda-\mu)\,v^\top u=0$
   enunciado: Sean $\Sigma u=\lambda u$ y $\Sigma v=\mu v$, con $\lambda\neq\mu$. Toca la primera línea que no se deduce de lo anterior.
-  idea_clave: Como $\Sigma v=\mu v$, corresponde $(\Sigma v)^\top u=\mu\,v^\top u$. Con $\lambda$ en ambos lados, la resta no diría nada.
+  idea_clave: El mismo número se calcula de dos maneras, con $\lambda$ y con $\mu$. Como son distintos, la única salida es $v^\top u=0$.
   camino:
     - "Las líneas 1 y 2 están bien: usan $\\Sigma u=\\lambda u$ y la simetría de $\\Sigma$."
-    - En la línea 3, $\Sigma$ actúa sobre $v$, y el autovalor de $v$ es $\mu$.
-    - "Corregida: $(\\Sigma v)^\\top u=\\mu\\,v^\\top u$."
-    - "Ahora sí, al restar: $(\\lambda-\\mu)v^\\top u=0$, y como $\\lambda\\neq\\mu$, $v^\\top u=0$."
+    - "La línea 3 también: $\\Sigma$ actúa sobre $v$, cuyo autovalor es $\\mu$."
+    - "Las tres juntas dan $\\lambda\\,v^\\top u=\\mu\\,v^\\top u$. Al restar: $(\\lambda-\\mu)\\,v^\\top u=0$."
+    - Como $\lambda\neq\mu$, queda $v^\top u=0$.
 - id: ACP_D4
   version: 1
   estado: borrador

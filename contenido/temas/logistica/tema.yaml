@@ -11,7 +11,7 @@ escenas:
       - 0.5
   - id: LOG_E2
     titulo: El logaritmo pone orden
-    texto: Los odds van de 0 a 1 cuando pierdes, y de 1 a infinito cuando ganas. Esa escala es dispareja. El logaritmo la vuelve simétrica alrededor de 0.
+    texto: Si aprobar es menos probable que no aprobar, los odds van de 0 a 1. Si es más probable, de 1 a infinito. Esa escala es dispareja. El logaritmo la vuelve simétrica alrededor de 0.
     formula: $\text{logit}(\mano{p})=\clave{\ln\dfrac{\mano{p}}{1-\mano{p}}}$
     tarea: Con p = 0.80 el logit es 1.39. Encuentra la p cuyo logit es −1.39.
     hallazgo: Es 0.20. Cambiar aprobar por no aprobar solo cambia el signo. Y el logit puede tomar cualquier valor real.
@@ -29,7 +29,7 @@ escenas:
       - 5
   - id: LOG_E4
     titulo: Un paso a la derecha
-    texto: Avanza $x$ en una unidad y compara los odds nuevos con los anteriores. Las dos medidas empiezan en el centro de la curva.
+    texto: Avanza $x$ en una unidad y compara los odds nuevos con los anteriores. Empiezas cerca del centro de la curva.
     formula: $\dfrac{e^{\beta_0+\beta_1(\mano{x}+1)}}{e^{\beta_0+\beta_1\mano{x}}}=\clave{e^{\beta_1}}$
     tarea: Aléjate hacia la derecha, hasta donde la probabilidad casi no suba. Vigila los dos resultados.
     hallazgo: La probabilidad sube distinto en cada tramo, pero los odds se multiplican siempre por 2.23. Ese número fijo es el odds ratio.

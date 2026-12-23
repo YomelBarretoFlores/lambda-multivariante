@@ -125,7 +125,7 @@
     - f2
   enunciado: Completa el residuo estandarizado de una celda.
   camino:
-    - Saca raíz cuadrada a ambos lados.
+    - Saca raíz cuadrada y conserva el signo de la diferencia.
     - "Arriba queda la diferencia: $p_{ij}-r_ic_j$."
     - Abajo queda $\sqrt{r_ic_j}$.
   idea_clave: "Es la forma de siempre: lo observado menos lo esperado, dividido entre una medida de su variación."
@@ -141,11 +141,9 @@
   unidad: "%"
   errores_frecuentes:
     - valor: 30
-      por_que_falla: Ese es el porcentaje que queda para el segundo eje.
+      por_que_falla: Ese es el porcentaje que queda para los demás ejes.
     - valor: 14
       por_que_falla: Falta dividir entre la inercia total.
-    - valor: 0.14
-      por_que_falla: 0.14 es la inercia del eje. Falta compararla con el total.
   enunciado: Una tabla de 200 casos tiene χ² = 40. El primer eje del mapa recoge una inercia de 0.14. ¿Qué porcentaje de la inercia total representa?
   camino:
     - "Inercia total: $\\chi^2/n=40/200=0.20$."

@@ -29,7 +29,7 @@ escenas:
       - 4
   - id: MUL_E4
     titulo: El mismo cociente en cada corte
-    texto: "Hay dos maneras de partir la escala: baja contra el resto, o alta contra el resto. Compara los odds al aumentar x en una unidad."
+    texto: "Hay dos maneras de partir la escala: baja contra media o alta, y baja o media contra alta. Compara los odds al aumentar x en una unidad."
     formula: $\dfrac{e^{\alpha_j-\beta(\mano{x}+1)}}{e^{\alpha_j-\beta\mano{x}}}=\clave{e^{-\beta}}$
     tarea: Lleva x hasta 6 y compara el cociente de los dos cortes.
     hallazgo: Los odds de cada corte son distintos, pero el cociente es siempre el mismo. Eso es el supuesto de momios proporcionales, y con datos reales hay que comprobarlo.
@@ -62,7 +62,7 @@ niveles:
     entrada:
       titulo: Todo tiene que sumar 1
       texto: Las ecuaciones comparan pares de categorías. Para volver a probabilidades se usa que todas juntas suman 1.
-      formula: $P_0+P_1+\dots+P_{J}=1$
+      formula: $P_0+P_1+\dots+P_{J-1}=1$
 cuaderno:
   - id: MUL_P1
     titulo: De las comparaciones a las probabilidades

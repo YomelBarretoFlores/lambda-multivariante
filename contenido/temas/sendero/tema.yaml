@@ -35,7 +35,7 @@ escenas:
     texto: Antes de interpretar caminos hay que confiar en las medidas. La varianza extraída media (AVE) resume cuánto de cada pregunta viene de su factor.
     formula: $\mathrm{AVE}=\dfrac{\mano{\lambda_1}^2+\mano{\lambda_2}^2+\mano{\lambda_3}^2}{3}$
     tarea: Sube las cargas hasta que la AVE llegue a 0.50.
-    hallazgo: "Al menos la mitad de la varianza viene del factor: hay validez convergente. Y si la AVE supera el cuadrado de la correlación con otro factor, también hay validez discriminante."
+    hallazgo: "Al menos la mitad de la varianza viene del factor: se suele aceptar validez convergente. Y si las AVE de dos factores superan el cuadrado de su correlación, también discriminante."
     motor: sendero.ave
     solucion:
       - 0.8

@@ -112,10 +112,10 @@
       texto: $\frac1n\sum_ix_i$
     - id: f3
       texto: $2\sum_ix_i$
-      por_que_falla: "Al derivar, $c$ no desaparece: es la variable. Queda dentro de la suma."
+      por_que_falla: "Aquí falta $c$. La derivada lo conserva dentro de la suma, y la media divide entre $n$."
     - id: f4
       texto: $\sum_ix_i$
-      por_que_falla: $\sum_ic=nc$, así que falta dividir entre $n$.
+      por_que_falla: "Es solo la suma de los datos: a la derivada le faltan $c$ y el factor $-2$, y a la media le falta dividir entre $n$."
   solucion:
     - f1
     - f2
@@ -140,7 +140,7 @@
       formula: Al mover cada centro a su media, el desorden no aumenta.
       porque: "Es correcta: la media es el mejor centro para cada grupo."
     - id: l3
-      formula: Hay un número finito de repartos posibles, así que el proceso se detiene.
+      formula: Un punto solo cambia de grupo si con eso baja el desorden. Como hay un número finito de repartos, el proceso se detiene.
       porque: "Es correcta: no puede bajar para siempre entre un número finito de opciones."
     - id: l4
       formula: Por lo tanto, el algoritmo encuentra siempre el mejor reparto de todos.

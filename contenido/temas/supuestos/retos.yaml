@@ -84,7 +84,7 @@
   pasos:
     - id: p1
       formula: $x\sim N_p(\mu,\Sigma)$
-      porque: El supuesto de partida.
+      porque: El supuesto de partida, con $\Sigma$ invertible.
     - id: p2
       formula: $z=\Sigma^{-1/2}(x-\mu)\sim N_p(0,I)$
       porque: Una transformación lineal de una normal es normal. Aquí queda centrada y sin correlaciones.
@@ -146,7 +146,7 @@
       por_que_falla: Esa es la distancia. Se pide la distancia al cuadrado.
     - valor: 0.83
       por_que_falla: Dividiste entre la varianza sin elevar la diferencia al cuadrado.
-  enunciado: $\Sigma$ es diagonal, con varianzas 4 y 9. Un caso se aparta del centro $(2,\,3)$. ¿Cuánto vale $d^2$?
+  enunciado: $\Sigma$ es diagonal, con varianzas 4 y 9. La desviación de un caso respecto al centro es $x-\mu=(2,\,3)$. ¿Cuánto vale $d^2$?
   camino:
     - "La inversa de una matriz diagonal invierte cada elemento: $1/4$ y $1/9$."
     - $d^2=\dfrac{2^2}{4}+\dfrac{3^2}{9}$.

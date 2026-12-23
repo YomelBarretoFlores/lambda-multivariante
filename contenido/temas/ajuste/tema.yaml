@@ -14,16 +14,16 @@ escenas:
     texto: Aunque el modelo sea correcto, la muestra nunca coincide exactamente. En ese caso, la $\chi^2$ sale en promedio igual a sus grados de libertad.
     formula: $E[\chi^2]=gl\;\Rightarrow\;\text{exceso}=\clave{\mano{\chi^2}-gl}$
     tarea: Lleva la χ² hasta donde el exceso sea cero.
-    hallazgo: Hasta ahí llega lo que explica el azar. Solo cuenta como error del modelo lo que pasa de los grados de libertad.
+    hallazgo: "En promedio, el azar aporta 8. El RMSEA estima el error con lo que pasa de ahí. Para saber si ese exceso aún puede ser azar está el valor p."
     motor: ajuste.exceso
     solucion:
       - 8
   - id: AJU_E3
     titulo: Repartir el exceso
-    texto: El exceso crece con la muestra y con los grados de libertad. El RMSEA lo reparte entre ambos para poder comparar modelos.
+    texto: Si el modelo falla, el exceso crece con la muestra. El RMSEA lo divide entre $n-1$ y entre los grados de libertad para poder comparar modelos.
     formula: $\mathrm{RMSEA}=\sqrt{\dfrac{\clave{\max(\mano{\chi^2}-gl,\,0)}}{gl\,(\mano{n}-1)}}$
     tarea: Consigue un RMSEA de 0.06 o menos.
-    hallazgo: "Puedes bajar el RMSEA con un modelo mejor, que reduce la χ². O con la misma χ² en una muestra mayor: ese desajuste resulta más pequeño por persona."
+    hallazgo: "Puedes bajar el RMSEA con un modelo mejor, que reduce la χ². Agregar casos no arregla un modelo malo: su χ² también crece."
     motor: ajuste.rmsea
     solucion:
       - 16
@@ -31,7 +31,7 @@ escenas:
   - id: AJU_E4
     titulo: Comparar con el peor modelo
     texto: "El CFI ubica tu modelo entre dos extremos: el que dice que nada se relaciona con nada, y el que ajusta perfecto."
-    formula: $\mathrm{CFI}=1-\dfrac{\mano{\chi^2_M}-gl_M}{\chi^2_B-gl_B}$
+    formula: $\mathrm{CFI}=1-\dfrac{\max(\mano{\chi^2_M}-gl_M,\,0)}{\chi^2_B-gl_B}$
     tarea: Reduce la χ² del modelo hasta que el CFI llegue a 0.95.
     hallazgo: Tu modelo recorrió el 95 % o más del camino entre el peor modelo y el perfecto. Es una guía, no una demostración de que la teoría sea cierta.
     motor: ajuste.cfi
@@ -46,7 +46,7 @@ escenas:
     motor: piezas
     piezas:
       - formula: $\chi^2-gl$
-        texto: El desajuste que no se explica por azar.
+        texto: El exceso sobre lo que se espera por azar.
       - formula: $\max(\cdot,0)$
         texto: Si el modelo ajusta mejor de lo esperado, el error se cuenta como cero.
       - formula: $gl$
@@ -70,11 +70,11 @@ cuaderno:
   - id: AJU_P1
     titulo: De la χ² al RMSEA
     reto: AJU_D2
-    conclusion: Es el error estimado en la población, repartido entre los grados de libertad.
+    conclusion: Es el error estimado en la población, repartido entre los grados de libertad y con raíz cuadrada.
   - id: AJU_P2
     titulo: Qué compara el CFI
     reto: AJU_D3
-    conclusion: Un CFI de 0.95 elimina el 95 % del desajuste del peor modelo.
+    conclusion: Con un CFI de 0.95, el modelo elimina el 95 % del desajuste del peor modelo.
     pasos:
       - formula: $d_B=\chi^2_B-gl_B$
         porque: "Desajuste del modelo base: ninguna variable se relaciona con otra."

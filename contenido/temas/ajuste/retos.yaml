@@ -34,7 +34,7 @@
   tipo: opcion_multiple
   opciones:
     - id: a
-      texto: "Mirar los demás índices: con esa muestra, la χ² rechaza por diferencias mínimas"
+      texto: "Valorar también CFI y RMSEA, e informar todo: con esa muestra, la χ² rechaza por diferencias mínimas"
       correcta: true
     - id: b
       texto: Descartar el modelo sin mirar nada más
@@ -90,7 +90,7 @@
   errores_frecuentes:
     - valor: 0.01
       por_que_falla: Falta la raíz cuadrada.
-    - valor: 0.12
+    - valor: 0.1225
       por_que_falla: Usaste la χ² completa. Primero resta los grados de libertad.
     - valor: 20
       por_que_falla: 20 es el exceso. Falta dividir y sacar raíz.
@@ -133,7 +133,7 @@
     - ajuste
   tipo: completar
   lineas:
-    - $\mathrm{CFI}=\dfrac{d_B-\,\cdot}{d_B}$, donde el punto es ▢
+    - $\mathrm{CFI}=(d_B-$ ▢ $)\,/\,d_B$
     - $=1-d_M\,/$ ▢
   fichas:
     - id: f1

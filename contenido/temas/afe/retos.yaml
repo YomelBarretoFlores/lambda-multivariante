@@ -384,7 +384,7 @@
     - "Expande: aparecen $\\Lambda E[F\\varepsilon^\\top]$ y su transpuesta."
     - Como $F$ y $\varepsilon$ tienen media 0, $E[F\varepsilon^\top]=\mathrm{Cov}(F,\varepsilon)$.
     - Suponer que esa covarianza es 0 elimina ambos términos.
-  idea_clave: $\mathrm{Var}(F)=I$ simplifica el primer término y $\Psi$ diagonal el segundo. La normalidad no se usa aquí.
+  idea_clave: $\mathrm{Var}(F)=I$ simplifica el primer término. Que $\Psi$ sea diagonal dice que los errores no se correlacionan entre sí. La normalidad no se usa aquí.
 - id: AF_D3
   version: 1
   estado: borrador
@@ -437,7 +437,7 @@
       por_que_falla: La varianza usa las cargas al cuadrado. Sin elevar, los signos podrían cancelarse.
     - id: f4
       texto: $\lambda_i$
-      por_que_falla: Esa es una sola carga. La comunalidad se calcula con la unicidad.
+      por_que_falla: Esa es una sola carga. En la varianza entran las cargas de todos los factores, al cuadrado.
   solucion:
     - f1
     - f2

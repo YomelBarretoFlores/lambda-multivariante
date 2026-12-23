@@ -116,7 +116,7 @@
     - "Eleva al cuadrado: $0.64$, $0.49$ y $0.36$."
     - "Suma: $1.49$."
     - "Divide entre 3: $0.497$."
-  idea_clave: Queda apenas por debajo de 0.50, el mínimo que suele pedirse para validez convergente.
+  idea_clave: 'Redondeada se ve como 0.50, pero es 0.497: no llega a 0.50, el mínimo que suele pedirse para validez convergente.'
 - id: SEN_D3
   version: 1
   estado: borrador
@@ -129,7 +129,7 @@
       formula: $M=aX+e_M$, así que si $X$ sube 1, $M$ sube $a$
       porque: "Es correcta: a es la pendiente de M respecto de X."
     - id: l2
-      formula: $Y=c'X+bM+e_Y$, así que si $M$ sube 1, $Y$ sube $b$
+      formula: $Y=c'X+bM+e_Y$, así que si $M$ sube 1 con $X$ fija, $Y$ sube $b$
       porque: "Es correcta: b es la pendiente de Y respecto de M."
     - id: l3
       formula: Si $X$ sube 1, $Y$ cambia $c'$ por el camino directo
