@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Escena, Tema } from '../dominio/esquema.ts';
 import { almacen } from '../dominio/almacen.ts';
 import { Llama, Marco } from '../ui/piezas.tsx';
+import { sonar } from '../ui/sonido.ts';
 import { Formula, Texto } from '../ui/Texto.tsx';
 import { LOGICA } from './logica.ts';
 import { VISTAS } from './vistas.tsx';
@@ -58,7 +59,7 @@ function Movil({ escena, demo, lograr }: PropsFigura) {
 function Piezas({ escena, demo, lograr }: PropsFigura) {
   const [sel, setSel] = useState<number | null>(null);
   const [vistas, setVistas] = useState<ReadonlySet<number>>(new Set());
-  const tocar = (i: number) => { setSel(i); setVistas((s) => new Set(s).add(i)); };
+  const tocar = (i: number) => { sonar('toque'); setSel(i); setVistas((s) => new Set(s).add(i)); };
   useEffect(() => {
     if (vistas.size < escena.piezas.length) return;
     const t = setTimeout(lograr, 1200);
@@ -84,7 +85,9 @@ export function Escenas({ tema, salir }: { tema: Tema; salir: () => void }) {
   const x = tema.escenas[n]!;
   const lograr = useRef(() => {});
   lograr.current = () => {
+    if (logrado) return;
     setLogrado(true);
+    sonar(n === tema.escenas.length - 1 ? 'nivel' : 'hallazgo');
     almacen.cambiar((e) => (e.escenas.includes(x.id) ? e : { ...e, escenas: [...e.escenas, x.id] }));
   };
   const [avisar] = useState(() => () => lograr.current());

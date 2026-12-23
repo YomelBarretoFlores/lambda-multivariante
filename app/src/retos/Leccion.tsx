@@ -3,7 +3,8 @@ import { almacen } from '../dominio/almacen.ts';
 import { calificar, type Calificacion, type Respuesta } from '../dominio/calificar.ts';
 import { NOMBRE_NIVEL, type NivelId, type Reto, type Tema } from '../dominio/esquema.ts';
 import { avanzar, nuevaSesion, primerIntento } from '../dominio/progreso.ts';
-import { Llama, Marco, useCronometro } from '../ui/piezas.tsx';
+import { Confeti, Llama, Marco, useCronometro } from '../ui/piezas.tsx';
+import { sonar } from '../ui/sonido.ts';
 import { Formula, Texto } from '../ui/Texto.tsx';
 import { Cuerpo } from './tipos.tsx';
 
@@ -47,6 +48,7 @@ function Pregunta({ r, repetida, avance, salir, seguir }: { r: Reto; repetida: b
     if (!x) return;
     const nota = calificar(r, x);
     setC(nota);
+    sonar(nota.acierto ? 'acierto' : 'fallo');
     setVer(!nota.acierto);
     almacen.cambiar((s) => ({
       ...s,
@@ -67,7 +69,7 @@ function Pregunta({ r, repetida, avance, salir, seguir }: { r: Reto; repetida: b
           </div>
         </>
       }>
-        <article className="reto">
+        <article className="reto" onClick={(e) => { if ((e.target as Element).closest('.ficha')) sonar('toque'); }}>
           <p className="paso">{NOMBRE_NIVEL[r.nivel]}{repetida && ' · otra oportunidad'}</p>
           <h1><Texto>{r.enunciado}</Texto></h1>
           {r.tabla && <Tabla t={r.tabla} />}
@@ -92,8 +94,8 @@ export function Leccion({ tema, nivel, salir }: { tema: Tema; nivel: NivelId; sa
   );
   if (!r) return (
     <Marco avance={1} salir={salir} pie={<div className="acciones"><button className="b" autoFocus onClick={salir}>Volver al tema</button></div>}>
-      <article className="entrada"><Llama pose="feliz" /><h1>Nivel completado</h1><p>{n.titulo}</p><p className="marcador"><b>{s.alPrimero}</b> de {s.total} al primer intento</p></article>
+      <article className="entrada"><Confeti /><Llama pose="feliz" className="salta" /><h1>Nivel completado</h1><p>{n.titulo}</p><p className="marcador"><b>{s.alPrimero}</b> de {s.total} al primer intento</p></article>
     </Marco>
   );
-  return <Pregunta key={`${r.id}-${s.vistos.length}-${s.cola.length}`} r={r} repetida={s.vistos.includes(r.id)} avance={1 - s.cola.length / s.total} salir={salir} seguir={(ok) => setS((x) => avanzar(x, ok))} />;
+  return <Pregunta key={`${r.id}-${s.vistos.length}-${s.cola.length}`} r={r} repetida={s.vistos.includes(r.id)} avance={1 - s.cola.length / s.total} salir={salir} seguir={(ok) => { const sig = avanzar(s, ok); setS(sig); if (!sig.cola.length) sonar('nivel'); }} />;
 }

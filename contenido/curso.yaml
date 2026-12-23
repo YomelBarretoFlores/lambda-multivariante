@@ -67,7 +67,7 @@ temas:
     pregunta: ¿Dónde se planta la bandera de un grupo?
     formula: $\sum_i\lVert x_i-c\rVert^2=\sum_i\lVert x_i-\bar x\rVert^2+n\lVert\bar x-c\rVert^2$
     demostracion: La media es el mejor centro posible
-    icono: M7 9h.01M13 7h.01M10 13h.01M21 11h.01M26 14h.01M14 23h.01M19 25h.01M20 20h.01
+    icono: M10 4a6.500 6.500 0 1 0 .01 0M22 15a6.500 6.500 0 1 0 .01 0M10 10.500h.01M22 21.500h.01
   - id: correspondencias
     semana: 7
     unidad: u2
